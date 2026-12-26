@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "1.0",
+  "publisher": "LatteMap",
+  "canonicalUrl": "https://lattemap.ai/benchmarks/node-http-core/",
+  "exportUrl": "https://lattemap.ai/exports/node-http-benchmark.json",
+  "capturedOn": "2026-12-25",
+  "runtime": "Node.js v24.24.0 (single-pass timing on 2,500 adversarial HMAC headers)",
+  "tasks": [
+    {
+      "id": "t1",
+      "shortLabel": "Parse ranges",
+      "title": "RFC 9110 Byte-Range Normalizer",
+      "checks": 5,
+      "spec": "Parse HTTP bytes= headers against totalSize, coalesce overlapping and touching ranges, handle suffix and open-ended specs, and reject >64 comma specs in O(n) time."
+    },
+    {
+      "id": "t2",
+      "shortLabel": "Verify webhook",
+      "title": "Constant-Time HMAC Webhook Verifier",
+      "checks": 5,
+      "spec": "Verify t=...,v1=... HMAC-SHA256 headers with timingSafeEqual, strict 64-hex validation, replay-window enforcement, prototype-safe parsing, and <50 ms runtime across 2,500 adversarial headers."
+    },
+    {
+      "id": "t3",
+      "shortLabel": "Keyed pool",
+      "title": "Single-Flight Keyed Concurrency Pool",
+      "checks": 5,
+      "spec": "Deduplicate concurrent queued or active calls per key using a Map, cap distinct keys at maxConcurrency in FIFO order, and evict settled or rejected keys before settling callers."
+    }
+  ],
+  "models": [
+    {
+      "modelId": "gpt-6.3-astra",
+      "family": "OpenAI Codex CLI",
+      "effort": "medium",
+      "elapsedSec": 41.04,
+      "passed": 15,
+      "total": 15,
+      "passRatePct": 100,
+      "tasks": {
+        "t1": {
+          "passed": 5,
+          "total": 5,
+          "errors": [],
+          "loc": 73,
+          "code": "export function parseByteRanges(headerValue, totalSize) {\n  if (\n    typeof totalSize !== 'number' ||\n    !Number.isSafeInteger(totalSize) ||\n    totalSize < 0\n  ) {\n    throw new RangeError('totalSize must be a non-negative safe integer');\n  }\n\n  const invalid = () => ({ status: 400, ranges: [] });\n  const unsatisfiable = () => ({ status: 416, ranges: [] });\n\n  if (typeof headerValue !== 'string') return invalid();\n\n  const header = headerValue.trim();\n  if (header.slice(0, 6).toLowerCase() !== 'bytes=') return invalid();\n\n  const specs = header.slice(6);\n  if (!specs) return invalid();\n\n  const parts = specs.split(',', 65);\n  if (parts.length > 64) return unsatisfiable();\n\n  const ranges = [];\n  const size = BigInt(totalSize);\n\n  for (const part of parts) {\n    const match = /^(\\d*)-(\\d*)$/.exec(part.trim());\n    if (!match || (!match[1] && !match[2])) return invalid();\n\n    const [, left, right] = match;\n\n    if (!left) {\n      const suffix = BigInt(right);\n      if (size === 0n || suffix === 0n) continue;\n\n      ranges.push([\n        suffix >= size ? 0 : Number(size - suffix),\n        totalSize - 1,\n      ]);\n      continue;\n    }\n\n    const start = BigInt(left);\n    const end = right ? BigInt(right) : null;\n\n    if (end !== null && start > end) return invalid();\n    if (start >= size) continue;\n\n    ranges.push([\n      Number(start),\n      end === null || end >= size ? totalSize - 1 : Number(end),\n    ]);\n  }\n\n  if (ranges.length === 0) return unsatisfiable();\n\n  ranges.sort((a, b) => a[0] - b[0] || a[1] - b[1]);\n\n  const merged = [];\n\n  for (const [start, end] of ranges) {\n    const current = merged[merged.length - 1];\n\n    if (current && start <= current[1] + 1) {\n      current[1] = Math.max(current[1], end);\n    } else {\n      merged.push([start, end]);\n    }\n  }\n\n  return { status: 206, ranges: merged };\n}\n"
+        },
+        "t2": {
+          "passed": 5,
+          "total": 5,
+          "errors": [],
+          "adv60kbMs": 5.43,
+          "loc": 85,
+          "code": "import { createHmac, timingSafeEqual } from 'node:crypto';\n\nconst typedArrayPrototype = Object.getPrototypeOf(Uint8Array.prototype);\n\nconst getTypedArrayTag = Object.getOwnPropertyDescriptor(\n  typedArrayPrototype,\n  Symbol.toStringTag,\n).get;\n\nconst getTypedArrayLength = Object.getOwnPropertyDescriptor(\n  typedArrayPrototype,\n  'length',\n).get;\n\nfunction isUint8Array(value) {\n  return getTypedArrayTag.call(value) === 'Uint8Array';\n}\n\nexport function verifyWebhookSignature(input) {\n  try {\n    if (input === null || typeof input !== 'object') return false;\n\n    const { payload, header, secret, nowSec, toleranceSec = 300 } = input;\n\n    if (typeof header !== 'string') return false;\n    if (typeof payload !== 'string' && !isUint8Array(payload)) return false;\n\n    if (typeof secret === 'string') {\n      if (secret.length === 0) return false;\n    } else if (!isUint8Array(secret) || getTypedArrayLength.call(secret) === 0) {\n      return false;\n    }\n\n    if (!Number.isSafeInteger(nowSec)) return false;\n    if (!Number.isFinite(toleranceSec) || toleranceSec < 0) return false;\n\n    let timestamp;\n    const signatures = [];\n\n    for (const segment of header.split(',')) {\n      const token = segment.trim();\n      if (!token) continue;\n\n      const separator = token.indexOf('=');\n      if (separator === -1) {\n        if (token === 't') return false;\n        continue;\n      }\n\n      const key = token.slice(0, separator).trim();\n      const value = token.slice(separator + 1).trim();\n\n      if (key === 't') {\n        if (!/^\\d+$/.test(value)) return false;\n\n        const parsed = Number(value);\n        if (!Number.isSafeInteger(parsed)) return false;\n        if (timestamp !== undefined && timestamp !== parsed) return false;\n\n        timestamp = parsed;\n      } else if (key === 'v1') {\n        signatures.push(value);\n      }\n    }\n\n    if (timestamp === undefined || signatures.length === 0) return false;\n    if (Math.abs(nowSec - timestamp) > toleranceSec) return false;\n\n    const expected = createHmac('sha256', secret)\n      .update(`${timestamp}.`, 'utf8')\n      .update(payload)\n      .digest();\n\n    for (const candidate of signatures) {\n      if (!/^[0-9a-fA-F]{64}$/.test(candidate)) continue;\n\n      const actual = Buffer.from(candidate, 'hex');\n      if (timingSafeEqual(expected, actual)) return true;\n    }\n\n    return false;\n  } catch {\n    return false;\n  }\n}\n"
+        },
+        "t3": {
+          "passed": 5,
+          "total": 5,
+          "errors": [],
+          "loc": 69,
+          "code": "export function createKeyedPool(maxConcurrency) {\n  if (\n    typeof maxConcurrency !== 'number' ||\n    !Number.isSafeInteger(maxConcurrency) ||\n    maxConcurrency < 1\n  ) {\n    throw new RangeError('maxConcurrency must be a positive safe integer');\n  }\n\n  const inFlight = new Map();\n  let active = 0;\n  let head = null;\n  let tail = null;\n\n  function drain() {\n    while (active < maxConcurrency && head !== null) {\n      const job = head;\n      head = job.next;\n      job.next = null;\n\n      if (head === null) tail = null;\n\n      active++;\n\n      const finish = (settle, result) => {\n        inFlight.delete(job.key);\n        active--;\n        drain();\n        settle(result);\n      };\n\n      Promise.resolve()\n        .then(() => {\n          const fn = job.fn;\n          return fn();\n        })\n        .then(\n          value => finish(job.resolve, value),\n          error => finish(job.reject, error),\n        );\n    }\n  }\n\n  function run(key, fn) {\n    if (typeof fn !== 'function') {\n      throw new TypeError('fn must be a function');\n    }\n\n    if (inFlight.has(key)) return inFlight.get(key);\n\n    const { promise, resolve, reject } = Promise.withResolvers();\n    const job = { key, fn, resolve, reject, next: null };\n\n    inFlight.set(key, promise);\n\n    if (tail === null) {\n      head = job;\n    } else {\n      tail.next = job;\n    }\n\n    tail = job;\n    drain();\n\n    return promise;\n  }\n\n  return { run };\n}\n"
+        }
+      },
+      "totalLines": 227
+    },
+    {
+      "modelId": "claude-opus-5-6",
+      "family": "Anthropic Claude Code CLI",
+      "effort": "medium",
+      "elapsedSec": 34.59,
+      "passed": 15,
+      "total": 15,
+      "passRatePct": 100,
+      "tasks": {
+        "t1": {
+          "passed": 5,
+          "total": 5,
+          "errors": [],
+          "loc": 72,
+          "code": "const MAX_RANGE_PARTS = 64;\n\nconst RANGE_PREFIX = 'bytes=';\n\n// Compares ASCII digit strings exactly, without losing precision above 2^53.\nfunction compareDigits(a, b) {\n  const x = a.replace(/^0+/, '');\n  const y = b.replace(/^0+/, '');\n  if (x.length !== y.length) return x.length < y.length ? -1 : 1;\n  if (x === y) return 0;\n  return x < y ? -1 : 1;\n}\n\nexport function parseByteRanges(headerValue, totalSize) {\n  if (typeof totalSize !== 'number' || !Number.isSafeInteger(totalSize) || totalSize < 0) {\n    throw new RangeError('totalSize must be a non-negative safe integer');\n  }\n\n  const fail = (status) => ({ status, ranges: [] });\n\n  if (typeof headerValue !== 'string') return fail(400);\n  const value = headerValue.trim();\n  if (value.slice(0, RANGE_PREFIX.length).toLowerCase() !== RANGE_PREFIX) return fail(400);\n  const specList = value.slice(RANGE_PREFIX.length);\n  if (specList.length === 0) return fail(400);\n\n  // Count parts before splitting, stopping as soon as the limit is exceeded.\n  let partCount = 1;\n  for (let i = specList.indexOf(','); i !== -1; i = specList.indexOf(',', i + 1)) {\n    partCount += 1;\n    if (partCount > MAX_RANGE_PARTS) return fail(416);\n  }\n\n  const satisfiable = [];\n  for (const rawPart of specList.split(',')) {\n    const match = /^(\\d*)-(\\d*)$/.exec(rawPart.trim());\n    if (match === null) return fail(400);\n    const [, startText, endText] = match;\n    if (startText === '' && endText === '') return fail(400);\n\n    if (startText === '') {\n      const suffixLength = Number(endText);\n      if (totalSize === 0 || suffixLength === 0) continue;\n      satisfiable.push([Math.max(0, totalSize - suffixLength), totalSize - 1]);\n      continue;\n    }\n\n    if (endText !== '' && compareDigits(startText, endText) > 0) return fail(400);\n\n    const start = Number(startText);\n    if (totalSize === 0 || start >= totalSize) continue;\n    const end = endText === '' ? totalSize - 1 : Math.min(Number(endText), totalSize - 1);\n    satisfiable.push([start, end]);\n  }\n\n  if (satisfiable.length === 0) return fail(416);\n\n  satisfiable.sort((a, b) => a[0] - b[0] || a[1] - b[1]);\n\n  const ranges = [satisfiable[0]];\n  for (let i = 1; i < satisfiable.length; i += 1) {\n    const current = ranges[ranges.length - 1];\n    const next = satisfiable[i];\n    if (next[0] <= current[1] + 1) {\n      current[1] = Math.max(current[1], next[1]);\n    } else {\n      ranges.push(next);\n    }\n  }\n\n  return { status: 206, ranges };\n}\n"
+        },
+        "t2": {
+          "passed": 5,
+          "total": 5,
+          "errors": [],
+          "adv60kbMs": 4.92,
+          "loc": 59,
+          "code": "import { createHmac, timingSafeEqual } from 'node:crypto';\n\nexport function verifyWebhookSignature(input) {\n  // Destructuring happens inside the try so bad arguments and throwing getters return false.\n  try {\n    if (input === null || typeof input !== 'object') return false;\n    const { payload, header, secret, nowSec, toleranceSec = 300 } = input;\n\n    if (typeof header !== 'string') return false;\n    if (typeof payload !== 'string' && !(payload instanceof Uint8Array)) return false;\n    if (typeof secret !== 'string' && !(secret instanceof Uint8Array)) return false;\n    if (secret.length === 0) return false;\n    if (!Number.isSafeInteger(nowSec)) return false;\n    if (!Number.isFinite(toleranceSec) || toleranceSec < 0) return false;\n\n    let timestampText = null;\n    const candidates = [];\n\n    for (const segment of header.split(',')) {\n      const token = segment.trim();\n      const eq = token.indexOf('=');\n      if (eq === -1) continue;\n      const key = token.slice(0, eq).trim();\n      const value = token.slice(eq + 1).trim();\n\n      if (key === 't') {\n        if (timestampText !== null && timestampText !== value) return false;\n        timestampText = value;\n      } else if (key === 'v1') {\n        candidates.push(value);\n      }\n    }\n\n    if (timestampText === null || !/^\\d+$/.test(timestampText)) return false;\n    const timestamp = Number(timestampText);\n    if (!Number.isSafeInteger(timestamp)) return false;\n    if (Math.abs(nowSec - timestamp) > toleranceSec) return false;\n    if (candidates.length === 0) return false;\n\n    // Sign the timestamp exactly as it was transmitted.\n    const hmac = createHmac('sha256', secret);\n    hmac.update(`${timestampText}.`, 'utf8');\n    if (typeof payload === 'string') hmac.update(payload, 'utf8');\n    else hmac.update(payload);\n    const expectedBuf = hmac.digest();\n\n    let matched = false;\n    for (const candidate of candidates) {\n      if (!/^[0-9a-fA-F]{64}$/.test(candidate)) continue;\n      const candidateBuf = Buffer.from(candidate, 'hex');\n      if (candidateBuf.length === expectedBuf.length && timingSafeEqual(expectedBuf, candidateBuf)) {\n        matched = true;\n      }\n    }\n    return matched;\n  } catch {\n    return false;\n  }\n}\n"
+        },
+        "t3": {
+          "passed": 5,
+          "total": 5,
+          "errors": [],
+          "loc": 67,
+          "code": "export function createKeyedPool(maxConcurrency) {\n  if (\n    typeof maxConcurrency !== 'number' ||\n    !Number.isSafeInteger(maxConcurrency) ||\n    maxConcurrency < 1\n  ) {\n    throw new RangeError('maxConcurrency must be a safe integer >= 1');\n  }\n\n  const inFlight = new Map(); // key -> pending Promise (queued or executing)\n  let active = 0;\n\n  // Singly linked FIFO queue: O(1) enqueue and dequeue.\n  let head = null;\n  let tail = null;\n\n  function launch(job) {\n    active += 1;\n\n    const finish = (settle, outcome) => {\n      // Evict and release the slot before callers can observe settlement.\n      inFlight.delete(job.key);\n      active -= 1;\n      settle(outcome);\n      drain();\n    };\n\n    // The executor runs fn synchronously and turns synchronous throws into rejections.\n    new Promise((resolve) => {\n      resolve(job.fn.call(undefined));\n    }).then(\n      (value) => finish(job.resolve, value),\n      (error) => finish(job.reject, error),\n    );\n  }\n\n  function drain() {\n    while (active < maxConcurrency && head !== null) {\n      const job = head;\n      head = job.next;\n      if (head === null) tail = null;\n      job.next = null;\n      launch(job);\n    }\n  }\n\n  function run(key, fn) {\n    if (typeof fn !== 'function') throw new TypeError('fn must be a function');\n\n    const existing = inFlight.get(key);\n    if (existing !== undefined) return existing;\n\n    const { promise, resolve, reject } = Promise.withResolvers();\n    const job = { key, fn, resolve, reject, next: null };\n\n    // Register before launching so re-entrant calls for the same key are deduplicated.\n    inFlight.set(key, promise);\n    if (tail === null) head = job;\n    else tail.next = job;\n    tail = job;\n\n    drain();\n    return promise;\n  }\n\n  return { run };\n}\n"
+        }
+      },
+      "totalLines": 198
+    },
+    {
+      "modelId": "gemini-helium-xhigh",
+      "family": "Google Antigravity",
+      "effort": "xhigh",
+      "elapsedSec": 127,
+      "passed": 15,
+      "total": 15,
+      "passRatePct": 100,
+      "tasks": {
+        "t1": {
+          "passed": 5,
+          "total": 5,
+          "errors": [],
+          "loc": 140,
+          "code": "const MAX_RANGE_PARTS = 64;\n\nfunction isAsciiDigits(str) {\n  for (let i = 0; i < str.length; i++) {\n    const code = str.charCodeAt(i);\n    if (code < 48 || code > 57) {\n      return false;\n    }\n  }\n  return true;\n}\n\nfunction normalizeDigits(str) {\n  let i = 0;\n  while (i < str.length - 1 && str.charCodeAt(i) === 48) {\n    i++;\n  }\n  return i === 0 ? str : str.slice(i);\n}\n\nfunction cmpDigits(a, b) {\n  if (a.length !== b.length) {\n    return a.length < b.length ? -1 : 1;\n  }\n  if (a === b) {\n    return 0;\n  }\n  return a < b ? -1 : 1;\n}\n\nexport function parseByteRanges(headerValue, totalSize) {\n  if (typeof totalSize !== 'number' || !Number.isSafeInteger(totalSize) || totalSize < 0) {\n    throw new RangeError('totalSize must be a non-negative safe integer');\n  }\n  if (typeof headerValue !== 'string') {\n    return { status: 400, ranges: [] };\n  }\n\n  const trimmed = headerValue.trim();\n  if (trimmed.length <= 6 || trimmed.slice(0, 6).toLowerCase() !== 'bytes=') {\n    return { status: 400, ranges: [] };\n  }\n\n  const specList = trimmed.slice(6);\n  const parts = [];\n  let pos = 0;\n  while (true) {\n    const comma = specList.indexOf(',', pos);\n    if (comma === -1) {\n      parts.push(specList.slice(pos));\n      break;\n    }\n    if (parts.length >= MAX_RANGE_PARTS - 1) {\n      return { status: 416, ranges: [] };\n    }\n    parts.push(specList.slice(pos, comma));\n    pos = comma + 1;\n  }\n\n  const size = totalSize === 0 ? 0 : totalSize;\n  const totalStr = String(size);\n  const satisfiable = [];\n\n  for (let i = 0; i < parts.length; i++) {\n    const part = parts[i].trim();\n    if (part.length === 0) {\n      return { status: 400, ranges: [] };\n    }\n    const dash = part.indexOf('-');\n    if (dash === -1) {\n      return { status: 400, ranges: [] };\n    }\n\n    const startStr = part.slice(0, dash);\n    const endStr = part.slice(dash + 1);\n    if (\n      (startStr.length === 0 && endStr.length === 0) ||\n      !isAsciiDigits(startStr) ||\n      !isAsciiDigits(endStr)\n    ) {\n      return { status: 400, ranges: [] };\n    }\n\n    if (startStr.length > 0 && endStr.length > 0) {\n      const startNorm = normalizeDigits(startStr);\n      const endNorm = normalizeDigits(endStr);\n      if (cmpDigits(startNorm, endNorm) > 0) {\n        return { status: 400, ranges: [] };\n      }\n      if (size === 0 || cmpDigits(startNorm, totalStr) >= 0) {\n        continue;\n      }\n      const start = Number(startNorm);\n      const end = cmpDigits(endNorm, totalStr) >= 0 ? size - 1 : Number(endNorm);\n      satisfiable.push([start, end]);\n    } else if (startStr.length > 0) {\n      const startNorm = normalizeDigits(startStr);\n      if (size === 0 || cmpDigits(startNorm, totalStr) >= 0) {\n        continue;\n      }\n      satisfiable.push([Number(startNorm), size - 1]);\n    } else {\n      const suffixNorm = normalizeDigits(endStr);\n      if (size === 0 || suffixNorm === '0') {\n        continue;\n      }\n      const start = cmpDigits(suffixNorm, totalStr) >= 0 ? 0 : size - Number(suffixNorm);\n      satisfiable.push([start, size - 1]);\n    }\n  }\n\n  if (satisfiable.length === 0) {\n    return { status: 416, ranges: [] };\n  }\n\n  satisfiable.sort((a, b) => {\n    if (a[0] !== b[0]) {\n      return a[0] < b[0] ? -1 : 1;\n    }\n    if (a[1] !== b[1]) {\n      return a[1] < b[1] ? -1 : 1;\n    }\n    return 0;\n  });\n\n  const merged = [satisfiable[0]];\n  for (let i = 1; i < satisfiable.length; i++) {\n    const cur = merged[merged.length - 1];\n    const next = satisfiable[i];\n    if (next[0] <= cur[1] + 1) {\n      if (next[1] > cur[1]) {\n        cur[1] = next[1];\n      }\n    } else {\n      merged.push(next);\n    }\n  }\n\n  return { status: 206, ranges: merged };\n}\n"
+        },
+        "t2": {
+          "passed": 5,
+          "total": 5,
+          "errors": [],
+          "adv60kbMs": 4.64,
+          "loc": 118,
+          "code": "import { createHmac, timingSafeEqual } from 'node:crypto';\n\nconst ASCII_DIGITS_RE = /^\\d+$/;\n\nconst HEX_SHA256_RE = /^[0-9a-fA-F]{64}$/;\n\nconst TYPED_ARRAY_TAG_GETTER = Object.getOwnPropertyDescriptor(\n  Object.getPrototypeOf(Uint8Array.prototype),\n  Symbol.toStringTag,\n)?.get;\n\nfunction isUint8Array(value) {\n  if (value === null || typeof value !== 'object') {\n    return false;\n  }\n  return (\n    typeof TYPED_ARRAY_TAG_GETTER === 'function' &&\n    TYPED_ARRAY_TAG_GETTER.call(value) === 'Uint8Array'\n  );\n}\n\nexport function verifyWebhookSignature(options) {\n  try {\n    if (options === null || typeof options !== 'object' || Array.isArray(options)) {\n      return false;\n    }\n\n    const { payload, header, secret, nowSec, toleranceSec = 300 } = options;\n\n    if (typeof header !== 'string') {\n      return false;\n    }\n    const payloadIsString = typeof payload === 'string';\n    if (!payloadIsString && !isUint8Array(payload)) {\n      return false;\n    }\n    const secretIsString = typeof secret === 'string';\n    if (secretIsString) {\n      if (secret.length === 0) {\n        return false;\n      }\n    } else if (!isUint8Array(secret) || secret.byteLength === 0) {\n      return false;\n    }\n    if (typeof nowSec !== 'number' || !Number.isSafeInteger(nowSec)) {\n      return false;\n    }\n    if (typeof toleranceSec !== 'number' || !Number.isFinite(toleranceSec) || toleranceSec < 0) {\n      return false;\n    }\n\n    let timestampRaw = null;\n    let timestamp = null;\n    const v1Candidates = [];\n    const segments = header.split(',');\n\n    for (let i = 0; i < segments.length; i++) {\n      const token = segments[i].trim();\n      if (token.length === 0) {\n        continue;\n      }\n      const eq = token.indexOf('=');\n      if (eq === -1) {\n        continue;\n      }\n      const key = token.slice(0, eq).trim();\n      const value = token.slice(eq + 1).trim();\n\n      if (key === 't') {\n        if (!ASCII_DIGITS_RE.test(value)) {\n          return false;\n        }\n        const parsed = Number(value);\n        if (!Number.isSafeInteger(parsed)) {\n          return false;\n        }\n        if (timestampRaw !== null && value !== timestampRaw) {\n          return false;\n        }\n        timestampRaw = value;\n        timestamp = parsed;\n      } else if (key === 'v1') {\n        v1Candidates.push(value);\n      }\n    }\n\n    if (timestamp === null || v1Candidates.length === 0) {\n      return false;\n    }\n    if (Math.abs(nowSec - timestamp) > toleranceSec) {\n      return false;\n    }\n\n    const hmac = createHmac('sha256', secretIsString ? Buffer.from(secret, 'utf8') : secret);\n    hmac.update(`${timestamp}.`, 'utf8');\n    if (payloadIsString) {\n      hmac.update(payload, 'utf8');\n    } else {\n      hmac.update(payload);\n    }\n    const expectedBuf = hmac.digest();\n\n    let valid = false;\n    for (let i = 0; i < v1Candidates.length; i++) {\n      const candidate = v1Candidates[i];\n      if (!HEX_SHA256_RE.test(candidate)) {\n        continue;\n      }\n      const candidateBuf = Buffer.from(candidate, 'hex');\n      if (candidateBuf.length === expectedBuf.length && timingSafeEqual(expectedBuf, candidateBuf)) {\n        valid = true;\n      }\n    }\n    return valid;\n  } catch {\n    return false;\n  }\n}\n"
+        },
+        "t3": {
+          "passed": 5,
+          "total": 5,
+          "errors": [],
+          "loc": 95,
+          "code": "export function createKeyedPool(maxConcurrency) {\n  if (\n    typeof maxConcurrency !== 'number' ||\n    !Number.isSafeInteger(maxConcurrency) ||\n    maxConcurrency < 1\n  ) {\n    throw new RangeError('maxConcurrency must be a safe integer >= 1');\n  }\n\n  const inFlight = new Map();\n  const queue = [];\n  let queueHead = 0;\n  let active = 0;\n  let draining = false;\n\n  function finalize(entry, fulfilled, value) {\n    if (entry.done) {\n      return;\n    }\n    entry.done = true;\n    inFlight.delete(entry.key);\n    active--;\n    drain();\n    if (fulfilled) {\n      entry.resolve(value);\n    } else {\n      entry.reject(value);\n    }\n  }\n\n  function launch(entry) {\n    active++;\n    const fn = entry.fn;\n    entry.fn = null;\n    try {\n      const result = fn();\n      Promise.resolve(result).then(\n        (value) => {\n          finalize(entry, true, value);\n        },\n        (reason) => {\n          finalize(entry, false, reason);\n        },\n      );\n    } catch (err) {\n      finalize(entry, false, err);\n    }\n  }\n\n  function drain() {\n    if (draining) {\n      return;\n    }\n    draining = true;\n    try {\n      while (active < maxConcurrency && queueHead < queue.length) {\n        const entry = queue[queueHead];\n        queue[queueHead++] = undefined;\n        if (queueHead === queue.length) {\n          queue.length = 0;\n          queueHead = 0;\n        } else if (queueHead >= 1024 && queueHead * 2 >= queue.length) {\n          queue.splice(0, queueHead);\n          queueHead = 0;\n        }\n        launch(entry);\n      }\n    } finally {\n      draining = false;\n    }\n  }\n\n  return {\n    run(key, fn) {\n      if (typeof fn !== 'function') {\n        throw new TypeError('fn must be a function');\n      }\n      const existing = inFlight.get(key);\n      if (existing !== undefined) {\n        return existing;\n      }\n      let resolve;\n      let reject;\n      const promise = new Promise((res, rej) => {\n        resolve = res;\n        reject = rej;\n      });\n      const entry = { key, fn, resolve, reject, done: false };\n      inFlight.set(key, promise);\n      queue.push(entry);\n      drain();\n      return promise;\n    },\n  };\n}\n"
+        }
+      },
+      "totalLines": 353
+    }
+  ]
+}

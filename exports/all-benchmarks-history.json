@@ -1,0 +1,283 @@
+{
+  "schemaVersion": "1.0",
+  "publisher": "LatteMap",
+  "canonicalUrl": "https://lattemap.ai/#leaderboard",
+  "exportUrl": "https://lattemap.ai/exports/all-benchmarks-history.json",
+  "totalSuites": 6,
+  "totalArchivedRuns": 6,
+  "captureDates": [
+    "2026-12-25"
+  ],
+  "suites": [
+    {
+      "slug": "python-sqlite-core",
+      "shortLabel": "Python & SQLite Core",
+      "canonicalUrl": "https://lattemap.ai/",
+      "runs": [
+        {
+          "capturedOn": "2026-12-25",
+          "runtime": "Python 3.15 + SQLite 3 (single-pass timing on 60 KB adversarial input)",
+          "taskCount": 3,
+          "assertionsPerModel": 15,
+          "models": [
+            {
+              "modelId": "gpt-6.3-astra",
+              "family": "OpenAI Codex CLI",
+              "effort": "medium",
+              "passed": 15,
+              "total": 15,
+              "totalLines": 73,
+              "t2Ms": 0.6,
+              "elapsedSec": 23.94
+            },
+            {
+              "modelId": "claude-opus-5-6",
+              "family": "Anthropic Claude Code CLI",
+              "effort": "medium",
+              "passed": 15,
+              "total": 15,
+              "totalLines": 62,
+              "t2Ms": 0.84,
+              "elapsedSec": 30.13
+            },
+            {
+              "modelId": "gemini-helium-xhigh",
+              "family": "Google Antigravity",
+              "effort": "xhigh",
+              "passed": 15,
+              "total": 15,
+              "totalLines": 85,
+              "t2Ms": 0.67,
+              "elapsedSec": 41.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "node-http-core",
+      "shortLabel": "Node.js 24 HTTP & Security",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/node-http-core/",
+      "runs": [
+        {
+          "capturedOn": "2026-12-25",
+          "runtime": "Node.js v24.24.0 (single-pass timing on 2,500 adversarial HMAC headers)",
+          "taskCount": 3,
+          "assertionsPerModel": 15,
+          "models": [
+            {
+              "modelId": "gpt-6.3-astra",
+              "family": "OpenAI Codex CLI",
+              "effort": "medium",
+              "passed": 15,
+              "total": 15,
+              "totalLines": 227,
+              "t2Ms": 5.43,
+              "elapsedSec": 41.04
+            },
+            {
+              "modelId": "claude-opus-5-6",
+              "family": "Anthropic Claude Code CLI",
+              "effort": "medium",
+              "passed": 15,
+              "total": 15,
+              "totalLines": 198,
+              "t2Ms": 4.92,
+              "elapsedSec": 34.59
+            },
+            {
+              "modelId": "gemini-helium-xhigh",
+              "family": "Google Antigravity",
+              "effort": "xhigh",
+              "passed": 15,
+              "total": 15,
+              "totalLines": 353,
+              "t2Ms": 4.64,
+              "elapsedSec": 127
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "typescript-security-core",
+      "shortLabel": "TypeScript Security & Diff",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/typescript-security-core/",
+      "runs": [
+        {
+          "capturedOn": "2026-12-25",
+          "runtime": "Node.js v24.24.0 native TypeScript (single-pass timing on 5,000 adversarial URLs)",
+          "taskCount": 3,
+          "assertionsPerModel": 15,
+          "models": [
+            {
+              "modelId": "gpt-6.3-astra",
+              "family": "OpenAI Codex CLI",
+              "effort": "medium",
+              "passed": 15,
+              "total": 15,
+              "totalLines": 362,
+              "t2Ms": 1.91,
+              "elapsedSec": 60.42
+            },
+            {
+              "modelId": "claude-opus-5-6",
+              "family": "Anthropic Claude Code CLI",
+              "effort": "medium",
+              "passed": 15,
+              "total": 15,
+              "totalLines": 304,
+              "t2Ms": 2.34,
+              "elapsedSec": 61.68
+            },
+            {
+              "modelId": "gemini-helium-xhigh",
+              "family": "Google Antigravity",
+              "effort": "xhigh",
+              "passed": 15,
+              "total": 15,
+              "totalLines": 605,
+              "t2Ms": 2.31,
+              "elapsedSec": 186
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sqlite-analytics-core",
+      "shortLabel": "SQLite Graph & Analytics",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/sqlite-analytics-core/",
+      "runs": [
+        {
+          "capturedOn": "2026-12-25",
+          "runtime": "Python 3.15.3 + SQLite 3.55.0 (15,000-row sessionization timing)",
+          "taskCount": 3,
+          "assertionsPerModel": 15,
+          "models": [
+            {
+              "modelId": "gpt-6.3-astra",
+              "family": "OpenAI Codex CLI",
+              "effort": "medium",
+              "passed": 15,
+              "total": 15,
+              "totalLines": 105,
+              "t2Ms": 13.66,
+              "elapsedSec": 24.99
+            },
+            {
+              "modelId": "claude-opus-5-6",
+              "family": "Anthropic Claude Code CLI",
+              "effort": "medium",
+              "passed": 15,
+              "total": 15,
+              "totalLines": 92,
+              "t2Ms": 13.26,
+              "elapsedSec": 26.12
+            },
+            {
+              "modelId": "gemini-helium-xhigh",
+              "family": "Google Antigravity",
+              "effort": "xhigh",
+              "passed": 15,
+              "total": 15,
+              "totalLines": 119,
+              "t2Ms": 13.14,
+              "elapsedSec": 136
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "python-async-core",
+      "shortLabel": "Python Async & Streaming",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/python-async-core/",
+      "runs": [
+        {
+          "capturedOn": "2026-12-25",
+          "runtime": "Python 3.15.3 asyncio (120 KB fragmented SSE stream timing)",
+          "taskCount": 3,
+          "assertionsPerModel": 15,
+          "models": [
+            {
+              "modelId": "gpt-6.3-astra",
+              "family": "OpenAI Codex CLI",
+              "effort": "medium",
+              "passed": 15,
+              "total": 15,
+              "totalLines": 268,
+              "t2Ms": 4.01,
+              "elapsedSec": 48.89
+            },
+            {
+              "modelId": "claude-opus-5-6",
+              "family": "Anthropic Claude Code CLI",
+              "effort": "medium",
+              "passed": 15,
+              "total": 15,
+              "totalLines": 226,
+              "t2Ms": 3.53,
+              "elapsedSec": 47.49
+            },
+            {
+              "modelId": "gemini-helium-xhigh",
+              "family": "Google Antigravity",
+              "effort": "xhigh",
+              "passed": 15,
+              "total": 15,
+              "totalLines": 328,
+              "t2Ms": 5.34,
+              "elapsedSec": 138
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "web-crypto-core",
+      "shortLabel": "Web Crypto & JWT Security",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/web-crypto-core/",
+      "runs": [
+        {
+          "capturedOn": "2026-12-25",
+          "runtime": "Node.js v24.24.0 node:crypto (1,000-token Ed25519 JWS timing)",
+          "taskCount": 3,
+          "assertionsPerModel": 15,
+          "models": [
+            {
+              "modelId": "gpt-6.3-astra",
+              "family": "OpenAI Codex CLI",
+              "effort": "medium",
+              "passed": 15,
+              "total": 15,
+              "totalLines": 476,
+              "t2Ms": 1.42,
+              "elapsedSec": 61.91
+            },
+            {
+              "modelId": "claude-opus-5-6",
+              "family": "Anthropic Claude Code CLI",
+              "effort": "medium",
+              "passed": 15,
+              "total": 15,
+              "totalLines": 309,
+              "t2Ms": 21.86,
+              "elapsedSec": 49.11
+            },
+            {
+              "modelId": "gemini-helium-xhigh",
+              "family": "Google Antigravity",
+              "effort": "xhigh",
+              "passed": 15,
+              "total": 15,
+              "totalLines": 449,
+              "t2Ms": 21.65,
+              "elapsedSec": 122
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
