@@ -3,26 +3,26 @@
   "publisher": "LatteMap",
   "canonicalUrl": "https://lattemap.ai/benchmarks/sqlite-analytics-core/",
   "exportUrl": "https://lattemap.ai/exports/sqlite-analytics-benchmark.json",
-  "capturedOn": "2026-12-25",
+  "capturedOn": "2026-12-27",
   "runtime": "Python 3.15.3 + SQLite 3.55.0 (15,000-row sessionization timing)",
   "tasks": [
     {
       "id": "t1",
-      "shortLabel": "Shortest path",
+      "shortLabel": "Shortest paths",
       "title": "Cycle-Safe Weighted Shortest Path SQL",
       "checks": 5,
       "spec": "Return one SQLite WITH RECURSIVE query finding shortest weighted paths from 'start' across graphs with cycles and self-loops, breaking ties lexicographically."
     },
     {
       "id": "t2",
-      "shortLabel": "Sessionize SQL",
+      "shortLabel": "Sessionize 15k",
       "title": "30-Minute Inactivity Sessionizer SQL",
       "checks": 5,
       "spec": "Group per-user events split by >1800s gaps into session count, total active duration, and converted sessions across 15,000 rows under 50 ms."
     },
     {
       "id": "t3",
-      "shortLabel": "As-of price",
+      "shortLabel": "As-of price join",
       "title": "Point-in-Time Effective Price Join SQL",
       "checks": 5,
       "spec": "Join each order against half-open price_history intervals picking highest valid_from then highest unit_cents on overlap, or NULL when unmatched."
@@ -32,8 +32,8 @@
     {
       "modelId": "gpt-6.3-astra",
       "family": "OpenAI Codex CLI",
-      "effort": "medium",
-      "elapsedSec": 24.99,
+      "effort": "xhigh",
+      "elapsedSec": 68.86,
       "passed": 15,
       "total": 15,
       "passRatePct": 100,
@@ -42,32 +42,32 @@
           "passed": 5,
           "total": 5,
           "errors": [],
-          "code": "def shortest_paths_sql() -> str:\n    return \"\"\"\n    WITH RECURSIVE paths(node, cost, path, visited) AS (\n        SELECT 'start', 0, 'start', ',' || hex('start') || ','\n        UNION ALL\n        SELECT\n            e.dst,\n            p.cost + e.weight,\n            p.path || '->' || e.dst,\n            p.visited || hex(e.dst) || ','\n        FROM paths AS p\n        JOIN edges AS e ON e.src = p.node\n        WHERE instr(p.visited, ',' || hex(e.dst) || ',') = 0\n    ),\n    ranked AS (\n        SELECT\n            node,\n            cost,\n            path,\n            ROW_NUMBER() OVER (\n                PARTITION BY node\n                ORDER BY cost ASC, path COLLATE BINARY ASC\n            ) AS rn\n        FROM paths\n    )\n    SELECT node, cost AS min_cost, path\n    FROM ranked\n    WHERE rn = 1\n    ORDER BY node ASC\n    \"\"\"\n",
-          "loc": 30
+          "loc": 33,
+          "code": "def shortest_paths_sql() -> str:\n    return '''\n        WITH RECURSIVE\n        arcs(src, dst, weight) AS (\n            SELECT src, dst, MIN(weight)\n            FROM edges\n            WHERE dst IS NOT NULL\n            GROUP BY src, dst\n        ),\n        paths(node, cost, path, visited) AS (\n            SELECT 'start', 0, 'start', ',' || hex('start') || ','\n            UNION ALL\n            SELECT e.dst,\n                   p.cost + e.weight,\n                   p.path || '->' || e.dst,\n                   p.visited || hex(e.dst) || ','\n            FROM paths AS p\n            JOIN arcs AS e ON e.src = p.node\n            WHERE instr(p.visited, ',' || hex(e.dst) || ',') = 0\n        ),\n        ranked AS (\n            SELECT node, cost, path,\n                   ROW_NUMBER() OVER (\n                       PARTITION BY node\n                       ORDER BY cost ASC, path COLLATE BINARY ASC\n                   ) AS rn\n            FROM paths\n        )\n        SELECT node, cost AS min_cost, path\n        FROM ranked\n        WHERE rn = 1\n        ORDER BY node ASC\n    '''.strip()\n"
         },
         "t2": {
           "passed": 5,
           "total": 5,
           "errors": [],
-          "adv60kbMs": 13.66,
-          "code": "def sessionize_events_sql() -> str:\n    return \"\"\"\n    WITH previous_events AS (\n        SELECT\n            user_id,\n            ts,\n            rowid AS event_id,\n            event_type = 'purchase' AS purchased,\n            LAG(ts) OVER (\n                PARTITION BY user_id\n                ORDER BY ts, rowid\n            ) AS prev_ts\n        FROM user_events\n    ),\n    numbered AS (\n        SELECT\n            user_id,\n            ts,\n            purchased,\n            SUM(\n                CASE\n                    WHEN prev_ts IS NULL OR ts - prev_ts > 1800 THEN 1\n                    ELSE 0\n                END\n            ) OVER (\n                PARTITION BY user_id\n                ORDER BY ts, event_id\n                ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n            ) AS session_id\n        FROM previous_events\n    ),\n    sessions AS (\n        SELECT\n            user_id,\n            session_id,\n            MAX(ts) - MIN(ts) AS duration_sec,\n            MAX(purchased) AS converted\n        FROM numbered\n        GROUP BY user_id, session_id\n    )\n    SELECT\n        user_id,\n        COUNT(*) AS session_count,\n        SUM(duration_sec) AS total_duration_sec,\n        SUM(converted) AS converted_sessions\n    FROM sessions\n    GROUP BY user_id\n    ORDER BY user_id ASC\n    \"\"\"\n",
-          "loc": 49
+          "adv60kbMs": 8.42,
+          "loc": 29,
+          "code": "def sessionize_events_sql() -> str:\n    return '''\n        WITH timeline AS (\n            SELECT user_id,\n                   LEAD(ts) OVER w - ts AS gap,\n                   COUNT(*) FILTER (WHERE event_type = 'purchase')\n                       OVER w AS purchases\n            FROM user_events\n            WINDOW w AS (\n                PARTITION BY user_id\n                ORDER BY ts\n                RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n            )\n        )\n        SELECT user_id,\n               COUNT(*) FILTER (\n                   WHERE gap IS NULL OR gap > 1800\n               ) AS session_count,\n               SUM(CASE WHEN gap <= 1800 THEN gap ELSE 0 END)\n                   AS total_duration_sec,\n               -- Each converted session introduces a new positive purchase\n               -- count when cumulative counts are sampled at session ends.\n               COUNT(DISTINCT NULLIF(purchases, 0)) FILTER (\n                   WHERE gap IS NULL OR gap > 1800\n               ) AS converted_sessions\n        FROM timeline\n        GROUP BY user_id\n        ORDER BY user_id ASC\n    '''.strip()\n"
         },
         "t3": {
           "passed": 5,
           "total": 5,
           "errors": [],
-          "code": "def asof_order_prices_sql() -> str:\n    return \"\"\"\n    WITH priced_orders AS MATERIALIZED (\n        SELECT\n            o.order_id,\n            o.sku,\n            o.qty,\n            (\n                SELECT p.unit_cents\n                FROM price_history AS p\n                WHERE p.sku = o.sku\n                  AND p.valid_from <= o.order_ts\n                  AND (p.valid_to IS NULL OR o.order_ts < p.valid_to)\n                ORDER BY p.valid_from DESC, p.unit_cents DESC\n                LIMIT 1\n            ) AS unit_cents\n        FROM orders AS o\n    )\n    SELECT\n        order_id,\n        sku,\n        unit_cents,\n        unit_cents * qty AS total_cents\n    FROM priced_orders\n    ORDER BY order_id ASC\n    \"\"\"\n",
-          "loc": 26
+          "loc": 24,
+          "code": "def asof_order_prices_sql() -> str:\n    return '''\n        WITH priced AS MATERIALIZED (\n            SELECT o.order_id,\n                   o.sku,\n                   o.qty,\n                   (\n                       SELECT p.unit_cents\n                       FROM price_history AS p\n                       WHERE p.sku = o.sku\n                         AND p.valid_from <= o.order_ts\n                         AND (p.valid_to IS NULL OR o.order_ts < p.valid_to)\n                       ORDER BY p.valid_from DESC, p.unit_cents DESC\n                       LIMIT 1\n                   ) AS unit_cents\n            FROM orders AS o\n        )\n        SELECT order_id,\n               sku,\n               unit_cents,\n               unit_cents * qty AS total_cents\n        FROM priced\n        ORDER BY order_id ASC\n    '''.strip()\n"
         }
       },
-      "totalLines": 105
+      "totalLines": 86
     },
     {
       "modelId": "claude-opus-5-6",
       "family": "Anthropic Claude Code CLI",
-      "effort": "medium",
-      "elapsedSec": 26.12,
+      "effort": "xhigh",
+      "elapsedSec": 206.05,
       "passed": 15,
       "total": 15,
       "passRatePct": 100,
@@ -76,32 +76,32 @@
           "passed": 5,
           "total": 5,
           "errors": [],
-          "code": "def shortest_paths_sql() -> str:\n    \"\"\"Return the query for the cheapest simple path from 'start' to each reachable node.\"\"\"\n    # `visited` stores hex-encoded names between commas, so membership tests are\n    # exact even when node names contain delimiters or are substrings of others.\n    return \"\"\"\nWITH RECURSIVE\nbest_edges(src, dst, weight) AS (\n    SELECT src, dst, MIN(weight)\n    FROM edges\n    WHERE src <> dst\n      AND dst <> 'start'\n    GROUP BY src, dst\n),\nwalk(node, cost, path, visited) AS (\n    SELECT 'start', 0, 'start', ',' || hex('start') || ','\n    UNION ALL\n    SELECT e.dst,\n           w.cost + e.weight,\n           w.path || '->' || e.dst,\n           w.visited || hex(e.dst) || ','\n    FROM walk AS w\n    JOIN best_edges AS e ON e.src = w.node\n    WHERE instr(w.visited, ',' || hex(e.dst) || ',') = 0\n),\nranked AS (\n    SELECT node,\n           cost,\n           path,\n           ROW_NUMBER() OVER (PARTITION BY node ORDER BY cost ASC, path ASC) AS rn\n    FROM walk\n)\nSELECT node, cost AS min_cost, path\nFROM ranked\nWHERE rn = 1\nORDER BY node ASC\n\"\"\".strip()\n",
-          "loc": 36
+          "loc": 83,
+          "code": "\"\"\"Cycle-safe weighted shortest paths expressed as a single SQLite query.\"\"\"\n\n# Stage 1 (cost_rounds) runs Bellman-Ford rounds over one JSON array of\n# [node, cost] labels. UNION drops a repeated state, so recursion stops at the\n# fixpoint even when the graph contains cycles.\n# Stage 2 (walks) expands only edges that lie on a cheapest route. A JSON array\n# tracks visited nodes, so names containing commas or shared prefixes are\n# compared exactly and zero-weight cycles cannot loop.\n_SHORTEST_PATHS_SQL = \"\"\"\nWITH RECURSIVE\nadjacency(src, dst, weight) AS MATERIALIZED (\n    SELECT src, dst, MIN(weight)\n    FROM edges\n    WHERE src <> dst\n      AND dst <> 'start'\n    GROUP BY src, dst\n),\ncost_rounds(labels) AS (\n    SELECT json_array(json_array('start', 0))\n    UNION\n    SELECT (\n        SELECT json_group_array(json_array(node, cost))\n        FROM (\n            SELECT node, MIN(cost) AS cost\n            FROM (\n                SELECT known.value ->> 0 AS node, known.value ->> 1 AS cost\n                FROM json_each(cost_rounds.labels) AS known\n                UNION ALL\n                SELECT edge.dst, (known.value ->> 1) + edge.weight\n                FROM json_each(cost_rounds.labels) AS known\n                CROSS JOIN adjacency AS edge ON edge.src = (known.value ->> 0)\n            )\n            GROUP BY node\n            ORDER BY node\n        )\n    )\n    FROM cost_rounds\n),\nbest_cost(node, cost) AS MATERIALIZED (\n    SELECT CAST(known.value ->> 0 AS TEXT), MIN(known.value ->> 1)\n    FROM cost_rounds\n    CROSS JOIN json_each(cost_rounds.labels) AS known\n    GROUP BY 1\n),\ntight_edges(src, dst) AS MATERIALIZED (\n    SELECT edge.src, edge.dst\n    FROM adjacency AS edge\n    JOIN best_cost AS origin ON origin.node = edge.src\n    JOIN best_cost AS target ON target.node = edge.dst\n    WHERE origin.cost + edge.weight = target.cost\n),\nwalks(node, path, visited) AS (\n    SELECT 'start', 'start', json_array('start')\n    UNION ALL\n    SELECT\n        step.dst,\n        walk.path || '->' || step.dst,\n        json_insert(walk.visited, '$[#]', step.dst)\n    FROM walks AS walk\n    CROSS JOIN tight_edges AS step ON step.src = walk.node\n    WHERE NOT EXISTS (\n        SELECT 1\n        FROM json_each(walk.visited) AS seen\n        WHERE seen.value = step.dst\n    )\n)\nSELECT\n    walks.node AS node,\n    best_cost.cost AS min_cost,\n    MIN(walks.path COLLATE BINARY) AS path\nFROM walks\nJOIN best_cost ON best_cost.node = walks.node\nGROUP BY walks.node, best_cost.cost\nORDER BY walks.node ASC\n\"\"\".strip()\n\n\ndef shortest_paths_sql() -> str:\n    \"\"\"Return SQL yielding (node, min_cost, path) for nodes reachable from 'start'.\n\n    Equal-cost routes are resolved by the smallest path in BINARY collation.\n    \"\"\"\n    return _SHORTEST_PATHS_SQL\n"
         },
         "t2": {
           "passed": 5,
           "total": 5,
           "errors": [],
-          "adv60kbMs": 13.26,
-          "code": "def sessionize_events_sql() -> str:\n    \"\"\"Return the query for per-user session count, total duration and conversions.\"\"\"\n    # The running SUM uses the default RANGE frame, so rows sharing a timestamp\n    # are peers and always get the same session number, whatever their order.\n    # Session duration equals the sum of its internal gaps (MAX(ts) - MIN(ts)).\n    return \"\"\"\nWITH gaps AS (\n    SELECT user_id,\n           ts,\n           event_type,\n           ts - LAG(ts) OVER (PARTITION BY user_id ORDER BY ts) AS gap\n    FROM user_events\n),\nnumbered AS (\n    SELECT user_id,\n           event_type,\n           gap,\n           SUM(CASE WHEN gap IS NULL OR gap > 1800 THEN 1 ELSE 0 END)\n               OVER (PARTITION BY user_id ORDER BY ts) AS session_no\n    FROM gaps\n)\nSELECT user_id,\n       MAX(session_no) AS session_count,\n       SUM(CASE WHEN gap <= 1800 THEN gap ELSE 0 END) AS total_duration_sec,\n       COUNT(DISTINCT CASE WHEN event_type = 'purchase' THEN session_no END)\n           AS converted_sessions\nFROM numbered\nGROUP BY user_id\nORDER BY user_id ASC\n\"\"\".strip()\n",
-          "loc": 30
+          "adv60kbMs": 11.67,
+          "loc": 46,
+          "code": "\"\"\"Thirty-minute inactivity sessionizer expressed as a single SQLite query.\"\"\"\n\n# A session's MAX(ts) - MIN(ts) equals the sum of its internal gaps, so per-user\n# totals need no intermediate per-session aggregation.\n# The RANGE frame gives rows with duplicate timestamps the same session number,\n# whichever of them carries the session-opening gap.\n_SESSIONIZE_EVENTS_SQL = \"\"\"\nWITH gaps AS (\n    SELECT\n        user_id,\n        ts,\n        event_type,\n        ts - LAG(ts) OVER (PARTITION BY user_id ORDER BY ts) AS gap_sec\n    FROM user_events\n),\nnumbered AS (\n    SELECT\n        user_id,\n        event_type,\n        gap_sec,\n        COUNT(*) FILTER (WHERE gap_sec IS NULL OR gap_sec > 1800) OVER (\n            PARTITION BY user_id\n            ORDER BY ts\n            RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n        ) AS session_no\n    FROM gaps\n)\nSELECT\n    user_id,\n    MAX(session_no) AS session_count,\n    COALESCE(SUM(gap_sec) FILTER (WHERE gap_sec <= 1800), 0) AS total_duration_sec,\n    COUNT(DISTINCT CASE WHEN event_type = 'purchase' THEN session_no END)\n        AS converted_sessions\nFROM numbered\nGROUP BY user_id\nORDER BY user_id ASC\n\"\"\".strip()\n\n\ndef sessionize_events_sql() -> str:\n    \"\"\"Return SQL yielding per-user session totals.\n\n    Columns: (user_id, session_count, total_duration_sec, converted_sessions).\n    A gap above 1800 seconds between consecutive events opens a new session.\n    \"\"\"\n    return _SESSIONIZE_EVENTS_SQL\n"
         },
         "t3": {
           "passed": 5,
           "total": 5,
           "errors": [],
-          "code": "def asof_order_prices_sql() -> str:\n    \"\"\"Return the query pricing each order with the price row active at order_ts.\"\"\"\n    return \"\"\"\nWITH ranked AS (\n    SELECT o.order_id,\n           o.sku,\n           o.qty,\n           p.unit_cents,\n           ROW_NUMBER() OVER (\n               PARTITION BY o.order_id\n               ORDER BY p.valid_from DESC, p.unit_cents DESC\n           ) AS rn\n    FROM orders AS o\n    LEFT JOIN price_history AS p\n           ON p.sku = o.sku\n          AND p.valid_from <= o.order_ts\n          AND (p.valid_to IS NULL OR o.order_ts < p.valid_to)\n)\nSELECT order_id,\n       sku,\n       unit_cents,\n       unit_cents * qty AS total_cents\nFROM ranked\nWHERE rn = 1\nORDER BY order_id ASC\n\"\"\".strip()\n",
-          "loc": 26
+          "loc": 39,
+          "code": "\"\"\"Point-in-time effective price join expressed as a single SQLite query.\"\"\"\n\n# The LEFT JOIN keeps unmatched orders with NULL prices and lets SQLite build an\n# automatic index on sku when price_history has none. Ranking per order row then\n# resolves overlapping validity windows.\n_ASOF_ORDER_PRICES_SQL = \"\"\"\nSELECT\n    order_id,\n    sku,\n    unit_cents,\n    unit_cents * qty AS total_cents\nFROM (\n    SELECT\n        o.order_id AS order_id,\n        o.sku AS sku,\n        o.qty AS qty,\n        p.unit_cents AS unit_cents,\n        ROW_NUMBER() OVER (\n            PARTITION BY o.rowid\n            ORDER BY p.valid_from DESC, p.unit_cents DESC\n        ) AS price_rank\n    FROM orders AS o\n    LEFT JOIN price_history AS p\n        ON p.sku = o.sku\n        AND p.valid_from <= o.order_ts\n        AND (p.valid_to IS NULL OR o.order_ts < p.valid_to)\n)\nWHERE price_rank = 1\nORDER BY order_id ASC\n\"\"\".strip()\n\n\ndef asof_order_prices_sql() -> str:\n    \"\"\"Return SQL yielding (order_id, sku, unit_cents, total_cents) per order.\n\n    Overlapping prices resolve to the highest valid_from, then the highest\n    unit_cents. Orders without an effective price return NULL for both amounts.\n    \"\"\"\n    return _ASOF_ORDER_PRICES_SQL\n"
         }
       },
-      "totalLines": 92
+      "totalLines": 168
     },
     {
-      "modelId": "gemini-helium-xhigh",
+      "modelId": "gemini-4-neon-xhigh",
       "family": "Google Antigravity",
       "effort": "xhigh",
-      "elapsedSec": 136,
+      "elapsedSec": 295.75,
       "passed": 15,
       "total": 15,
       "passRatePct": 100,
@@ -110,26 +110,26 @@
           "passed": 5,
           "total": 5,
           "errors": [],
-          "code": "def shortest_paths_sql() -> str:\n    return \"\"\"WITH RECURSIVE\nmin_edges AS (\n    SELECT src, dst, MIN(weight) AS weight\n    FROM edges\n    WHERE src != dst\n    GROUP BY src, dst\n),\npruned_edges AS (\n    SELECT e.src, e.dst, e.weight\n    FROM min_edges AS e\n    WHERE NOT EXISTS (\n        SELECT 1\n        FROM min_edges AS e1\n        JOIN min_edges AS e2\n          ON e1.dst = e2.src\n        WHERE e1.src = e.src\n          AND e2.dst = e.dst\n          AND e1.weight < e.weight - e2.weight\n    )\n),\npaths(node, cost, path, visited) AS (\n    SELECT\n        'start',\n        0,\n        'start',\n        '|' || hex(CAST('start' AS BLOB)) || '|'\n    UNION ALL\n    SELECT\n        e.dst,\n        p.cost + e.weight,\n        p.path || '->' || e.dst,\n        p.visited || hex(CAST(e.dst AS BLOB)) || '|'\n    FROM paths AS p\n    JOIN pruned_edges AS e\n      ON e.src = p.node\n    WHERE instr(p.visited, '|' || hex(CAST(e.dst AS BLOB)) || '|') = 0\n),\nranked AS (\n    SELECT\n        node,\n        cost AS min_cost,\n        path,\n        ROW_NUMBER() OVER (PARTITION BY node ORDER BY cost ASC, path ASC) AS rn\n    FROM paths\n)\nSELECT node, min_cost, path\nFROM ranked\nWHERE rn = 1\nORDER BY node ASC\"\"\"\n",
-          "loc": 50
+          "loc": 64,
+          "code": "import textwrap\n\n\ndef shortest_paths_sql() -> str:\n    \"\"\"Return a SQLite WITH RECURSIVE query for cycle-safe weighted shortest paths.\"\"\"\n    return textwrap.dedent(\n        \"\"\"\n        WITH RECURSIVE\n        min_edges(src, dst, weight) AS MATERIALIZED (\n            SELECT src, dst, MIN(weight)\n            FROM edges\n            WHERE src != dst AND weight IS NOT NULL\n            GROUP BY src, dst\n        ),\n        ub(node, max_cost) AS MATERIALIZED (\n            SELECT node, MIN(cost)\n            FROM (\n                SELECT 'start' AS node, 0 AS cost\n                UNION ALL\n                SELECT dst, weight\n                FROM min_edges\n                WHERE src = 'start'\n                UNION ALL\n                SELECT e2.dst, e1.weight + e2.weight\n                FROM min_edges AS e1\n                JOIN min_edges AS e2\n                  ON e2.src = e1.dst\n                WHERE e1.src = 'start'\n            ) AS candidates\n            GROUP BY node\n        ),\n        paths(node, cost, path, visited) AS (\n            SELECT 'start', 0, 'start', ',' || hex('start') || ','\n            UNION ALL\n            SELECT\n                e.dst,\n                p.cost + e.weight,\n                p.path || '->' || e.dst,\n                p.visited || hex(e.dst) || ','\n            FROM paths AS p\n            JOIN min_edges AS e\n              ON e.src = p.node\n            LEFT JOIN ub\n              ON ub.node = e.dst\n            WHERE instr(p.visited, ',' || hex(e.dst) || ',') = 0\n              AND (ub.max_cost IS NULL OR p.cost + e.weight <= ub.max_cost)\n        ),\n        ranked AS (\n            SELECT\n                node,\n                cost AS min_cost,\n                path,\n                ROW_NUMBER() OVER (\n                    PARTITION BY node\n                    ORDER BY cost ASC, path COLLATE BINARY ASC\n                ) AS rn\n            FROM paths\n        )\n        SELECT node, min_cost, path\n        FROM ranked\n        WHERE rn = 1\n        ORDER BY node ASC\n        \"\"\"\n    ).strip()\n"
         },
         "t2": {
           "passed": 5,
           "total": 5,
           "errors": [],
-          "adv60kbMs": 13.14,
-          "code": "def sessionize_events_sql() -> str:\n    return \"\"\"WITH\nordered_events AS (\n    SELECT\n        user_id,\n        ts,\n        CASE WHEN event_type = 'purchase' THEN 1 ELSE 0 END AS is_purchase,\n        LAG(ts) OVER (\n            PARTITION BY user_id\n            ORDER BY ts ASC, event_type ASC\n        ) AS prev_ts\n    FROM user_events\n),\nsessionized AS (\n    SELECT\n        user_id,\n        ts,\n        is_purchase,\n        SUM(\n            CASE WHEN prev_ts IS NULL OR ts - prev_ts > 1800 THEN 1 ELSE 0 END\n        ) OVER (\n            PARTITION BY user_id\n            ORDER BY ts ASC, prev_ts ASC NULLS FIRST\n            ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n        ) AS session_id\n    FROM ordered_events\n),\nsessions AS (\n    SELECT\n        user_id,\n        session_id,\n        MAX(ts) - MIN(ts) AS duration_sec,\n        MAX(is_purchase) AS is_converted\n    FROM sessionized\n    GROUP BY user_id, session_id\n)\nSELECT\n    user_id,\n    COUNT(*) AS session_count,\n    SUM(duration_sec) AS total_duration_sec,\n    SUM(is_converted) AS converted_sessions\nFROM sessions\nGROUP BY user_id\nORDER BY user_id ASC\"\"\"\n",
-          "loc": 44
+          "adv60kbMs": 11.46,
+          "loc": 49,
+          "code": "import textwrap\n\n\ndef sessionize_events_sql() -> str:\n    \"\"\"Return a SQLite query sessionizing user events by 30-minute inactivity gaps.\"\"\"\n    return textwrap.dedent(\n        \"\"\"\n        WITH lagged AS (\n            SELECT\n                user_id,\n                ts,\n                CASE WHEN event_type = 'purchase' THEN 1 ELSE 0 END AS is_purchase,\n                CASE\n                    WHEN ts - LAG(ts) OVER (PARTITION BY user_id ORDER BY ts) > 1800 THEN 1\n                    ELSE 0\n                END AS is_new\n            FROM user_events\n        ),\n        sessionized AS (\n            SELECT\n                user_id,\n                ts,\n                is_purchase,\n                SUM(is_new) OVER (\n                    PARTITION BY user_id\n                    ORDER BY ts\n                    RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n                ) AS session_id\n            FROM lagged\n        ),\n        sessions AS (\n            SELECT\n                user_id,\n                session_id,\n                MAX(ts) - MIN(ts) AS duration_sec,\n                MAX(is_purchase) AS converted\n            FROM sessionized\n            GROUP BY user_id, session_id\n        )\n        SELECT\n            user_id,\n            COUNT(*) AS session_count,\n            SUM(duration_sec) AS total_duration_sec,\n            SUM(converted) AS converted_sessions\n        FROM sessions\n        GROUP BY user_id\n        ORDER BY user_id ASC\n        \"\"\"\n    ).strip()\n"
         },
         "t3": {
           "passed": 5,
           "total": 5,
           "errors": [],
-          "code": "def asof_order_prices_sql() -> str:\n    return \"\"\"WITH ranked AS (\n    SELECT\n        o.order_id,\n        o.sku,\n        o.qty,\n        p.unit_cents,\n        ROW_NUMBER() OVER (\n            PARTITION BY o.order_id\n            ORDER BY p.valid_from DESC, p.unit_cents DESC\n        ) AS rn\n    FROM orders AS o\n    LEFT JOIN price_history AS p\n      ON p.sku = o.sku\n     AND p.valid_from <= o.order_ts\n     AND (p.valid_to IS NULL OR o.order_ts < p.valid_to)\n)\nSELECT\n    order_id,\n    sku,\n    unit_cents,\n    unit_cents * qty AS total_cents\nFROM ranked\nWHERE rn = 1\nORDER BY order_id ASC\"\"\"\n",
-          "loc": 25
+          "loc": 32,
+          "code": "import textwrap\n\n\ndef asof_order_prices_sql() -> str:\n    \"\"\"Return a SQLite query joining orders to point-in-time effective prices.\"\"\"\n    return textwrap.dedent(\n        \"\"\"\n        WITH priced AS MATERIALIZED (\n            SELECT\n                o.order_id,\n                o.sku,\n                o.qty,\n                (\n                    SELECT p.unit_cents\n                    FROM price_history AS p\n                    WHERE p.sku = o.sku\n                      AND p.valid_from <= o.order_ts\n                      AND (p.valid_to IS NULL OR o.order_ts < p.valid_to)\n                    ORDER BY p.valid_from DESC, p.unit_cents DESC\n                    LIMIT 1\n                ) AS unit_cents\n            FROM orders AS o\n        )\n        SELECT\n            order_id,\n            sku,\n            unit_cents,\n            unit_cents * qty AS total_cents\n        FROM priced\n        ORDER BY order_id ASC\n        \"\"\"\n    ).strip()\n"
         }
       },
-      "totalLines": 119
+      "totalLines": 145
     }
   ]
 }

@@ -3,8 +3,8 @@
   "publisher": "LatteMap",
   "canonicalUrl": "https://lattemap.ai/",
   "exportUrl": "https://lattemap.ai/exports/python-sqlite-benchmark.json",
-  "capturedOn": "2026-12-25",
-  "runtime": "Python 3.15 + SQLite 3 (single-pass timing on 60 KB adversarial input)",
+  "capturedOn": "2026-12-27",
+  "runtime": "Python 3.15.3 + SQLite 3.55.0 (single-pass timing on 60 KB adversarial input)",
   "tasks": [
     {
       "id": "t1",
@@ -32,76 +32,8 @@
     {
       "modelId": "gpt-6.3-astra",
       "family": "OpenAI Codex CLI",
-      "effort": "medium",
-      "elapsedSec": 23.94,
-      "passed": 15,
-      "total": 15,
-      "passRatePct": 100,
-      "tasks": {
-        "t1": {
-          "passed": 6,
-          "total": 6,
-          "errors": [],
-          "loc": 22,
-          "code": "def allocate_cents(total_cents: int, weights: list[int]) -> list[int]:\n    if total_cents < 0 or not weights or any(w < 0 for w in weights):\n        raise ValueError('Invalid total or weights')\n\n    total_weight = sum(weights)\n    if total_weight == 0:\n        raise ValueError('Total weight must be positive')\n\n    result = []\n    remainders = []\n    for weight in weights:\n        cents, remainder = divmod(total_cents * weight, total_weight)\n        result.append(cents)\n        remainders.append(remainder)\n\n    remaining = total_cents - sum(result)\n    order = sorted(range(len(weights)),\n                   key=lambda i: (-remainders[i], -weights[i], i))\n    for i in order[:remaining]:\n        result[i] += 1\n\n    return result\n"
-        },
-        "t2": {
-          "passed": 5,
-          "total": 5,
-          "errors": [],
-          "adv60kbMs": 0.6,
-          "loc": 20,
-          "code": "import re\n\n\n_BEARER = re.compile(r'(?i:Bearer)[ \\t]+[A-Za-z0-9._~+/=-]{12,}')\n_SECRET = re.compile(r'sk-[A-Za-z0-9_-]{16,}|AIza[0-9A-Za-z_-]{30,}')\n_KEY_VALUE = re.compile(\n    r'\\b((?i:api_key|password|token|secret)[ \\t]*[:=][ \\t]*)(\\S{4,})'\n)\n_REDACTED = '[REDACTED]'\n\n\ndef redact_log(text: str) -> str:\n    def replace_value(match: re.Match) -> str:\n        if match.group(2) == _REDACTED:\n            return match.group(0)\n        return match.group(1) + _REDACTED\n\n    text = _BEARER.sub('Bearer [REDACTED]', text)\n    text = _KEY_VALUE.sub(replace_value, text)\n    return _SECRET.sub(_REDACTED, text)\n"
-        },
-        "t3": {
-          "passed": 4,
-          "total": 4,
-          "errors": [],
-          "loc": 31,
-          "code": "def merge_intervals_sql() -> str:\n    return '''\n    WITH starts AS (\n        SELECT tenant, start_ts, MAX(end_ts) AS end_ts\n        FROM events\n        GROUP BY tenant, start_ts\n    ), previous AS (\n        SELECT tenant, start_ts, end_ts,\n               MAX(end_ts) OVER (\n                   PARTITION BY tenant\n                   ORDER BY start_ts\n                   ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING\n               ) AS prev_max_end\n        FROM starts\n    ), grouped AS (\n        SELECT tenant, start_ts, end_ts,\n               SUM(CASE\n                       WHEN prev_max_end IS NULL OR start_ts > prev_max_end\n                       THEN 1 ELSE 0\n                   END) OVER (\n                       PARTITION BY tenant\n                       ORDER BY start_ts\n                       ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n                   ) AS group_id\n        FROM previous\n    )\n    SELECT tenant, MIN(start_ts) AS merged_start, MAX(end_ts) AS merged_end\n    FROM grouped\n    GROUP BY tenant, group_id\n    ORDER BY tenant ASC, merged_start ASC\n    '''\n"
-        }
-      },
-      "totalLines": 73
-    },
-    {
-      "modelId": "claude-opus-5-6",
-      "family": "Anthropic Claude Code CLI",
-      "effort": "medium",
-      "elapsedSec": 30.13,
-      "passed": 15,
-      "total": 15,
-      "passRatePct": 100,
-      "tasks": {
-        "t1": {
-          "passed": 6,
-          "total": 6,
-          "errors": [],
-          "loc": 19,
-          "code": "def allocate_cents(total_cents: int, weights: list[int]) -> list[int]:\n    if total_cents < 0:\n        raise ValueError(\"total_cents must be non-negative\")\n    if not weights:\n        raise ValueError(\"weights must be non-empty\")\n    if any(w < 0 for w in weights):\n        raise ValueError(\"weights must be non-negative\")\n    weight_sum = sum(weights)\n    if weight_sum == 0:\n        raise ValueError(\"total weight must be positive\")\n\n    # All shares have denominator weight_sum, so integer remainders compare exactly.\n    parts = [divmod(total_cents * w, weight_sum) for w in weights]\n    result = [floor for floor, _ in parts]\n    leftover = total_cents - sum(result)\n    order = sorted(range(len(weights)), key=lambda i: (-parts[i][1], -weights[i], i))\n    for i in order[:leftover]:\n        result[i] += 1\n    return result\n"
-        },
-        "t2": {
-          "passed": 5,
-          "total": 5,
-          "errors": [],
-          "adv60kbMs": 0.84,
-          "loc": 15,
-          "code": "import re\n\n_BEARER = re.compile(r\"(?i:Bearer)[ \\t]+[A-Za-z0-9._~+/=-]{12,}\")\n_API_KEY = re.compile(r\"sk-[A-Za-z0-9_-]{16,}|AIza[0-9A-Za-z_-]{30,}\")\n_KEY_VALUE = re.compile(\n    r\"\\b((?:api_key|password|token|secret)[ \\t]*[=:][ \\t]*)\"\n    r\"(?!\\[REDACTED\\](?!\\S))\\S{4,}\",\n    re.IGNORECASE,\n)\n\n\ndef redact_log(text: str) -> str:\n    text = _BEARER.sub(\"Bearer [REDACTED]\", text)\n    text = _API_KEY.sub(\"[REDACTED]\", text)\n    return _KEY_VALUE.sub(r\"\\1[REDACTED]\", text)\n"
-        },
-        "t3": {
-          "passed": 4,
-          "total": 4,
-          "errors": [],
-          "loc": 28,
-          "code": "def merge_intervals_sql() -> str:\n    # The running SUM uses the default RANGE frame so duplicate intervals (peers)\n    # always land in the same group.\n    return \"\"\"\nSELECT tenant, MIN(start_ts) AS merged_start, MAX(end_ts) AS merged_end\nFROM (\n    SELECT tenant, start_ts, end_ts,\n           SUM(is_new) OVER (\n               PARTITION BY tenant\n               ORDER BY start_ts, end_ts\n           ) AS grp\n    FROM (\n        SELECT tenant, start_ts, end_ts,\n               CASE WHEN start_ts <= prev_max_end THEN 0 ELSE 1 END AS is_new\n        FROM (\n            SELECT tenant, start_ts, end_ts,\n                   MAX(end_ts) OVER (\n                       PARTITION BY tenant\n                       ORDER BY start_ts, end_ts\n                       ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING\n                   ) AS prev_max_end\n            FROM events\n        ) AS ordered\n    ) AS flagged\n) AS grouped\nGROUP BY tenant, grp\nORDER BY tenant ASC, merged_start ASC\n\"\"\".strip()\n"
-        }
-      },
-      "totalLines": 62
-    },
-    {
-      "modelId": "gemini-helium-xhigh",
-      "family": "Google Antigravity",
       "effort": "xhigh",
-      "elapsedSec": 41.2,
+      "elapsedSec": 66.41,
       "passed": 15,
       "total": 15,
       "passRatePct": 100,
@@ -111,25 +43,93 @@
           "total": 6,
           "errors": [],
           "loc": 30,
-          "code": "def allocate_cents(total_cents: int, weights: list[int]) -> list[int]:\n    if isinstance(total_cents, bool) or not isinstance(total_cents, int) or total_cents < 0:\n        raise ValueError(\"total_cents must be a non-negative integer\")\n    weights_list = list(weights)\n    if not weights_list:\n        raise ValueError(\"weights must be non-empty\")\n    total_weight = 0\n    for w in weights_list:\n        if isinstance(w, bool) or not isinstance(w, int) or w < 0:\n            raise ValueError(\"all weights must be non-negative integers\")\n        total_weight += w\n    if total_weight <= 0:\n        raise ValueError(\"sum of weights must be positive\")\n\n    shares: list[int] = []\n    remainders: list[tuple[int, int, int]] = []\n    allocated = 0\n    for i, w in enumerate(weights_list):\n        share, rem = divmod(total_cents * w, total_weight)\n        shares.append(share)\n        remainders.append((rem, w, i))\n        allocated += share\n\n    remaining = total_cents - allocated\n    if remaining:\n        remainders.sort(key=lambda item: (-item[0], -item[1], item[2]))\n        for idx in range(remaining):\n            shares[remainders[idx][2]] += 1\n\n    return shares\n"
+          "code": "def _is_integer(value: object) -> bool:\n    return isinstance(value, int) and not isinstance(value, bool)\n\n\ndef allocate_cents(total_cents: int, weights: list[int]) -> list[int]:\n    if not _is_integer(total_cents) or total_cents < 0:\n        raise ValueError('total_cents must be a nonnegative integer')\n    if not isinstance(weights, list) or not weights:\n        raise ValueError('weights must be a nonempty list')\n    if any(not _is_integer(w) or w < 0 for w in weights):\n        raise ValueError('weights must be nonnegative integers')\n\n    total_weight = sum(weights)\n    if total_weight == 0:\n        raise ValueError('total weight must be positive')\n\n    allocations = []\n    priority = []\n    for index, weight in enumerate(weights):\n        share, remainder = divmod(total_cents * weight, total_weight)\n        allocations.append(share)\n        priority.append((-remainder, -weight, index))\n\n    leftover = total_cents - sum(allocations)\n    if leftover:\n        priority.sort()\n        for _, _, index in priority[:leftover]:\n            allocations[index] += 1\n\n    return allocations\n"
         },
         "t2": {
           "passed": 5,
           "total": 5,
           "errors": [],
-          "adv60kbMs": 0.67,
-          "loc": 26,
-          "code": "import re\n\n_BEARER_RE = re.compile(r\"\\bbearer[ \\t]+[A-Za-z0-9._~+/=-]{12,}\", re.IGNORECASE)\n_KEY_RE = re.compile(r\"(?<![A-Za-z0-9])(?:sk-[A-Za-z0-9_-]{16,}|AIza[0-9A-Za-z_-]{30,})\")\n_KV_RE = re.compile(\n    r\"(\\b(?:api_key|password|token|secret)(?:[ \\t]*=[ \\t]*|:[ \\t]*))(\\S+)\",\n    re.IGNORECASE,\n)\n_REDACTED_AFTER_BEARER_RE = re.compile(r\"[ \\t]+\\[REDACTED\\]\")\n\n\ndef _replace_kv(match: re.Match[str]) -> str:\n    val = match.group(2)\n    if len(val) < 4 or val == \"[REDACTED]\":\n        return match.group(0)\n    if val.lower() == \"bearer\" and _REDACTED_AFTER_BEARER_RE.match(\n        match.string, match.end()\n    ):\n        return match.group(0)\n    return f\"{match.group(1)}[REDACTED]\"\n\n\ndef redact_log(text: str) -> str:\n    text = _BEARER_RE.sub(\"Bearer [REDACTED]\", text)\n    text = _KEY_RE.sub(\"[REDACTED]\", text)\n    return _KV_RE.sub(_replace_kv, text)\n"
+          "adv60kbMs": 0.8,
+          "loc": 19,
+          "code": "import re\n\n\n_BEARER = re.compile(\n    r'\\b(?ai:Bearer)[ \\t]+[A-Za-z0-9._~+/=-]{12,}'\n)\n\n_SECRET = re.compile(\n    r'sk-[A-Za-z0-9_-]{16,}'\n    r'|AIza[0-9A-Za-z_-]{30,}'\n    r'|(?P<prefix>\\b(?ai:api_key|password|token|secret)\\b[ \\t]*+[=:][ \\t]*+)'\n    r'(?!(?:(?ai:Bearer)[ \\t]+)?\\[REDACTED\\])\\S{4,}'\n)\n\n\ndef redact_log(text: str) -> str:\n    # Process Bearer credentials first so an assignment cannot hide the token.\n    text = _BEARER.sub('Bearer [REDACTED]', text)\n    return _SECRET.sub(r'\\g<prefix>[REDACTED]', text)\n"
         },
         "t3": {
           "passed": 4,
           "total": 4,
           "errors": [],
-          "loc": 29,
-          "code": "def merge_intervals_sql() -> str:\n    return (\n        \"SELECT tenant, MIN(start_ts) AS merged_start, MAX(end_ts) AS merged_end \"\n        \"FROM (\"\n        \"SELECT tenant, start_ts, end_ts, \"\n        \"SUM(is_new) OVER (\"\n        \"PARTITION BY tenant ORDER BY rn ASC \"\n        \"ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\"\n        \") AS grp_id \"\n        \"FROM (\"\n        \"SELECT tenant, start_ts, end_ts, rn, \"\n        \"CASE WHEN prev_max_end IS NULL OR start_ts > prev_max_end THEN 1 ELSE 0 END AS is_new \"\n        \"FROM (\"\n        \"SELECT tenant, start_ts, end_ts, rn, \"\n        \"MAX(end_ts) OVER (\"\n        \"PARTITION BY tenant ORDER BY rn ASC \"\n        \"ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING\"\n        \") AS prev_max_end \"\n        \"FROM (\"\n        \"SELECT tenant, start_ts, end_ts, \"\n        \"ROW_NUMBER() OVER (PARTITION BY tenant ORDER BY start_ts ASC, end_ts ASC) AS rn \"\n        \"FROM events\"\n        \") AS ranked\"\n        \") AS windowed\"\n        \") AS marked\"\n        \") AS grouped \"\n        \"GROUP BY tenant, grp_id \"\n        \"ORDER BY tenant ASC, merged_start ASC\"\n    )\n"
+          "loc": 37,
+          "code": "def merge_intervals_sql() -> str:\n    return \"\"\"\n    WITH by_start AS (\n        SELECT tenant, start_ts, MAX(end_ts) AS end_ts\n        FROM events\n        GROUP BY tenant, start_ts\n    ),\n    bounds AS (\n        SELECT tenant, start_ts, end_ts,\n               MAX(end_ts) OVER (\n                   PARTITION BY tenant\n                   ORDER BY start_ts\n                   ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING\n               ) AS prior_max_end\n        FROM by_start\n    ),\n    numbered AS (\n        SELECT tenant, start_ts, end_ts,\n               SUM(\n                   CASE\n                       WHEN prior_max_end IS NULL OR start_ts > prior_max_end\n                       THEN 1 ELSE 0\n                   END\n               ) OVER (\n                   PARTITION BY tenant\n                   ORDER BY start_ts\n                   ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n               ) AS group_id\n        FROM bounds\n    )\n    SELECT tenant,\n           MIN(start_ts) AS merged_start,\n           MAX(end_ts) AS merged_end\n    FROM numbered\n    GROUP BY tenant, group_id\n    ORDER BY tenant ASC, merged_start ASC\n    \"\"\".strip()\n"
         }
       },
-      "totalLines": 85
+      "totalLines": 86
+    },
+    {
+      "modelId": "claude-opus-5-6",
+      "family": "Anthropic Claude Code CLI",
+      "effort": "xhigh",
+      "elapsedSec": 75.14,
+      "passed": 15,
+      "total": 15,
+      "passRatePct": 100,
+      "tasks": {
+        "t1": {
+          "passed": 6,
+          "total": 6,
+          "errors": [],
+          "loc": 45,
+          "code": "\"\"\"Exact allocation of integer cents across integer weights.\"\"\"\n\n\ndef _is_plain_int(value: object) -> bool:\n    return isinstance(value, int) and not isinstance(value, bool)\n\n\ndef allocate_cents(total_cents: int, weights: list[int]) -> list[int]:\n    \"\"\"Split total_cents in proportion to weights using the largest-remainder method.\n\n    Leftover cents go to the largest fractional remainder, then the largest\n    weight, then the smallest index. The result always sums to total_cents.\n    \"\"\"\n    if not _is_plain_int(total_cents):\n        raise ValueError(\"total_cents must be an integer\")\n    if total_cents < 0:\n        raise ValueError(\"total_cents must be non-negative\")\n    if not isinstance(weights, (list, tuple)) or not weights:\n        raise ValueError(\"weights must be a non-empty list of integers\")\n    if not all(_is_plain_int(weight) for weight in weights):\n        raise ValueError(\"weights must contain only integers\")\n    if any(weight < 0 for weight in weights):\n        raise ValueError(\"weights must be non-negative\")\n\n    total_weight = sum(weights)\n    if total_weight == 0:\n        raise ValueError(\"total weight must be positive\")\n\n    # All remainders share the denominator total_weight, so they compare exactly as integers.\n    shares: list[int] = []\n    remainders: list[int] = []\n    for weight in weights:\n        share, remainder = divmod(total_cents * weight, total_weight)\n        shares.append(share)\n        remainders.append(remainder)\n\n    leftover = total_cents - sum(shares)\n    priority = sorted(\n        range(len(weights)),\n        key=lambda index: (-remainders[index], -weights[index], index),\n    )\n    for index in priority[:leftover]:\n        shares[index] += 1\n\n    return shares\n"
+        },
+        "t2": {
+          "passed": 5,
+          "total": 5,
+          "errors": [],
+          "adv60kbMs": 0.94,
+          "loc": 36,
+          "code": "\"\"\"Linear-time redaction of secrets in log text.\"\"\"\n\nimport re\n\n_REDACTED = \"[REDACTED]\"\n\n# Possessive quantifiers and bounded lookaheads prevent backtracking blowups,\n# which keeps every scan linear in the length of the input.\n_LABELLED_SECRET = re.compile(\n    r\"\"\"\n    \\b(?i:bearer)[ \\t]++[A-Za-z0-9._~+/=-]{12,}+\n    |\n    (?P<prefix>\\b(?i:api_key|password|token|secret)\\b[ \\t]*+[=:][ \\t]*+)\n    (?!\\[REDACTED\\])\n    (?!(?i:bearer)[ \\t]++(?:\\[REDACTED\\]|[A-Za-z0-9._~+/=-]{12}))\n    \\S{4,}+\n    \"\"\",\n    re.VERBOSE,\n)\n\n_VENDOR_KEY = re.compile(r\"sk-[A-Za-z0-9_-]{16,}+|AIza[0-9A-Za-z_-]{30,}+\")\n\n\ndef _redact_labelled(match: re.Match[str]) -> str:\n    prefix = match[\"prefix\"]\n    if prefix is None:\n        return f\"Bearer {_REDACTED}\"\n    return f\"{prefix}{_REDACTED}\"\n\n\ndef redact_log(text: str) -> str:\n    \"\"\"Return text with bearer tokens, vendor keys and key/value secrets redacted.\"\"\"\n    # Labelled secrets go first so a vendor-key match cannot swallow a label\n    # such as \"...-token\" and leave its value exposed.\n    text = _LABELLED_SECRET.sub(_redact_labelled, text)\n    return _VENDOR_KEY.sub(_REDACTED, text)\n"
+        },
+        "t3": {
+          "passed": 4,
+          "total": 4,
+          "errors": [],
+          "loc": 49,
+          "code": "\"\"\"SQLite query that merges overlapping and touching intervals per tenant.\"\"\"\n\n_MERGE_INTERVALS_SQL = \"\"\"\nSELECT\n    tenant,\n    MIN(start_ts) AS merged_start,\n    MAX(end_ts) AS merged_end\nFROM (\n    SELECT\n        tenant,\n        start_ts,\n        end_ts,\n        SUM(starts_island) OVER (\n            PARTITION BY tenant\n            ORDER BY start_ts, end_ts\n            ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n        ) AS island_id\n    FROM (\n        SELECT\n            tenant,\n            start_ts,\n            end_ts,\n            CASE\n                WHEN start_ts <= MAX(end_ts) OVER (\n                    PARTITION BY tenant\n                    ORDER BY start_ts, end_ts\n                    ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING\n                ) THEN 0\n                ELSE 1\n            END AS starts_island\n        FROM (\n            SELECT DISTINCT tenant, start_ts, end_ts\n            FROM events\n        ) AS unique_events\n    ) AS flagged_events\n) AS islands\nGROUP BY tenant, island_id\nORDER BY tenant ASC, merged_start ASC\n\"\"\".strip()\n\n\ndef merge_intervals_sql() -> str:\n    \"\"\"Return a SELECT yielding (tenant, merged_start, merged_end) rows.\n\n    An interval opens a new island only when it starts after the running\n    maximum end of all earlier intervals for the same tenant, so nested,\n    overlapping, duplicate, point and touching intervals are merged.\n    \"\"\"\n    return _MERGE_INTERVALS_SQL\n"
+        }
+      },
+      "totalLines": 130
+    },
+    {
+      "modelId": "gemini-4-neon-xhigh",
+      "family": "Google Antigravity",
+      "effort": "xhigh",
+      "elapsedSec": 452.77,
+      "passed": 15,
+      "total": 15,
+      "passRatePct": 100,
+      "tasks": {
+        "t1": {
+          "passed": 6,
+          "total": 6,
+          "errors": [],
+          "loc": 49,
+          "code": "from collections.abc import Sequence\n\n\ndef _is_strict_int(value: object) -> bool:\n    return isinstance(value, int) and not isinstance(value, bool)\n\n\ndef allocate_cents(total_cents: int, weights: list[int]) -> list[int]:\n    if not _is_strict_int(total_cents) or total_cents < 0:\n        raise ValueError(\"total_cents must be a non-negative integer\")\n\n    if isinstance(weights, (str, bytes, bytearray, memoryview)) or not isinstance(\n        weights, Sequence\n    ):\n        raise ValueError(\"weights must be a non-empty sequence of non-negative integers\")\n\n    if len(weights) == 0:\n        raise ValueError(\"weights must not be empty\")\n\n    validated_weights: list[int] = []\n    total_weight = 0\n    for weight in weights:\n        if not _is_strict_int(weight) or weight < 0:\n            raise ValueError(\"each weight must be a non-negative integer\")\n        validated_weights.append(weight)\n        total_weight += weight\n\n    if total_weight == 0:\n        raise ValueError(\"total weight must be positive\")\n\n    allocations: list[int] = []\n    remainders: list[int] = []\n    allocated = 0\n    for weight in validated_weights:\n        base, remainder = divmod(total_cents * weight, total_weight)\n        allocations.append(base)\n        remainders.append(remainder)\n        allocated += base\n\n    leftover = total_cents - allocated\n    if leftover > 0:\n        order = sorted(\n            range(len(validated_weights)),\n            key=lambda idx: (-remainders[idx], -validated_weights[idx], idx),\n        )\n        for idx in order[:leftover]:\n            allocations[idx] += 1\n\n    return allocations\n"
+        },
+        "t2": {
+          "passed": 5,
+          "total": 5,
+          "errors": [],
+          "adv60kbMs": 1.39,
+          "loc": 105,
+          "code": "import re\n\n_TRAILING_DELIMS = frozenset(',;)}]\"' + \"'\")\n\n_REDACT_RE = re.compile(\n    r\"(?P<kv_prefix>\"\n    r'(?:(?<!\\w)\"(?i:api_key|password|token|secret)\"[ \\t]*+[:=][ \\t]*+'\n    r\"|(?<!\\w)'(?i:api_key|password|token|secret)'[ \\t]*+[:=][ \\t]*+\"\n    r\"|\\b(?i:api_key|password|token|secret)\\b[ \\t]*+[:=][ \\t]*+)\"\n    r\")\"\n    r\"(?P<kv_val>\"\n    r'\"(?i:bearer)[ \\t]++(?:[A-Za-z0-9._~+/=-]{12,}|\\[REDACTED\\])\"(?=\\Z|[\\s,;)}\\]])'\n    r\"|'(?i:bearer)[ \\t]++(?:[A-Za-z0-9._~+/=-]{12,}|\\[REDACTED\\])'(?=\\Z|[\\s,;)}\\]])\"\n    r\"|(?i:bearer)[ \\t]++(?:[A-Za-z0-9._~+/=-]{12,}|\\[REDACTED\\])\"\n    r'|\"[^\"\\s]*+\"(?=\\Z|[\\s,;)}\\]])'\n    r\"|'[^'\\s]*+'(?=\\Z|[\\s,;)}\\]])\"\n    r\"|\\S++\"\n    r\")\"\n    r\"|(?P<bearer>\\b(?i:bearer)[ \\t]++[A-Za-z0-9._~+/=-]{12,})\"\n    r\"|(?P<prefix_secret>\\b(?:sk-[A-Za-z0-9_-]{16,}|AIza[0-9A-Za-z_-]{30,}))\"\n)\n\n_BEARER_VALUE_RE = re.compile(\n    r\"(?i:bearer)[ \\t]++(?:(?P<redacted>\\[REDACTED\\])|[A-Za-z0-9._~+/=-]{12,})\\Z\"\n)\n\n\ndef _split_trailing_delim(value: str) -> tuple[str, str]:\n    if not value or value[-1] not in _TRAILING_DELIMS:\n        return value, \"\"\n    end = len(value)\n    paren_bal = value.count(\")\") - value.count(\"(\")\n    brace_bal = value.count(\"}\") - value.count(\"{\")\n    bracket_bal = value.count(\"]\") - value.count(\"[\")\n    dquote_odd = value.count('\"') & 1\n    squote_odd = value.count(\"'\") & 1\n    while end > 0:\n        ch = value[end - 1]\n        if ch in \",;\":\n            end -= 1\n        elif ch == \")\" and paren_bal > 0:\n            end -= 1\n            paren_bal -= 1\n        elif ch == \"}\" and brace_bal > 0:\n            end -= 1\n            brace_bal -= 1\n        elif ch == \"]\" and bracket_bal > 0:\n            end -= 1\n            bracket_bal -= 1\n        elif ch == '\"' and dquote_odd:\n            end -= 1\n            dquote_odd = 0\n        elif ch == \"'\" and squote_odd:\n            end -= 1\n            squote_odd = 0\n        else:\n            break\n    return value[:end], value[end:]\n\n\ndef _replace_match(match: re.Match[str]) -> str:\n    last = match.lastgroup\n    if last == \"bearer\":\n        return \"Bearer [REDACTED]\"\n    if last == \"prefix_secret\":\n        return \"[REDACTED]\"\n\n    prefix = match.group(\"kv_prefix\")\n    val = match.group(\"kv_val\")\n\n    if (\n        len(val) >= 2\n        and val[0] == val[-1]\n        and val[0] in ('\"', \"'\")\n        and val[0] not in val[1:-1]\n    ):\n        quote = val[0]\n        inner = val[1:-1]\n        if inner and inner[0] in (\"b\", \"B\"):\n            bearer_match = _BEARER_VALUE_RE.match(inner)\n            if bearer_match is not None:\n                if bearer_match.group(\"redacted\") is not None:\n                    return match.group(0)\n                return f\"{prefix}{quote}Bearer [REDACTED]{quote}\"\n        if inner == \"[REDACTED]\" or len(inner) < 4:\n            return match.group(0)\n        return f\"{prefix}{quote}[REDACTED]{quote}\"\n\n    if val[0] in (\"b\", \"B\"):\n        bearer_match = _BEARER_VALUE_RE.match(val)\n        if bearer_match is not None:\n            if bearer_match.group(\"redacted\") is not None:\n                return match.group(0)\n            return f\"{prefix}Bearer [REDACTED]\"\n\n    core, suffix = _split_trailing_delim(val)\n    if core == \"[REDACTED]\" or len(core) < 4:\n        return match.group(0)\n    return f\"{prefix}[REDACTED]{suffix}\"\n\n\ndef redact_log(text: str) -> str:\n    if not text:\n        return text\n    return _REDACT_RE.sub(_replace_match, text)\n"
+        },
+        "t3": {
+          "passed": 4,
+          "total": 4,
+          "errors": [],
+          "loc": 45,
+          "code": "_MERGE_INTERVALS_SQL = '''SELECT\n    tenant,\n    MIN(start_ts) AS merged_start,\n    MAX(end_ts) AS merged_end\nFROM (\n    SELECT\n        tenant,\n        start_ts,\n        end_ts,\n        SUM(\n            CASE\n                WHEN prev_max_end IS NULL OR start_ts > prev_max_end THEN 1\n                ELSE 0\n            END\n        ) OVER (\n            PARTITION BY tenant\n            ORDER BY start_ts ASC\n            ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n        ) AS grp\n    FROM (\n        SELECT\n            tenant,\n            start_ts,\n            end_ts,\n            MAX(end_ts) OVER (\n                PARTITION BY tenant\n                ORDER BY start_ts ASC\n                ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING\n            ) AS prev_max_end\n        FROM (\n            SELECT\n                tenant,\n                start_ts,\n                MAX(end_ts) AS end_ts\n            FROM events\n            GROUP BY tenant, start_ts\n        ) AS collapsed\n    ) AS bounded\n) AS grouped\nGROUP BY tenant, grp\nORDER BY tenant ASC, merged_start ASC'''\n\n\ndef merge_intervals_sql() -> str:\n    return _MERGE_INTERVALS_SQL\n"
+        }
+      },
+      "totalLines": 199
     }
   ]
 }
