@@ -8,6 +8,9 @@ Machine-readable JSON benchmark bundles published by **[LatteMap](https://lattem
 - [`exports/all-benchmarks-history.json`](./exports/all-benchmarks-history.json): Archive of 16 captured benchmark runs across 10 suites.
 - [`exports/edge-cases-catalog.json`](./exports/edge-cases-catalog.json): Structured catalog of all 30 adversarial backend and systems traps plus the 10-part review prompt ([live manual](https://lattemap.ai/edge-cases/)).
 - [`exports/reasoning-effort-study.json`](./exports/reasoning-effort-study.json): Medium vs `xhigh` longitudinal deltas, role allocation matrix, and workflow prompts ([live study](https://lattemap.ai/studies/)).
+- [`exports/codex-vs-claude-code.json`](./exports/codex-vs-claude-code.json): Pairwise 10-suite / 30-task head-to-head comparison between OpenAI Codex CLI (`gpt-6.3-astra`) and Anthropic Claude Code (`claude-opus-4-7`) ([live comparison](https://lattemap.ai/codex-vs-claude-code/)).
+- [`exports/claude-vs-gemini.json`](./exports/claude-vs-gemini.json): Pairwise 10-suite / 30-task head-to-head comparison between Anthropic Claude Opus (`claude-opus-4-7`) and Google Gemini 4 Neon (`gemini-4.0-neon`) ([live comparison](https://lattemap.ai/claude-vs-gemini/)).
+- [`exports/claude-vs-chatgpt-vs-gemini.json`](./exports/claude-vs-chatgpt-vs-gemini.json): Three-model coding comparison segmented by runtime stack across Python 3.15 & SQLite, Node.js 24 & TypeScript, and Swift 6.4 ([live comparison](https://lattemap.ai/claude-vs-chatgpt-vs-gemini/)).
 - Live LLM index: https://lattemap.ai/llms.txt (full corpus: https://lattemap.ai/llms-full.txt).
 
 ## 10 Benchmark Suites
