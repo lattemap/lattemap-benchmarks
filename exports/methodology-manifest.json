@@ -19,35 +19,36 @@
   },
   "capturedOn": "2026-12-31",
   "capturedDateLabel": "Dec 31, 2026",
-  "totalSuites": 13,
-  "totalTasks": 39,
-  "assertionsPerModel": 216,
-  "totalAssertionExecutions": 648,
-  "totalSubmissions": 117,
-  "totalArchivedRuns": 19,
+  "totalSuites": 16,
+  "totalTasks": 48,
+  "assertionsPerModel": 270,
+  "totalPassed": 808,
+  "totalAssertionExecutions": 810,
+  "totalSubmissions": 144,
+  "totalArchivedRuns": 22,
   "captureDates": [
     "2026-12-25",
     "2026-12-27",
     "2026-12-29",
     "2026-12-31"
   ],
-  "totalPagesInManifest": 25,
-  "totalJsonExports": 27,
+  "totalPagesInManifest": 32,
+  "totalJsonExports": 34,
   "toolchains": [
     {
       "trackLabel": "Python 3.15 & SQLite 3.55",
       "compilerOrRuntime": "CPython 3.15.3 + bundled SQLite 3.55",
       "invocationFlags": "python3 -B (stdlib only, zero third-party packages)",
-      "suiteCount": 5,
-      "taskCount": 15,
+      "suiteCount": 6,
+      "taskCount": 18,
       "timingMethod": "time.perf_counter() warm median / single-pass 50 ms ceiling"
     },
     {
       "trackLabel": "Node.js 24 & Native TypeScript",
       "compilerOrRuntime": "Node.js v24.24.0 V8 ESM + native erasable TypeScript",
       "invocationFlags": "node --input-type=module / native .ts type-stripping (zero npm deps)",
-      "suiteCount": 6,
-      "taskCount": 18,
+      "suiteCount": 7,
+      "taskCount": 21,
       "timingMethod": "performance.now() warm median / adversarial batch 50 ms ceiling"
     },
     {
@@ -65,6 +66,14 @@
       "suiteCount": 1,
       "taskCount": 3,
       "timingMethod": "Dual-pass: ASan/UBSan correctness gate + -O3 warm median of 7 runs on 200k map ops"
+    },
+    {
+      "trackLabel": "ISO C++23 Native Systems",
+      "compilerOrRuntime": "Apple Clang++ 21 + libc++ (arm64-apple-darwin)",
+      "invocationFlags": "clang++ -std=c++23 -O3 -Wall -Wextra -Werror + -fsanitize=address,undefined",
+      "suiteCount": 1,
+      "taskCount": 3,
+      "timingMethod": "Dual-pass: ASan/UBSan correctness gate + -O3 warm median of 7 runs on 1.92 MB UTF-8"
     }
   ],
   "manifestRows": [
@@ -200,123 +209,193 @@
     },
     {
       "entryNumber": 14,
+      "kind": "suite",
+      "kindLabel": "Benchmark suite",
+      "title": "C++23 Systems & RAII",
+      "canonicalPath": "/benchmarks/cpp23-systems-core/",
+      "markdownPath": "/benchmarks/cpp23-systems-core/index.md",
+      "exportPath": "/exports/cpp23-systems-benchmark.json",
+      "scopeNote": "18 checks/model · 9 verbatim submissions · captured 2026-12-31"
+    },
+    {
+      "entryNumber": 15,
+      "kind": "suite",
+      "kindLabel": "Benchmark suite",
+      "title": "SQLite 3.55 FTS5 & JSONB",
+      "canonicalPath": "/benchmarks/sqlite-query-engine/",
+      "markdownPath": "/benchmarks/sqlite-query-engine/index.md",
+      "exportPath": "/exports/sqlite-query-engine-benchmark.json",
+      "scopeNote": "18 checks/model · 9 verbatim submissions · captured 2026-12-31"
+    },
+    {
+      "entryNumber": 16,
+      "kind": "suite",
+      "kindLabel": "Benchmark suite",
+      "title": "Node 24 SQLite & Binary",
+      "canonicalPath": "/benchmarks/node-sqlite-binary-core/",
+      "markdownPath": "/benchmarks/node-sqlite-binary-core/index.md",
+      "exportPath": "/exports/node-sqlite-binary-benchmark.json",
+      "scopeNote": "18 checks/model · 9 verbatim submissions · captured 2026-12-31"
+    },
+    {
+      "entryNumber": 17,
+      "kind": "study",
+      "kindLabel": "Empirical study",
+      "title": "All 16 Coding Benchmarks Directory",
+      "canonicalPath": "/benchmarks/",
+      "markdownPath": "/benchmarks/index.md",
+      "exportPath": "/exports/benchmarks-directory.json",
+      "scopeNote": "Interactive directory of all 16 suites (48 tasks, 144 listings) by runtime track"
+    },
+    {
+      "entryNumber": 18,
       "kind": "study",
       "kindLabel": "Empirical study",
       "title": "Python 3.15 & SQLite 3.55 Coding Benchmark Hub",
       "canonicalPath": "/python-coding-benchmark/",
       "markdownPath": "/python-coding-benchmark/index.md",
       "exportPath": "/exports/python-coding-benchmark.json",
-      "scopeNote": "5 Python/SQLite suites (15 tasks, 81/81 checks/model, 45 submissions)"
+      "scopeNote": "6 Python/SQLite suites (18 tasks, 99 checks/model, 54 submissions)"
     },
     {
-      "entryNumber": 15,
+      "entryNumber": 19,
       "kind": "study",
       "kindLabel": "Empirical study",
       "title": "TypeScript & Node.js 24 Coding Benchmark Hub",
       "canonicalPath": "/typescript-coding-benchmark/",
       "markdownPath": "/typescript-coding-benchmark/index.md",
       "exportPath": "/exports/typescript-coding-benchmark.json",
-      "scopeNote": "6 Node 24/TS suites (18 tasks, 99/99 checks/model, 54 submissions)"
+      "scopeNote": "7 Node 24/TS suites (21 tasks, 117/117 checks/model, 63 submissions)"
     },
     {
-      "entryNumber": 16,
+      "entryNumber": 20,
+      "kind": "study",
+      "kindLabel": "Empirical study",
+      "title": "C++23, C23 & Swift 6.4 Systems Coding Benchmark Hub",
+      "canonicalPath": "/systems-coding-benchmark/",
+      "markdownPath": "/systems-coding-benchmark/index.md",
+      "exportPath": "/exports/systems-coding-benchmark.json",
+      "scopeNote": "3 compiled native suites (9 tasks, 54/54 checks/model: Swift 6.4 -O; C23 & C++23 under ASan/UBSan)"
+    },
+    {
+      "entryNumber": 21,
+      "kind": "study",
+      "kindLabel": "Empirical study",
+      "title": "SQL & SQLite 3.55 Query Engine Coding Benchmark Hub",
+      "canonicalPath": "/sql-coding-benchmark/",
+      "markdownPath": "/sql-coding-benchmark/index.md",
+      "exportPath": "/exports/sql-coding-benchmark.json",
+      "scopeNote": "5 SQL/SQLite suites (15 tasks: FTS5, JSONB covering indexes, window CTEs, keyset CAS, node:sqlite)"
+    },
+    {
+      "entryNumber": 22,
       "kind": "comparison",
       "kindLabel": "Model comparison",
       "title": "Codex vs Claude Code Pairwise Benchmark",
       "canonicalPath": "/codex-vs-claude-code/",
       "markdownPath": "/codex-vs-claude-code/index.md",
       "exportPath": "/exports/codex-vs-claude-code.json",
-      "scopeNote": "All 39 paired tasks, LOC deltas, generation speed, and routing prompt"
+      "scopeNote": "All 48 paired tasks, LOC deltas, generation speed, and routing prompt"
     },
     {
-      "entryNumber": 17,
+      "entryNumber": 23,
       "kind": "comparison",
       "kindLabel": "Model comparison",
       "title": "Claude vs Gemini Pairwise Benchmark",
       "canonicalPath": "/claude-vs-gemini/",
       "markdownPath": "/claude-vs-gemini/index.md",
       "exportPath": "/exports/claude-vs-gemini.json",
-      "scopeNote": "All 39 paired tasks comparing Claude generation speed vs Gemini hot loops"
+      "scopeNote": "All 48 paired tasks comparing Claude generation speed vs Gemini hot loops"
     },
     {
-      "entryNumber": 18,
+      "entryNumber": 24,
       "kind": "comparison",
       "kindLabel": "Model comparison",
       "title": "Codex vs Gemini Pairwise Benchmark",
       "canonicalPath": "/codex-vs-gemini/",
       "markdownPath": "/codex-vs-gemini/index.md",
       "exportPath": "/exports/codex-vs-gemini.json",
-      "scopeNote": "All 39 paired tasks comparing Codex compactness vs Gemini byte/pointer scanners"
+      "scopeNote": "All 48 paired tasks comparing Codex compactness vs Gemini byte/pointer scanners"
     },
     {
-      "entryNumber": 19,
+      "entryNumber": 25,
       "kind": "comparison",
       "kindLabel": "Model comparison",
       "title": "Claude vs ChatGPT (Codex CLI) vs Gemini by Stack",
       "canonicalPath": "/claude-vs-chatgpt-vs-gemini/",
       "markdownPath": "/claude-vs-chatgpt-vs-gemini/index.md",
       "exportPath": "/exports/claude-vs-chatgpt-vs-gemini.json",
-      "scopeNote": "3-model runtime stack breakdown across Python/SQLite, Node 24/TS, and Swift 6.4/C23"
+      "scopeNote": "3-model runtime stack breakdown across Python/SQLite, Node 24/TS, and Swift 6.4/C23/C++23"
     },
     {
-      "entryNumber": 20,
+      "entryNumber": 26,
       "kind": "study",
       "kindLabel": "Empirical study",
-      "title": "13 Timed Hot-Loop Speed Study",
+      "title": "Coding Agent Generation Speed vs Runtime Speed",
+      "canonicalPath": "/coding-agent-speed/",
+      "markdownPath": "/coding-agent-speed/index.md",
+      "exportPath": "/exports/coding-agent-speed.json",
+      "scopeNote": "Stateless CLI turnaround seconds, LOC/s, and Task 2 runtime execution divergence across 16 suites"
+    },
+    {
+      "entryNumber": 27,
+      "kind": "study",
+      "kindLabel": "Empirical study",
+      "title": "16 Timed Hot-Loop Speed Study",
       "canonicalPath": "/hot-loop-latency/",
       "markdownPath": "/hot-loop-latency/index.md",
       "exportPath": "/exports/hot-loop-latency.json",
-      "scopeNote": "Normalized geometric-mean speed ratios across all 13 Task 2 hot loops"
+      "scopeNote": "Normalized geometric-mean speed ratios across all 16 Task 2 hot loops"
     },
     {
-      "entryNumber": 21,
+      "entryNumber": 28,
       "kind": "study",
       "kindLabel": "Empirical study",
-      "title": "117-Submission Static Code Bloat Audit",
+      "title": "144-Submission Static Code Bloat Audit",
       "canonicalPath": "/code-bloat-audit/",
       "markdownPath": "/code-bloat-audit/index.md",
       "exportPath": "/exports/code-bloat-audit.json",
-      "scopeNote": "Non-comment code lines, comment density, blank lines, and helper counts across 39 tasks"
+      "scopeNote": "Non-comment code lines, comment density, blank lines, and helper counts across 48 tasks"
     },
     {
-      "entryNumber": 22,
+      "entryNumber": 29,
       "kind": "study",
       "kindLabel": "Empirical study",
-      "title": "Security & Memory-Safety Coding Benchmarks (6 Suites)",
+      "title": "Security & Memory-Safety Coding Benchmarks (7 Suites)",
       "canonicalPath": "/security-benchmarks/",
       "markdownPath": "/security-benchmarks/index.md",
       "exportPath": "/exports/security-benchmarks.json",
-      "scopeNote": "18 security and memory-safety tasks (102 checks/model) across protocol, crypto, and ASan C23"
+      "scopeNote": "21 security and memory-safety tasks (120/120 checks/model) across protocol, crypto, C23, and C++23 ASan"
     },
     {
-      "entryNumber": 23,
+      "entryNumber": 30,
       "kind": "study",
       "kindLabel": "Empirical study",
-      "title": "39 Adversarial Backend & Systems Edge Cases",
+      "title": "48 Adversarial Backend & Systems Edge Cases",
       "canonicalPath": "/edge-cases/",
       "markdownPath": "/edge-cases/index.md",
       "exportPath": "/exports/edge-cases-catalog.json",
       "scopeNote": "Silent happy-path failure catalog with 10-part PR review prompt"
     },
     {
-      "entryNumber": 24,
+      "entryNumber": 31,
       "kind": "study",
       "kindLabel": "Empirical study",
       "title": "Medium vs xhigh Reasoning Effort & Workflow Playbook",
       "canonicalPath": "/studies/",
       "markdownPath": "/studies/index.md",
       "exportPath": "/exports/reasoning-effort-study.json",
-      "scopeNote": "6-suite longitudinal effort study (19 archived runs) + 3-model role matrix"
+      "scopeNote": "6-suite longitudinal effort study (22 archived runs) + 3-model role matrix"
     },
     {
-      "entryNumber": 25,
+      "entryNumber": 32,
       "kind": "study",
       "kindLabel": "Empirical study",
       "title": "Benchmark Methodology, Toolchains & Open JSON Schema",
       "canonicalPath": "/methodology/",
       "markdownPath": "/methodology/index.md",
       "exportPath": "/exports/methodology-manifest.json",
-      "scopeNote": "Compiler flags, stateless 0-tool rules, CC BY 4.0 schema, and full 25-page manifest"
+      "scopeNote": "Compiler flags, stateless 0-tool rules, CC BY 4.0 schema, and full 32-page manifest"
     }
   ],
   "harnessPrompt": "Design a reproducible, zero-tool coding benchmark suite following the LatteMap protocol:\n1. Freeze 3 self-contained tasks (T1 correctness/protocol, T2 timed hot-loop with 50 ms ceiling, T3 stateful/analytical/streaming) using stdlib only so results stay reproducible across machines without dependency drift.\n2. Run all candidate models statelessly (0 tool calls, single-shot output, matched reasoning effort) against the identical frozen specification and record end-to-end wall-clock generation time separately from runtime execution speed.\n3. Write 6 deterministic assertions per task (18 total) covering adversarial boundary cases: numeric overflow, bool/prototype confusion, truncated byte chunks, and malformed encodings; for native C/C++, compile twice (-O3 timing + -fsanitize=address,undefined).\n4. Publish every complete, untruncated candidate function verbatim alongside pass counts, total LOC, and median-of-7 warm T2 milliseconds in a machine-readable JSON bundle."
