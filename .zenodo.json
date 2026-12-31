@@ -1,0 +1,62 @@
+{
+  "upload_type": "dataset",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "title": "LatteMap Three-Model Coding Benchmark Corpus (13 Suites, 117 Verbatim Submissions)",
+  "description": "<p>Deterministic stateless zero-tool coding benchmark corpus published by <a href=\"https://lattemap.ai/\">LatteMap</a> across Python 3.15, SQLite 3.55, Node.js 24, TypeScript, Swift 6.4, and ISO C23 (13 suites, 39 tasks, 216/216 assertions passed per model at matched xhigh, 117 complete untruncated source submissions across OpenAI Codex, Anthropic Claude Code, and Google Gemini).</p><p>Includes dedicated language benchmarks for <a href=\"https://lattemap.ai/python-coding-benchmark/\">Python 3.15 &amp; SQLite 3.55</a>, <a href=\"https://lattemap.ai/typescript-coding-benchmark/\">TypeScript &amp; Node.js 24</a>, <a href=\"https://lattemap.ai/hot-loop-latency/\">Timed Hot-Loop Latency</a>, and <a href=\"https://lattemap.ai/code-bloat-audit/\">Static Code Bloat</a>.</p>",
+  "creators": [
+    {
+      "name": "Chen, Frank",
+      "affiliation": "LatteMap & FlexMap Research Lab"
+    }
+  ],
+  "keywords": [
+    "ai-coding-benchmark",
+    "llm-evaluation",
+    "python-benchmark",
+    "typescript-benchmark",
+    "c23",
+    "swift",
+    "codex",
+    "claude-code",
+    "gemini"
+  ],
+  "related_identifiers": [
+    {
+      "scheme": "url",
+      "identifier": "https://lattemap.ai/",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-report"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://lattemap.ai/python-coding-benchmark/",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-report"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://lattemap.ai/typescript-coding-benchmark/",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-report"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://lattemap.ai/hot-loop-latency/",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-report"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://lattemap.ai/code-bloat-audit/",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-report"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://lattemap.ai/methodology/",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-report"
+    }
+  ]
+}
