@@ -3,45 +3,45 @@
   "publisher": "LatteMap",
   "canonicalUrl": "https://lattemap.ai/#leaderboard",
   "exportUrl": "https://lattemap.ai/exports/all-benchmarks-summary.json",
-  "capturedOn": "2026-12-29",
-  "totalSuites": 10,
-  "totalTasks": 30,
-  "totalAssertionsPerModel": 162,
-  "totalAssertionExecutions": 486,
-  "totalSubmissions": 90,
+  "capturedOn": "2026-12-31",
+  "totalSuites": 13,
+  "totalTasks": 39,
+  "totalAssertionsPerModel": 216,
+  "totalAssertionExecutions": 648,
+  "totalSubmissions": 117,
   "models": [
     {
       "modelId": "gpt-6.3-astra",
       "family": "OpenAI Codex CLI",
       "effort": "xhigh",
-      "passed": 162,
-      "total": 162,
-      "totalLines": 3040,
-      "shortestWins": 9,
-      "fastestTimedWins": 4,
-      "totalElapsedSec": 2135.71
+      "passed": 216,
+      "total": 216,
+      "totalLines": 4114,
+      "shortestWins": 11,
+      "fastestTimedWins": 5,
+      "totalElapsedSec": 2652.56
     },
     {
       "modelId": "claude-opus-5-6",
       "family": "Anthropic Claude Code CLI",
       "effort": "xhigh",
-      "passed": 162,
-      "total": 162,
-      "totalLines": 3795,
-      "shortestWins": 1,
+      "passed": 216,
+      "total": 216,
+      "totalLines": 4926,
+      "shortestWins": 2,
       "fastestTimedWins": 1,
-      "totalElapsedSec": 1768.38
+      "totalElapsedSec": 2102.11
     },
     {
       "modelId": "gemini-4-neon-xhigh",
       "family": "Google Antigravity",
       "effort": "xhigh",
-      "passed": 162,
-      "total": 162,
-      "totalLines": 7570,
+      "passed": 216,
+      "total": 216,
+      "totalLines": 9404,
       "shortestWins": 0,
-      "fastestTimedWins": 5,
-      "totalElapsedSec": 5630.12
+      "fastestTimedWins": 7,
+      "totalElapsedSec": 6398.9
     }
   ],
   "suites": [
@@ -194,6 +194,51 @@
       "shortestLines": 550,
       "fastestModel": "gemini-4-neon-xhigh",
       "fastestMs": 0.68
+    },
+    {
+      "slug": "c23-systems-core",
+      "shortLabel": "C23 Systems & Memory",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/c23-systems-core/",
+      "markdownUrl": "https://lattemap.ai/benchmarks/c23-systems-core/index.md",
+      "exportUrl": "https://lattemap.ai/exports/c23-systems-benchmark.json",
+      "capturedOn": "2026-12-31",
+      "runtime": "Apple Clang 21 -std=c23 -O3 + ASan/UBSan (median of 7 runs on 200,000 Robin Hood uint64 map ops)",
+      "assertionsPerModel": 18,
+      "totalSubmissions": 9,
+      "shortestModel": "gpt-6.3-astra",
+      "shortestLines": 312,
+      "fastestModel": "gemini-4-neon-xhigh",
+      "fastestMs": 6.12
+    },
+    {
+      "slug": "distributed-consensus-core",
+      "shortLabel": "Distributed Consensus & Ring",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/distributed-consensus-core/",
+      "markdownUrl": "https://lattemap.ai/benchmarks/distributed-consensus-core/index.md",
+      "exportUrl": "https://lattemap.ai/exports/distributed-consensus-benchmark.json",
+      "capturedOn": "2026-12-31",
+      "runtime": "Python 3.15.3 stdlib (median of 7 runs routing 25,000 requests across a 16-node weighted ring)",
+      "assertionsPerModel": 18,
+      "totalSubmissions": 9,
+      "shortestModel": "gpt-6.3-astra",
+      "shortestLines": 200,
+      "fastestModel": "gemini-4-neon-xhigh",
+      "fastestMs": 18.39
+    },
+    {
+      "slug": "typescript-compiler-core",
+      "shortLabel": "TypeScript Compiler & Graph",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/typescript-compiler-core/",
+      "markdownUrl": "https://lattemap.ai/benchmarks/typescript-compiler-core/index.md",
+      "exportUrl": "https://lattemap.ai/exports/typescript-compiler-benchmark.json",
+      "capturedOn": "2026-12-31",
+      "runtime": "Node.js v24.24.0 native erasable TypeScript (median of 7 runs on 20,000-module / 60,000-edge Tarjan & min-heap graph)",
+      "assertionsPerModel": 18,
+      "totalSubmissions": 9,
+      "shortestModel": "claude-opus-5-6",
+      "shortestLines": 553,
+      "fastestModel": "gpt-6.3-astra",
+      "fastestMs": 9.73
     }
   ]
 }

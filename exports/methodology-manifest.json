@@ -1,0 +1,303 @@
+{
+  "schemaVersion": "1.0",
+  "publisher": "LatteMap",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "canonicalUrl": "https://lattemap.ai/methodology/",
+  "markdownUrl": "https://lattemap.ai/methodology/index.md",
+  "exportUrl": "https://lattemap.ai/exports/methodology-manifest.json",
+  "summaryExportUrl": "https://lattemap.ai/exports/all-benchmarks-summary.json",
+  "historyExportUrl": "https://lattemap.ai/exports/all-benchmarks-history.json",
+  "githubMirrorRepo": "https://github.com/lattemap/lattemap-benchmarks",
+  "evaluationProtocol": {
+    "toolAccess": "0 tools (stateless single-turn generation from frozen specification)",
+    "reasoningEffort": "Matched xhigh across OpenAI Codex CLI (gpt-6.3-astra), Anthropic Claude Code CLI (claude-opus-5-6), and Google Antigravity (gemini-4-neon-xhigh)",
+    "codeIntegrity": "100% verbatim untruncated model submissions; zero post-capture manual edits",
+    "scopeBoundaries": [
+      "Measures self-contained backend, security, analytical SQL, compiler, and native systems functions rather than multi-file repository exploration or GUI frontend layout.",
+      "Generation wall-clock seconds reflect end-to-end 3-task CLI/daemon turnaround and vary with provider load; Task 2 milliseconds measure local single-machine Apple Silicon execution."
+    ]
+  },
+  "capturedOn": "2026-12-31",
+  "capturedDateLabel": "Dec 31, 2026",
+  "totalSuites": 13,
+  "totalTasks": 39,
+  "assertionsPerModel": 216,
+  "totalAssertionExecutions": 648,
+  "totalSubmissions": 117,
+  "totalArchivedRuns": 19,
+  "captureDates": [
+    "2026-12-25",
+    "2026-12-27",
+    "2026-12-29",
+    "2026-12-31"
+  ],
+  "totalPagesInManifest": 23,
+  "totalJsonExports": 25,
+  "toolchains": [
+    {
+      "trackLabel": "Python 3.15 & SQLite 3.55",
+      "compilerOrRuntime": "CPython 3.15.3 + bundled SQLite 3.55",
+      "invocationFlags": "python3 -B (stdlib only, zero third-party packages)",
+      "suiteCount": 5,
+      "taskCount": 15,
+      "timingMethod": "time.perf_counter() warm median / single-pass 50 ms ceiling"
+    },
+    {
+      "trackLabel": "Node.js 24 & Native TypeScript",
+      "compilerOrRuntime": "Node.js v24.24.0 V8 ESM + native erasable TypeScript",
+      "invocationFlags": "node --input-type=module / native .ts type-stripping (zero npm deps)",
+      "suiteCount": 6,
+      "taskCount": 18,
+      "timingMethod": "performance.now() warm median / adversarial batch 50 ms ceiling"
+    },
+    {
+      "trackLabel": "Apple Swift 6.4 Systems",
+      "compilerOrRuntime": "Apple Swift 6.4.2 (arm64-apple-macosx)",
+      "invocationFlags": "swiftc -O -parse-as-library",
+      "suiteCount": 1,
+      "taskCount": 3,
+      "timingMethod": "ContinuousClock warm median of 7 runs on 120 KB UTF-8 CSV stream"
+    },
+    {
+      "trackLabel": "ISO C23 Native Systems",
+      "compilerOrRuntime": "Apple Clang 21 (arm64-apple-darwin)",
+      "invocationFlags": "clang -std=c23 -O3 -Wall -Wextra -Werror + -fsanitize=address,undefined",
+      "suiteCount": 1,
+      "taskCount": 3,
+      "timingMethod": "Dual-pass: ASan/UBSan correctness gate + -O3 warm median of 7 runs on 200k map ops"
+    }
+  ],
+  "manifestRows": [
+    {
+      "entryNumber": 1,
+      "kind": "suite",
+      "kindLabel": "Benchmark suite",
+      "title": "Python & SQLite Core",
+      "canonicalPath": "/",
+      "markdownPath": "/index.md",
+      "exportPath": "/exports/python-sqlite-benchmark.json",
+      "scopeNote": "15 checks/model · 9 verbatim submissions · captured 2026-12-27"
+    },
+    {
+      "entryNumber": 2,
+      "kind": "suite",
+      "kindLabel": "Benchmark suite",
+      "title": "Node.js 24 HTTP & Security",
+      "canonicalPath": "/benchmarks/node-http-core/",
+      "markdownPath": "/benchmarks/node-http-core/index.md",
+      "exportPath": "/exports/node-http-benchmark.json",
+      "scopeNote": "15 checks/model · 9 verbatim submissions · captured 2026-12-27"
+    },
+    {
+      "entryNumber": 3,
+      "kind": "suite",
+      "kindLabel": "Benchmark suite",
+      "title": "TypeScript Security & Diff",
+      "canonicalPath": "/benchmarks/typescript-security-core/",
+      "markdownPath": "/benchmarks/typescript-security-core/index.md",
+      "exportPath": "/exports/typescript-security-benchmark.json",
+      "scopeNote": "15 checks/model · 9 verbatim submissions · captured 2026-12-27"
+    },
+    {
+      "entryNumber": 4,
+      "kind": "suite",
+      "kindLabel": "Benchmark suite",
+      "title": "SQLite Graph & Analytics",
+      "canonicalPath": "/benchmarks/sqlite-analytics-core/",
+      "markdownPath": "/benchmarks/sqlite-analytics-core/index.md",
+      "exportPath": "/exports/sqlite-analytics-benchmark.json",
+      "scopeNote": "15 checks/model · 9 verbatim submissions · captured 2026-12-27"
+    },
+    {
+      "entryNumber": 5,
+      "kind": "suite",
+      "kindLabel": "Benchmark suite",
+      "title": "Python Async & Streaming",
+      "canonicalPath": "/benchmarks/python-async-core/",
+      "markdownPath": "/benchmarks/python-async-core/index.md",
+      "exportPath": "/exports/python-async-benchmark.json",
+      "scopeNote": "15 checks/model · 9 verbatim submissions · captured 2026-12-27"
+    },
+    {
+      "entryNumber": 6,
+      "kind": "suite",
+      "kindLabel": "Benchmark suite",
+      "title": "Web Crypto & JWT Security",
+      "canonicalPath": "/benchmarks/web-crypto-core/",
+      "markdownPath": "/benchmarks/web-crypto-core/index.md",
+      "exportPath": "/exports/web-crypto-benchmark.json",
+      "scopeNote": "15 checks/model · 9 verbatim submissions · captured 2026-12-27"
+    },
+    {
+      "entryNumber": 7,
+      "kind": "suite",
+      "kindLabel": "Benchmark suite",
+      "title": "Security Review Traps",
+      "canonicalPath": "/benchmarks/security-review-traps/",
+      "markdownPath": "/benchmarks/security-review-traps/index.md",
+      "exportPath": "/exports/security-review-traps-benchmark.json",
+      "scopeNote": "18 checks/model · 9 verbatim submissions · captured 2026-12-27"
+    },
+    {
+      "entryNumber": 8,
+      "kind": "suite",
+      "kindLabel": "Benchmark suite",
+      "title": "Temporal & SemVer Core",
+      "canonicalPath": "/benchmarks/temporal-semver-core/",
+      "markdownPath": "/benchmarks/temporal-semver-core/index.md",
+      "exportPath": "/exports/temporal-semver-benchmark.json",
+      "scopeNote": "18 checks/model · 9 verbatim submissions · captured 2026-12-27"
+    },
+    {
+      "entryNumber": 9,
+      "kind": "suite",
+      "kindLabel": "Benchmark suite",
+      "title": "HTTP/1.1 Desync & XFF",
+      "canonicalPath": "/benchmarks/http-protocol-desync/",
+      "markdownPath": "/benchmarks/http-protocol-desync/index.md",
+      "exportPath": "/exports/http-protocol-desync-benchmark.json",
+      "scopeNote": "18 checks/model · 9 verbatim submissions · captured 2026-12-29"
+    },
+    {
+      "entryNumber": 10,
+      "kind": "suite",
+      "kindLabel": "Benchmark suite",
+      "title": "Swift 6.4 Systems Core",
+      "canonicalPath": "/benchmarks/swift-systems-core/",
+      "markdownPath": "/benchmarks/swift-systems-core/index.md",
+      "exportPath": "/exports/swift-systems-benchmark.json",
+      "scopeNote": "18 checks/model · 9 verbatim submissions · captured 2026-12-29"
+    },
+    {
+      "entryNumber": 11,
+      "kind": "suite",
+      "kindLabel": "Benchmark suite",
+      "title": "C23 Systems & Memory",
+      "canonicalPath": "/benchmarks/c23-systems-core/",
+      "markdownPath": "/benchmarks/c23-systems-core/index.md",
+      "exportPath": "/exports/c23-systems-benchmark.json",
+      "scopeNote": "18 checks/model · 9 verbatim submissions · captured 2026-12-31"
+    },
+    {
+      "entryNumber": 12,
+      "kind": "suite",
+      "kindLabel": "Benchmark suite",
+      "title": "Distributed Consensus & Ring",
+      "canonicalPath": "/benchmarks/distributed-consensus-core/",
+      "markdownPath": "/benchmarks/distributed-consensus-core/index.md",
+      "exportPath": "/exports/distributed-consensus-benchmark.json",
+      "scopeNote": "18 checks/model · 9 verbatim submissions · captured 2026-12-31"
+    },
+    {
+      "entryNumber": 13,
+      "kind": "suite",
+      "kindLabel": "Benchmark suite",
+      "title": "TypeScript Compiler & Graph",
+      "canonicalPath": "/benchmarks/typescript-compiler-core/",
+      "markdownPath": "/benchmarks/typescript-compiler-core/index.md",
+      "exportPath": "/exports/typescript-compiler-benchmark.json",
+      "scopeNote": "18 checks/model · 9 verbatim submissions · captured 2026-12-31"
+    },
+    {
+      "entryNumber": 14,
+      "kind": "comparison",
+      "kindLabel": "Model comparison",
+      "title": "Codex vs Claude Code Pairwise Benchmark",
+      "canonicalPath": "/codex-vs-claude-code/",
+      "markdownPath": "/codex-vs-claude-code/index.md",
+      "exportPath": "/exports/codex-vs-claude-code.json",
+      "scopeNote": "All 39 paired tasks, LOC deltas, generation speed, and routing prompt"
+    },
+    {
+      "entryNumber": 15,
+      "kind": "comparison",
+      "kindLabel": "Model comparison",
+      "title": "Claude vs Gemini Pairwise Benchmark",
+      "canonicalPath": "/claude-vs-gemini/",
+      "markdownPath": "/claude-vs-gemini/index.md",
+      "exportPath": "/exports/claude-vs-gemini.json",
+      "scopeNote": "All 39 paired tasks comparing Claude generation speed vs Gemini hot loops"
+    },
+    {
+      "entryNumber": 16,
+      "kind": "comparison",
+      "kindLabel": "Model comparison",
+      "title": "Codex vs Gemini Pairwise Benchmark",
+      "canonicalPath": "/codex-vs-gemini/",
+      "markdownPath": "/codex-vs-gemini/index.md",
+      "exportPath": "/exports/codex-vs-gemini.json",
+      "scopeNote": "All 39 paired tasks comparing Codex compactness vs Gemini byte/pointer scanners"
+    },
+    {
+      "entryNumber": 17,
+      "kind": "comparison",
+      "kindLabel": "Model comparison",
+      "title": "Claude vs ChatGPT (Codex CLI) vs Gemini by Stack",
+      "canonicalPath": "/claude-vs-chatgpt-vs-gemini/",
+      "markdownPath": "/claude-vs-chatgpt-vs-gemini/index.md",
+      "exportPath": "/exports/claude-vs-chatgpt-vs-gemini.json",
+      "scopeNote": "3-model runtime stack breakdown across Python/SQLite, Node 24/TS, and Swift 6.4/C23"
+    },
+    {
+      "entryNumber": 18,
+      "kind": "study",
+      "kindLabel": "Empirical study",
+      "title": "13 Timed Hot-Loop Speed Study",
+      "canonicalPath": "/hot-loop-latency/",
+      "markdownPath": "/hot-loop-latency/index.md",
+      "exportPath": "/exports/hot-loop-latency.json",
+      "scopeNote": "Normalized geometric-mean speed ratios across all 13 Task 2 hot loops"
+    },
+    {
+      "entryNumber": 19,
+      "kind": "study",
+      "kindLabel": "Empirical study",
+      "title": "117-Submission Static Code Bloat Audit",
+      "canonicalPath": "/code-bloat-audit/",
+      "markdownPath": "/code-bloat-audit/index.md",
+      "exportPath": "/exports/code-bloat-audit.json",
+      "scopeNote": "Non-comment code lines, comment density, blank lines, and helper counts across 39 tasks"
+    },
+    {
+      "entryNumber": 20,
+      "kind": "study",
+      "kindLabel": "Empirical study",
+      "title": "Security & Memory-Safety Coding Benchmarks (6 Suites)",
+      "canonicalPath": "/security-benchmarks/",
+      "markdownPath": "/security-benchmarks/index.md",
+      "exportPath": "/exports/security-benchmarks.json",
+      "scopeNote": "18 security and memory-safety tasks (102 checks/model) across protocol, crypto, and ASan C23"
+    },
+    {
+      "entryNumber": 21,
+      "kind": "study",
+      "kindLabel": "Empirical study",
+      "title": "39 Adversarial Backend & Systems Edge Cases",
+      "canonicalPath": "/edge-cases/",
+      "markdownPath": "/edge-cases/index.md",
+      "exportPath": "/exports/edge-cases-catalog.json",
+      "scopeNote": "Silent happy-path failure catalog with 10-part PR review prompt"
+    },
+    {
+      "entryNumber": 22,
+      "kind": "study",
+      "kindLabel": "Empirical study",
+      "title": "Medium vs xhigh Reasoning Effort & Workflow Playbook",
+      "canonicalPath": "/studies/",
+      "markdownPath": "/studies/index.md",
+      "exportPath": "/exports/reasoning-effort-study.json",
+      "scopeNote": "6-suite longitudinal effort study (19 archived runs) + 3-model role matrix"
+    },
+    {
+      "entryNumber": 23,
+      "kind": "study",
+      "kindLabel": "Empirical study",
+      "title": "Benchmark Methodology, Toolchains & Open JSON Schema",
+      "canonicalPath": "/methodology/",
+      "markdownPath": "/methodology/index.md",
+      "exportPath": "/exports/methodology-manifest.json",
+      "scopeNote": "Compiler flags, stateless 0-tool rules, CC BY 4.0 schema, and full 23-page manifest"
+    }
+  ],
+  "harnessPrompt": "Design a reproducible, zero-tool coding benchmark suite following the LatteMap protocol:\n1. Freeze 3 self-contained tasks (T1 correctness/protocol, T2 timed hot-loop with 50 ms ceiling, T3 stateful/analytical/streaming) using stdlib only so results stay reproducible across machines without dependency drift.\n2. Run all candidate models statelessly (0 tool calls, single-shot output, matched reasoning effort) against the identical frozen specification and record end-to-end wall-clock generation time separately from runtime execution speed.\n3. Write 6 deterministic assertions per task (18 total) covering adversarial boundary cases: numeric overflow, bool/prototype confusion, truncated byte chunks, and malformed encodings; for native C/C++, compile twice (-O3 timing + -fsanitize=address,undefined).\n4. Publish every complete, untruncated candidate function verbatim alongside pass counts, total LOC, and median-of-7 warm T2 milliseconds in a machine-readable JSON bundle."
+}
