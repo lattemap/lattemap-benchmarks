@@ -6,6 +6,7 @@ Machine-readable JSON benchmark bundles and flat JSONL corpus published by **[La
 
 - [`submissions.jsonl`](./submissions.jsonl): Flat 117-row JSON Lines table (`suite,capturedOn,runtime,taskId,taskTitle,checks,modelId,family,effort,passed,total,loc,t2Ms,suiteElapsedSec,code`) ready for DuckDB, Polars, Pandas, and Hugging Face Datasets.
 - [`datapackage.json`](./datapackage.json): Frictionless Data Package v1 manifest with byte sizes and SHA-256 digests across `submissions.jsonl` and all 27 JSON exports.
+- **Zenodo Dataset DOI:** [10.5281/zenodo.25838062](https://doi.org/10.5281/zenodo.25838062) (v2026.12.31: [10.5281/zenodo.25838063](https://doi.org/10.5281/zenodo.25838063)).
 - [`CITATION.cff`](./CITATION.cff): Citation File Format 1.2.0 metadata for Zenodo DOI archiving and academic citation.
 - [`HF_README.md`](./HF_README.md): Hugging Face Dataset Card (`cc-by-4.0` YAML metadata + schema summary).
 

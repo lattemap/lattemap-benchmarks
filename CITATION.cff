@@ -6,6 +6,7 @@ abstract: "Deterministic stateless 0-tool coding benchmark corpus across Python 
 authors:
   - name: "LatteMap & FlexMap Research Lab"
     website: "https://lattemap.ai/"
+doi: "10.5281/zenodo.25838062"
 license: CC-BY-4.0
 date-released: "2026-12-31"
 url: "https://lattemap.ai/"
