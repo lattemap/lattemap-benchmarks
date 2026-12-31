@@ -1,0 +1,78 @@
+---
+license: cc-by-4.0
+language:
+  - en
+pretty_name: "LatteMap 3-Model Coding Benchmarks (13 Suites, 117 Verbatim Submissions)"
+size_categories:
+  - n<1K
+task_categories:
+  - text-generation
+  - question-answering
+tags:
+  - code
+  - benchmark
+  - python
+  - typescript
+  - sqlite
+  - swift
+  - c23
+  - security
+configs:
+  - config_name: default
+    data_files:
+      - split: train
+        path: submissions.jsonl
+---
+
+# LatteMap: Three-Model Coding Benchmark Bundles
+
+Machine-readable JSON benchmark bundles and flat JSONL corpus published by **[LatteMap](https://lattemap.ai/)** (13 backend, security, and systems coding suites, 39 deterministic tasks, 216/216 assertions passed per model at matched `xhigh`, 117 complete untruncated source submissions across Codex, Claude, and Gemini).
+
+## Flat Table, Research Citation & Data Package Metadata
+
+- [`submissions.jsonl`](./submissions.jsonl): Flat 117-row JSON Lines table (`suite,capturedOn,runtime,taskId,taskTitle,checks,modelId,family,effort,passed,total,loc,t2Ms,suiteElapsedSec,code`) ready for DuckDB, Polars, Pandas, and Hugging Face Datasets.
+- [`datapackage.json`](./datapackage.json): Frictionless Data Package v1 manifest with byte sizes and SHA-256 digests across `submissions.jsonl` and all 27 JSON exports.
+- [`CITATION.cff`](./CITATION.cff): Citation File Format 1.2.0 metadata for Zenodo DOI archiving and academic citation.
+- [`HF_README.md`](./HF_README.md): Hugging Face Dataset Card (`cc-by-4.0` YAML metadata + schema summary).
+
+## Aggregate & Study JSON Exports
+
+- [`exports/all-benchmarks-summary.json`](./exports/all-benchmarks-summary.json): Cumulative pass counts, total line counts, shortest-suite wins, fastest timed hot-loop wins, and generation times across all 13 suites.
+- [`exports/all-benchmarks-history.json`](./exports/all-benchmarks-history.json): Archive of 19 captured benchmark runs across 13 suites.
+- [`exports/python-coding-benchmark.json`](./exports/python-coding-benchmark.json): Python 3.15 & SQLite 3.55 language benchmark (5 suites, 15 tasks, 81/81 checks, 45 submissions; [live benchmark](https://lattemap.ai/python-coding-benchmark/)).
+- [`exports/typescript-coding-benchmark.json`](./exports/typescript-coding-benchmark.json): TypeScript & Node.js 24 language benchmark (6 suites, 18 tasks, 99/99 checks, 54 submissions; [live benchmark](https://lattemap.ai/typescript-coding-benchmark/)).
+- [`exports/edge-cases-catalog.json`](./exports/edge-cases-catalog.json): Structured catalog of all 39 adversarial backend and systems traps plus the 10-part review prompt ([live manual](https://lattemap.ai/edge-cases/)).
+- [`exports/reasoning-effort-study.json`](./exports/reasoning-effort-study.json): Medium vs `xhigh` longitudinal deltas, role allocation matrix, and workflow prompts ([live study](https://lattemap.ai/studies/)).
+- [`exports/codex-vs-claude-code.json`](./exports/codex-vs-claude-code.json): Pairwise 13-suite / 39-task head-to-head comparison between OpenAI Codex CLI (`gpt-6.3-astra`) and Anthropic Claude Code (`claude-opus-5-6`) ([live comparison](https://lattemap.ai/codex-vs-claude-code/)).
+- [`exports/claude-vs-gemini.json`](./exports/claude-vs-gemini.json): Pairwise 13-suite / 39-task head-to-head comparison between Anthropic Claude Code (`claude-opus-5-6`) and Google Gemini (`gemini-4-neon-xhigh`) ([live comparison](https://lattemap.ai/claude-vs-gemini/)).
+- [`exports/codex-vs-gemini.json`](./exports/codex-vs-gemini.json): Pairwise 13-suite / 39-task head-to-head comparison between OpenAI Codex CLI (`gpt-6.3-astra`) and Google Gemini (`gemini-4-neon-xhigh`) ([live comparison](https://lattemap.ai/codex-vs-gemini/)).
+- [`exports/claude-vs-chatgpt-vs-gemini.json`](./exports/claude-vs-chatgpt-vs-gemini.json): Three-model coding comparison segmented by runtime stack across Python 3.15 & SQLite, Node.js 24 & TypeScript, and Swift 6.4 & ISO C23 ([live comparison](https://lattemap.ai/claude-vs-chatgpt-vs-gemini/)).
+- [`exports/hot-loop-latency.json`](./exports/hot-loop-latency.json): Normalized geometric-mean speed ratios across all 13 timed Task 2 hot loops ([live study](https://lattemap.ai/hot-loop-latency/)).
+- [`exports/code-bloat-audit.json`](./exports/code-bloat-audit.json): Static decomposition of all 117 verbatim submissions into non-comment code lines, comments, blanks, and helpers ([live study](https://lattemap.ai/code-bloat-audit/)).
+- [`exports/security-benchmarks.json`](./exports/security-benchmarks.json): 6-suite / 18-task adversarial security and ASan/UBSan C23 benchmark scorecard ([live study](https://lattemap.ai/security-benchmarks/)).
+- [`exports/methodology-manifest.json`](./exports/methodology-manifest.json): Compiler toolchains, stateless 0-tool protocol, and full 25-page / 27-JSON manifest ([live reference](https://lattemap.ai/methodology/)).
+- Live feeds: https://lattemap.ai/rss.xml · https://lattemap.ai/llms.txt (full corpus: https://lattemap.ai/llms-full.txt).
+
+## 13 Benchmark Suites
+
+| Suite | Live Blind PR Review & Scorecard | Raw JSON Bundle |
+| --- | --- | --- |
+| Python & SQLite Core | https://lattemap.ai/ | [`exports/python-sqlite-benchmark.json`](./exports/python-sqlite-benchmark.json) |
+| Node.js 24 HTTP & Security | https://lattemap.ai/benchmarks/node-http-core/ | [`exports/node-http-benchmark.json`](./exports/node-http-benchmark.json) |
+| TypeScript Security & Diff | https://lattemap.ai/benchmarks/typescript-security-core/ | [`exports/typescript-security-benchmark.json`](./exports/typescript-security-benchmark.json) |
+| SQLite Graph & Analytics | https://lattemap.ai/benchmarks/sqlite-analytics-core/ | [`exports/sqlite-analytics-benchmark.json`](./exports/sqlite-analytics-benchmark.json) |
+| Python Async & Streaming | https://lattemap.ai/benchmarks/python-async-core/ | [`exports/python-async-benchmark.json`](./exports/python-async-benchmark.json) |
+| Web Crypto & JWT Security | https://lattemap.ai/benchmarks/web-crypto-core/ | [`exports/web-crypto-benchmark.json`](./exports/web-crypto-benchmark.json) |
+| Security Review Traps | https://lattemap.ai/benchmarks/security-review-traps/ | [`exports/security-review-traps-benchmark.json`](./exports/security-review-traps-benchmark.json) |
+| Temporal & SemVer Core | https://lattemap.ai/benchmarks/temporal-semver-core/ | [`exports/temporal-semver-benchmark.json`](./exports/temporal-semver-benchmark.json) |
+| HTTP/1.1 Desync & XFF | https://lattemap.ai/benchmarks/http-protocol-desync/ | [`exports/http-protocol-desync-benchmark.json`](./exports/http-protocol-desync-benchmark.json) |
+| Swift 6.4 Systems Core | https://lattemap.ai/benchmarks/swift-systems-core/ | [`exports/swift-systems-benchmark.json`](./exports/swift-systems-benchmark.json) |
+| C23 Systems & Memory | https://lattemap.ai/benchmarks/c23-systems-core/ | [`exports/c23-systems-benchmark.json`](./exports/c23-systems-benchmark.json) |
+| Distributed Consensus & Ring | https://lattemap.ai/benchmarks/distributed-consensus-core/ | [`exports/distributed-consensus-benchmark.json`](./exports/distributed-consensus-benchmark.json) |
+| TypeScript Compiler & Graph | https://lattemap.ai/benchmarks/typescript-compiler-core/ | [`exports/typescript-compiler-benchmark.json`](./exports/typescript-compiler-benchmark.json) |
+
+## License & Sister Atlas
+
+- **License:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) with attribution to https://lattemap.ai/.
+- **FlexMap (AI Search & Competitive Visibility Atlas):** https://flexmap.ai/ ([`lattemap/flexmap-citations`](https://github.com/lattemap/flexmap-citations))
+- **X:** https://x.com/lattemapai · **YouTube:** https://www.youtube.com/@lattemapai · **Threads:** https://www.threads.net/@lattemap.ai · **Instagram:** https://www.instagram.com/lattemap.ai/

@@ -1,11 +1,20 @@
 # LatteMap: Three-Model Coding Benchmark Bundles
 
-Machine-readable JSON benchmark bundles published by **[LatteMap](https://lattemap.ai/)** (13 backend, security, and systems coding suites, 39 deterministic tasks, 216/216 assertions passed per model at matched `xhigh`, 117 complete untruncated source submissions across Codex, Claude, and Gemini).
+Machine-readable JSON benchmark bundles and flat JSONL corpus published by **[LatteMap](https://lattemap.ai/)** (13 backend, security, and systems coding suites, 39 deterministic tasks, 216/216 assertions passed per model at matched `xhigh`, 117 complete untruncated source submissions across Codex, Claude, and Gemini).
+
+## Flat Table, Research Citation & Data Package Metadata
+
+- [`submissions.jsonl`](./submissions.jsonl): Flat 117-row JSON Lines table (`suite,capturedOn,runtime,taskId,taskTitle,checks,modelId,family,effort,passed,total,loc,t2Ms,suiteElapsedSec,code`) ready for DuckDB, Polars, Pandas, and Hugging Face Datasets.
+- [`datapackage.json`](./datapackage.json): Frictionless Data Package v1 manifest with byte sizes and SHA-256 digests across `submissions.jsonl` and all 27 JSON exports.
+- [`CITATION.cff`](./CITATION.cff): Citation File Format 1.2.0 metadata for Zenodo DOI archiving and academic citation.
+- [`HF_README.md`](./HF_README.md): Hugging Face Dataset Card (`cc-by-4.0` YAML metadata + schema summary).
 
 ## Aggregate & Study JSON Exports
 
 - [`exports/all-benchmarks-summary.json`](./exports/all-benchmarks-summary.json): Cumulative pass counts, total line counts, shortest-suite wins, fastest timed hot-loop wins, and generation times across all 13 suites.
 - [`exports/all-benchmarks-history.json`](./exports/all-benchmarks-history.json): Archive of 19 captured benchmark runs across 13 suites.
+- [`exports/python-coding-benchmark.json`](./exports/python-coding-benchmark.json): Python 3.15 & SQLite 3.55 language benchmark (5 suites, 15 tasks, 81/81 checks, 45 submissions; [live benchmark](https://lattemap.ai/python-coding-benchmark/)).
+- [`exports/typescript-coding-benchmark.json`](./exports/typescript-coding-benchmark.json): TypeScript & Node.js 24 language benchmark (6 suites, 18 tasks, 99/99 checks, 54 submissions; [live benchmark](https://lattemap.ai/typescript-coding-benchmark/)).
 - [`exports/edge-cases-catalog.json`](./exports/edge-cases-catalog.json): Structured catalog of all 39 adversarial backend and systems traps plus the 10-part review prompt ([live manual](https://lattemap.ai/edge-cases/)).
 - [`exports/reasoning-effort-study.json`](./exports/reasoning-effort-study.json): Medium vs `xhigh` longitudinal deltas, role allocation matrix, and workflow prompts ([live study](https://lattemap.ai/studies/)).
 - [`exports/codex-vs-claude-code.json`](./exports/codex-vs-claude-code.json): Pairwise 13-suite / 39-task head-to-head comparison between OpenAI Codex CLI (`gpt-6.3-astra`) and Anthropic Claude Code (`claude-opus-5-6`) ([live comparison](https://lattemap.ai/codex-vs-claude-code/)).
@@ -15,8 +24,8 @@ Machine-readable JSON benchmark bundles published by **[LatteMap](https://lattem
 - [`exports/hot-loop-latency.json`](./exports/hot-loop-latency.json): Normalized geometric-mean speed ratios across all 13 timed Task 2 hot loops ([live study](https://lattemap.ai/hot-loop-latency/)).
 - [`exports/code-bloat-audit.json`](./exports/code-bloat-audit.json): Static decomposition of all 117 verbatim submissions into non-comment code lines, comments, blanks, and helpers ([live study](https://lattemap.ai/code-bloat-audit/)).
 - [`exports/security-benchmarks.json`](./exports/security-benchmarks.json): 6-suite / 18-task adversarial security and ASan/UBSan C23 benchmark scorecard ([live study](https://lattemap.ai/security-benchmarks/)).
-- [`exports/methodology-manifest.json`](./exports/methodology-manifest.json): Compiler toolchains, stateless 0-tool protocol, and full 23-page / 25-JSON manifest ([live reference](https://lattemap.ai/methodology/)).
-- Live LLM index: https://lattemap.ai/llms.txt (full corpus: https://lattemap.ai/llms-full.txt).
+- [`exports/methodology-manifest.json`](./exports/methodology-manifest.json): Compiler toolchains, stateless 0-tool protocol, and full 25-page / 27-JSON manifest ([live reference](https://lattemap.ai/methodology/)).
+- Live feeds: https://lattemap.ai/rss.xml · https://lattemap.ai/llms.txt (full corpus: https://lattemap.ai/llms-full.txt).
 
 ## 13 Benchmark Suites
 

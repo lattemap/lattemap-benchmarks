@@ -1,0 +1,213 @@
+{
+  "profile": "data-package",
+  "name": "lattemap-benchmarks",
+  "title": "LatteMap Three-Model Coding Benchmark Corpus (2026-12-31)",
+  "description": "Complete JSON and flat JSONL coding benchmark corpus across 13 suites and 117 verbatim submissions from https://lattemap.ai/.",
+  "homepage": "https://lattemap.ai/",
+  "created": "2026-12-31T00:00:00Z",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "resources": [
+    {
+      "name": "submissions",
+      "path": "submissions.jsonl",
+      "mediatype": "application/x-ndjson",
+      "bytes": 659115,
+      "hash": "sha256:6a227b957c9d40143eb0996369c258f5d27fc1b0ebd92cddc3bc9771ab641a5f"
+    },
+    {
+      "name": "all-benchmarks-history",
+      "path": "exports/all-benchmarks-history.json",
+      "mediatype": "application/json",
+      "bytes": 25129,
+      "hash": "sha256:9e301cba13f5dc48708479e919c20487d5a327648b4da1dcd00347a55333a1fe"
+    },
+    {
+      "name": "all-benchmarks-summary",
+      "path": "exports/all-benchmarks-summary.json",
+      "mediatype": "application/json",
+      "bytes": 9871,
+      "hash": "sha256:4240c111fb79e9db0a83784780e116b1fb5fcdd9c81855a3b3aba394e9400b07"
+    },
+    {
+      "name": "c23-systems-benchmark",
+      "path": "exports/c23-systems-benchmark.json",
+      "mediatype": "application/json",
+      "bytes": 30289,
+      "hash": "sha256:cb7f0c9205bdb2e10bbdf476bc5911041f4cfa51c2dad8d1a10a6f9f4b35d68e"
+    },
+    {
+      "name": "claude-vs-chatgpt-vs-gemini",
+      "path": "exports/claude-vs-chatgpt-vs-gemini.json",
+      "mediatype": "application/json",
+      "bytes": 40690,
+      "hash": "sha256:d2f5be645337748e1412b9df16de4fdc28031331258279c729271024a479fb7e"
+    },
+    {
+      "name": "claude-vs-gemini",
+      "path": "exports/claude-vs-gemini.json",
+      "mediatype": "application/json",
+      "bytes": 57951,
+      "hash": "sha256:5f57272881913012ebaa6692681a83b1b742f11f69ffdf56c68e1b970df4f774"
+    },
+    {
+      "name": "code-bloat-audit",
+      "path": "exports/code-bloat-audit.json",
+      "mediatype": "application/json",
+      "bytes": 34413,
+      "hash": "sha256:bc6e8261e9b5e190a136c42cb1855e94d179aba159d211857affe2cc64436a03"
+    },
+    {
+      "name": "codex-vs-claude-code",
+      "path": "exports/codex-vs-claude-code.json",
+      "mediatype": "application/json",
+      "bytes": 57658,
+      "hash": "sha256:46f5ba738eeb752685bc3cbdcf1926fa16b8c78399179f3589bf36a8864c6c18"
+    },
+    {
+      "name": "codex-vs-gemini",
+      "path": "exports/codex-vs-gemini.json",
+      "mediatype": "application/json",
+      "bytes": 57853,
+      "hash": "sha256:0b68bd8e518a755f88ffb1e3c83cd18e734ab7f4d2410edb97abfd6a259b5a5d"
+    },
+    {
+      "name": "distributed-consensus-benchmark",
+      "path": "exports/distributed-consensus-benchmark.json",
+      "mediatype": "application/json",
+      "bytes": 33452,
+      "hash": "sha256:3735827ba6d4c5f4ca44ccc5b2784ff3c8bd4f0aabaa8f6351ab5c645e23cbfb"
+    },
+    {
+      "name": "edge-cases-catalog",
+      "path": "exports/edge-cases-catalog.json",
+      "mediatype": "application/json",
+      "bytes": 50765,
+      "hash": "sha256:22200911974f5e158854383d145804fd5f4f18290d89c0316940e4ccc1b8c9be"
+    },
+    {
+      "name": "hot-loop-latency",
+      "path": "exports/hot-loop-latency.json",
+      "mediatype": "application/json",
+      "bytes": 17152,
+      "hash": "sha256:07104530b7b04f8c25fd7b99b84c8047c528e1f631194993b97cf66d8535ca7d"
+    },
+    {
+      "name": "http-protocol-desync-benchmark",
+      "path": "exports/http-protocol-desync-benchmark.json",
+      "mediatype": "application/json",
+      "bytes": 122695,
+      "hash": "sha256:fdeb136475846c7487648139c9c59cc6f342fffcecbf848babedcbf0f8b0da9b"
+    },
+    {
+      "name": "methodology-manifest",
+      "path": "exports/methodology-manifest.json",
+      "mediatype": "application/json",
+      "bytes": 14538,
+      "hash": "sha256:04f1036da3d618c323064b91275f856283fe3f8967a5022e25c47fa43c519a90"
+    },
+    {
+      "name": "node-http-benchmark",
+      "path": "exports/node-http-benchmark.json",
+      "mediatype": "application/json",
+      "bytes": 27929,
+      "hash": "sha256:0470313c29ea01baa2dd258bef218aef9a47d915429edd33ccd8db0db8f709f5"
+    },
+    {
+      "name": "python-async-benchmark",
+      "path": "exports/python-async-benchmark.json",
+      "mediatype": "application/json",
+      "bytes": 32457,
+      "hash": "sha256:05f1862ac66e19ecb534a6270e2b3f3502f7871004421a1fb36b5a4444371864"
+    },
+    {
+      "name": "python-coding-benchmark",
+      "path": "exports/python-coding-benchmark.json",
+      "mediatype": "application/json",
+      "bytes": 25041,
+      "hash": "sha256:90706a7ea8f601df6b82727fd60ed1aa6ef370e52ad1238c3d1de919eacd332c"
+    },
+    {
+      "name": "python-sqlite-benchmark",
+      "path": "exports/python-sqlite-benchmark.json",
+      "mediatype": "application/json",
+      "bytes": 17177,
+      "hash": "sha256:f33c688a58cc571a4d62255dc4bc76c745267ef9462e2bc2724c4d56359e821c"
+    },
+    {
+      "name": "reasoning-effort-study",
+      "path": "exports/reasoning-effort-study.json",
+      "mediatype": "application/json",
+      "bytes": 11106,
+      "hash": "sha256:6769cdd23cd9697697dc22f5f9d290ef9274f9a6b1c08b3930d9d5c72a705bce"
+    },
+    {
+      "name": "security-benchmarks",
+      "path": "exports/security-benchmarks.json",
+      "mediatype": "application/json",
+      "bytes": 15157,
+      "hash": "sha256:0fcd016d4f5a4570e3276ce9ace64de846c089aafa777777de135fc1d244743e"
+    },
+    {
+      "name": "security-review-traps-benchmark",
+      "path": "exports/security-review-traps-benchmark.json",
+      "mediatype": "application/json",
+      "bytes": 53040,
+      "hash": "sha256:e5bd8e5054c381aff1703d363ca7b8cd7b6bd99c8db260969495057eed350d45"
+    },
+    {
+      "name": "sqlite-analytics-benchmark",
+      "path": "exports/sqlite-analytics-benchmark.json",
+      "mediatype": "application/json",
+      "bytes": 16746,
+      "hash": "sha256:89cdc2920bc818c3c635375286f4aec7b40d02cfe2554ca46297cb454f7c10e7"
+    },
+    {
+      "name": "swift-systems-benchmark",
+      "path": "exports/swift-systems-benchmark.json",
+      "mediatype": "application/json",
+      "bytes": 77786,
+      "hash": "sha256:f1d9ff7cb177423d86715afa51cc66106ab74c038cba618e57bebc615814942c"
+    },
+    {
+      "name": "temporal-semver-benchmark",
+      "path": "exports/temporal-semver-benchmark.json",
+      "mediatype": "application/json",
+      "bytes": 53737,
+      "hash": "sha256:78a76a70e4e313edc23a1d64a80d93792b2d8f9a31506cbbfa2027b4ddccd8e6"
+    },
+    {
+      "name": "typescript-coding-benchmark",
+      "path": "exports/typescript-coding-benchmark.json",
+      "mediatype": "application/json",
+      "bytes": 29929,
+      "hash": "sha256:148bed23918c2bf0d2ffd63f49fcf57a759e167f08371f1bda7844543d1baf2f"
+    },
+    {
+      "name": "typescript-compiler-benchmark",
+      "path": "exports/typescript-compiler-benchmark.json",
+      "mediatype": "application/json",
+      "bytes": 69802,
+      "hash": "sha256:5bf8540c0d5d67a10424627f6c08ca4b1fa9ecaab35b56a3eda0d063ece72e79"
+    },
+    {
+      "name": "typescript-security-benchmark",
+      "path": "exports/typescript-security-benchmark.json",
+      "mediatype": "application/json",
+      "bytes": 41953,
+      "hash": "sha256:171ecbd06c75e02d3b4d5482499882a07c4a394e9fae23cf6eede82a26ecef83"
+    },
+    {
+      "name": "web-crypto-benchmark",
+      "path": "exports/web-crypto-benchmark.json",
+      "mediatype": "application/json",
+      "bytes": 40998,
+      "hash": "sha256:e5637a1c15b7927330d5abbdaaecdef04b63ea6a7d597f9abf64442be01d833e"
+    }
+  ]
+}
