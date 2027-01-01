@@ -3,13 +3,14 @@
   "publisher": "LatteMap",
   "canonicalUrl": "https://lattemap.ai/#leaderboard",
   "exportUrl": "https://lattemap.ai/exports/all-benchmarks-history.json",
-  "totalSuites": 16,
-  "totalArchivedRuns": 22,
+  "totalSuites": 20,
+  "totalArchivedRuns": 26,
   "captureDates": [
     "2026-12-25",
     "2026-12-27",
     "2026-12-29",
-    "2026-12-31"
+    "2026-12-31",
+    "2027-01-01"
   ],
   "suites": [
     {
@@ -955,6 +956,186 @@
               "totalLines": 1050,
               "t2Ms": 3.02,
               "elapsedSec": 743.87
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "wasm-bytecode-vm",
+      "shortLabel": "Wasm Bytecode VM & Sandbox",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/wasm-bytecode-vm/",
+      "runs": [
+        {
+          "capturedOn": "2027-01-01",
+          "runtime": "Node.js v24.24.0 native TypeScript (median of 7 runs on 120,000-instruction LEB128 + linear-memory VM loop)",
+          "taskCount": 3,
+          "assertionsPerModel": 18,
+          "models": [
+            {
+              "modelId": "gpt-6.3-astra",
+              "family": "OpenAI Codex CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 691,
+              "t2Ms": 1.21,
+              "elapsedSec": 359.93
+            },
+            {
+              "modelId": "claude-opus-5-6",
+              "family": "Anthropic Claude Code CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 706,
+              "t2Ms": 0.98,
+              "elapsedSec": 237.85
+            },
+            {
+              "modelId": "gemini-4-neon-xhigh",
+              "family": "Google Antigravity",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 1439,
+              "t2Ms": 0.61,
+              "elapsedSec": 910.45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "http2-hpack-core",
+      "shortLabel": "HTTP/2 HPACK & RFC 9113",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/http2-hpack-core/",
+      "runs": [
+        {
+          "capturedOn": "2027-01-01",
+          "runtime": "Python 3.15.3 (median of 7 runs encoding + decoding 4,000 multiplexed HPACK header blocks)",
+          "taskCount": 3,
+          "assertionsPerModel": 18,
+          "models": [
+            {
+              "modelId": "gpt-6.3-astra",
+              "family": "OpenAI Codex CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 592,
+              "t2Ms": 40.1,
+              "elapsedSec": 369.7
+            },
+            {
+              "modelId": "claude-opus-5-6",
+              "family": "Anthropic Claude Code CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 715,
+              "t2Ms": 38.1,
+              "elapsedSec": 243.69
+            },
+            {
+              "modelId": "gemini-4-neon-xhigh",
+              "family": "Google Antigravity",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 1042,
+              "t2Ms": 20.76,
+              "elapsedSec": 935.21
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "c23-lockfree-arena",
+      "shortLabel": "C23 ABA Arena & Framed Ring",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/c23-lockfree-arena/",
+      "runs": [
+        {
+          "capturedOn": "2027-01-01",
+          "runtime": "Apple Clang 21 -std=c23 -O3 + ASan/UBSan (median of 7 runs on 60,000-op Robin Hood backshift hash churn)",
+          "taskCount": 3,
+          "assertionsPerModel": 18,
+          "models": [
+            {
+              "modelId": "gpt-6.3-astra",
+              "family": "OpenAI Codex CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 519,
+              "t2Ms": 0.75,
+              "elapsedSec": 214.72
+            },
+            {
+              "modelId": "claude-opus-5-6",
+              "family": "Anthropic Claude Code CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 563,
+              "t2Ms": 0.6,
+              "elapsedSec": 115.69
+            },
+            {
+              "modelId": "gemini-4-neon-xhigh",
+              "family": "Google Antigravity",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 811,
+              "t2Ms": 1.2,
+              "elapsedSec": 512.53
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "cpp23-columnar-codec",
+      "shortLabel": "C++23 Columnar & Int128",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/cpp23-columnar-codec/",
+      "runs": [
+        {
+          "capturedOn": "2027-01-01",
+          "runtime": "Apple Clang 21 -std=c++23 -O3 + ASan/UBSan (median of 7 runs on 65,536-row dictionary + RLE predicate pushdown)",
+          "taskCount": 3,
+          "assertionsPerModel": 18,
+          "models": [
+            {
+              "modelId": "gpt-6.3-astra",
+              "family": "OpenAI Codex CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 416,
+              "t2Ms": 14.04,
+              "elapsedSec": 163.03
+            },
+            {
+              "modelId": "claude-opus-5-6",
+              "family": "Anthropic Claude Code CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 484,
+              "t2Ms": 10.02,
+              "elapsedSec": 148.17
+            },
+            {
+              "modelId": "gemini-4-neon-xhigh",
+              "family": "Google Antigravity",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 895,
+              "t2Ms": 11.73,
+              "elapsedSec": 686.34
             }
           ]
         }

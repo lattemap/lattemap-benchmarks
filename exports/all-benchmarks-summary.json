@@ -3,45 +3,45 @@
   "publisher": "LatteMap",
   "canonicalUrl": "https://lattemap.ai/#leaderboard",
   "exportUrl": "https://lattemap.ai/exports/all-benchmarks-summary.json",
-  "capturedOn": "2026-12-31",
-  "totalSuites": 16,
-  "totalTasks": 48,
-  "totalAssertionsPerModel": 270,
-  "totalAssertionExecutions": 810,
-  "totalSubmissions": 144,
+  "capturedOn": "2027-01-01",
+  "totalSuites": 20,
+  "totalTasks": 60,
+  "totalAssertionsPerModel": 342,
+  "totalAssertionExecutions": 1026,
+  "totalSubmissions": 180,
   "models": [
     {
       "modelId": "gpt-6.3-astra",
       "family": "OpenAI Codex CLI",
       "effort": "xhigh",
-      "passed": 269,
-      "total": 270,
-      "totalLines": 5587,
-      "shortestWins": 13,
+      "passed": 341,
+      "total": 342,
+      "totalLines": 7805,
+      "shortestWins": 17,
       "fastestTimedWins": 5,
-      "totalElapsedSec": 3618.14
+      "totalElapsedSec": 4725.52
     },
     {
       "modelId": "claude-opus-5-6",
       "family": "Anthropic Claude Code CLI",
       "effort": "xhigh",
-      "passed": 270,
-      "total": 270,
-      "totalLines": 6561,
+      "passed": 342,
+      "total": 342,
+      "totalLines": 9029,
       "shortestWins": 3,
-      "fastestTimedWins": 3,
-      "totalElapsedSec": 2956.99
+      "fastestTimedWins": 5,
+      "totalElapsedSec": 3702.39
     },
     {
       "modelId": "gemini-4-neon-xhigh",
       "family": "Google Antigravity",
       "effort": "xhigh",
-      "passed": 269,
-      "total": 270,
-      "totalLines": 11849,
+      "passed": 341,
+      "total": 342,
+      "totalLines": 16036,
       "shortestWins": 0,
-      "fastestTimedWins": 8,
-      "totalElapsedSec": 8873.04
+      "fastestTimedWins": 10,
+      "totalElapsedSec": 11917.57
     }
   ],
   "suites": [
@@ -284,6 +284,66 @@
       "shortestLines": 608,
       "fastestModel": "claude-opus-5-6",
       "fastestMs": 2.89
+    },
+    {
+      "slug": "wasm-bytecode-vm",
+      "shortLabel": "Wasm Bytecode VM & Sandbox",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/wasm-bytecode-vm/",
+      "markdownUrl": "https://lattemap.ai/benchmarks/wasm-bytecode-vm/index.md",
+      "exportUrl": "https://lattemap.ai/exports/wasm-bytecode-vm-benchmark.json",
+      "capturedOn": "2027-01-01",
+      "runtime": "Node.js v24.24.0 native TypeScript (median of 7 runs on 120,000-instruction LEB128 + linear-memory VM loop)",
+      "assertionsPerModel": 18,
+      "totalSubmissions": 9,
+      "shortestModel": "gpt-6.3-astra",
+      "shortestLines": 691,
+      "fastestModel": "gemini-4-neon-xhigh",
+      "fastestMs": 0.61
+    },
+    {
+      "slug": "http2-hpack-core",
+      "shortLabel": "HTTP/2 HPACK & RFC 9113",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/http2-hpack-core/",
+      "markdownUrl": "https://lattemap.ai/benchmarks/http2-hpack-core/index.md",
+      "exportUrl": "https://lattemap.ai/exports/http2-hpack-benchmark.json",
+      "capturedOn": "2027-01-01",
+      "runtime": "Python 3.15.3 (median of 7 runs encoding + decoding 4,000 multiplexed HPACK header blocks)",
+      "assertionsPerModel": 18,
+      "totalSubmissions": 9,
+      "shortestModel": "gpt-6.3-astra",
+      "shortestLines": 592,
+      "fastestModel": "gemini-4-neon-xhigh",
+      "fastestMs": 20.76
+    },
+    {
+      "slug": "c23-lockfree-arena",
+      "shortLabel": "C23 ABA Arena & Framed Ring",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/c23-lockfree-arena/",
+      "markdownUrl": "https://lattemap.ai/benchmarks/c23-lockfree-arena/index.md",
+      "exportUrl": "https://lattemap.ai/exports/c23-lockfree-arena-benchmark.json",
+      "capturedOn": "2027-01-01",
+      "runtime": "Apple Clang 21 -std=c23 -O3 + ASan/UBSan (median of 7 runs on 60,000-op Robin Hood backshift hash churn)",
+      "assertionsPerModel": 18,
+      "totalSubmissions": 9,
+      "shortestModel": "gpt-6.3-astra",
+      "shortestLines": 519,
+      "fastestModel": "claude-opus-5-6",
+      "fastestMs": 0.6
+    },
+    {
+      "slug": "cpp23-columnar-codec",
+      "shortLabel": "C++23 Columnar & Int128",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/cpp23-columnar-codec/",
+      "markdownUrl": "https://lattemap.ai/benchmarks/cpp23-columnar-codec/index.md",
+      "exportUrl": "https://lattemap.ai/exports/cpp23-columnar-codec-benchmark.json",
+      "capturedOn": "2027-01-01",
+      "runtime": "Apple Clang 21 -std=c++23 -O3 + ASan/UBSan (median of 7 runs on 65,536-row dictionary + RLE predicate pushdown)",
+      "assertionsPerModel": 18,
+      "totalSubmissions": 9,
+      "shortestModel": "gpt-6.3-astra",
+      "shortestLines": 416,
+      "fastestModel": "claude-opus-5-6",
+      "fastestMs": 10.02
     }
   ]
 }
