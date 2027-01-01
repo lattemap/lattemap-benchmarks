@@ -19,13 +19,13 @@
   },
   "capturedOn": "2027-01-01",
   "capturedDateLabel": "Jan 1, 2027",
-  "totalSuites": 22,
-  "totalTasks": 66,
-  "assertionsPerModel": 378,
-  "totalPassed": 1132,
-  "totalAssertionExecutions": 1134,
-  "totalSubmissions": 198,
-  "totalArchivedRuns": 28,
+  "totalSuites": 25,
+  "totalTasks": 75,
+  "assertionsPerModel": 432,
+  "totalPassed": 1294,
+  "totalAssertionExecutions": 1296,
+  "totalSubmissions": 225,
+  "totalArchivedRuns": 31,
   "captureDates": [
     "2026-12-25",
     "2026-12-27",
@@ -33,8 +33,8 @@
     "2026-12-31",
     "2027-01-01"
   ],
-  "totalPagesInManifest": 41,
-  "totalJsonExports": 43,
+  "totalPagesInManifest": 46,
+  "totalJsonExports": 48,
   "toolchains": [
     {
       "trackLabel": "Python 3.15 & SQLite 3.55",
@@ -55,10 +55,10 @@
     {
       "trackLabel": "Apple Swift 6.4 Systems",
       "compilerOrRuntime": "Apple Swift 6.4.2 (arm64-apple-macosx)",
-      "invocationFlags": "swiftc -O -parse-as-library",
-      "suiteCount": 1,
-      "taskCount": 3,
-      "timingMethod": "ContinuousClock warm median of 7 runs on 120 KB UTF-8 CSV stream"
+      "invocationFlags": "swiftc -O -parse-as-library (swift-systems-core); + -strict-concurrency=complete (swift-concurrency-core)",
+      "suiteCount": 2,
+      "taskCount": 6,
+      "timingMethod": "Single-pass timing on 120 KB UTF-8 CSV (swift-systems-core); ContinuousClock warm median of 7 runs on 120 KB Protobuf wire (swift-concurrency-core)"
     },
     {
       "trackLabel": "ISO C23 Native Systems",
@@ -80,17 +80,17 @@
       "trackLabel": "Safe Rust 1.101 (2024 Edition)",
       "compilerOrRuntime": "rustc 1.101.0 (aarch64-apple-darwin)",
       "invocationFlags": "rustc --edition=2024 -C opt-level=3 + crate-level #![forbid(unsafe_code)]",
-      "suiteCount": 1,
-      "taskCount": 3,
-      "timingMethod": "std::time::Instant warm median of 7 runs on 60,000-op MVCC snapshot B-Tree churn (50 ms ceiling)"
+      "suiteCount": 2,
+      "taskCount": 6,
+      "timingMethod": "std::time::Instant warm median of 7 runs on 60k MVCC B-Tree & 60k 5-level LSM compaction (50 ms ceiling)"
     },
     {
       "trackLabel": "Go 1.27 (-race Concurrency)",
       "compilerOrRuntime": "go1.27.5 darwin/arm64",
       "invocationFlags": "go test -race (ThreadSanitizer gate) + native arm64 timing binary",
-      "suiteCount": 1,
-      "taskCount": 3,
-      "timingMethod": "Dual-pass: -race data-race gate + time.Now() warm median of 7 runs on 80,000 64-shard singleflight ops (250 ms ceiling)"
+      "suiteCount": 2,
+      "taskCount": 6,
+      "timingMethod": "Dual-pass: -race data-race gate + time.Now() warm median of 7 runs on 80k singleflight & 80k radix router (250 ms ceiling)"
     }
   ],
   "manifestRows": [
@@ -316,16 +316,46 @@
     },
     {
       "entryNumber": 23,
-      "kind": "study",
-      "kindLabel": "Empirical study",
-      "title": "All 22 Coding Benchmarks Directory",
-      "canonicalPath": "/benchmarks/",
-      "markdownPath": "/benchmarks/index.md",
-      "exportPath": "/exports/benchmarks-directory.json",
-      "scopeNote": "Interactive directory of all 22 suites (66 tasks, 198 listings) by runtime track"
+      "kind": "suite",
+      "kindLabel": "Benchmark suite",
+      "title": "Rust 1.101 Raft, WAL & LSM",
+      "canonicalPath": "/benchmarks/rust-raft-wal/",
+      "markdownPath": "/benchmarks/rust-raft-wal/index.md",
+      "exportPath": "/exports/rust-raft-wal-benchmark.json",
+      "scopeNote": "18 checks/model · 9 verbatim submissions · captured 2027-01-01"
     },
     {
       "entryNumber": 24,
+      "kind": "suite",
+      "kindLabel": "Benchmark suite",
+      "title": "Go 1.27 GCRA, Router & Breaker",
+      "canonicalPath": "/benchmarks/go-http-limiter/",
+      "markdownPath": "/benchmarks/go-http-limiter/index.md",
+      "exportPath": "/exports/go-http-limiter-benchmark.json",
+      "scopeNote": "18 checks/model · 9 verbatim submissions · captured 2027-01-01"
+    },
+    {
+      "entryNumber": 25,
+      "kind": "suite",
+      "kindLabel": "Benchmark suite",
+      "title": "Swift 6.4 Concurrency & Wire",
+      "canonicalPath": "/benchmarks/swift-concurrency-core/",
+      "markdownPath": "/benchmarks/swift-concurrency-core/index.md",
+      "exportPath": "/exports/swift-concurrency-benchmark.json",
+      "scopeNote": "18 checks/model · 9 verbatim submissions · captured 2027-01-01"
+    },
+    {
+      "entryNumber": 26,
+      "kind": "study",
+      "kindLabel": "Empirical study",
+      "title": "All 25 Coding Benchmarks Directory",
+      "canonicalPath": "/benchmarks/",
+      "markdownPath": "/benchmarks/index.md",
+      "exportPath": "/exports/benchmarks-directory.json",
+      "scopeNote": "Interactive directory of all 25 suites (75 tasks, 225 listings) by runtime track"
+    },
+    {
+      "entryNumber": 27,
       "kind": "study",
       "kindLabel": "Empirical study",
       "title": "Python 3.15 & SQLite 3.55 Coding Benchmark Hub",
@@ -335,7 +365,7 @@
       "scopeNote": "7 Python/SQLite suites (21 tasks, 117 checks/model, 63 submissions)"
     },
     {
-      "entryNumber": 25,
+      "entryNumber": 28,
       "kind": "study",
       "kindLabel": "Empirical study",
       "title": "TypeScript & Node.js 24 Coding Benchmark Hub",
@@ -345,37 +375,57 @@
       "scopeNote": "8 Node 24/TS suites (24 tasks, 135/135 checks/model, 72 submissions)"
     },
     {
-      "entryNumber": 26,
+      "entryNumber": 29,
       "kind": "study",
       "kindLabel": "Empirical study",
       "title": "Rust, Go, C++23, C23 & Swift 6.4 Systems Coding Benchmark Hub",
       "canonicalPath": "/systems-coding-benchmark/",
       "markdownPath": "/systems-coding-benchmark/index.md",
       "exportPath": "/exports/systems-coding-benchmark.json",
-      "scopeNote": "7 compiled native suites (21 tasks, 126/126 checks/model: Rust #![forbid(unsafe_code)], Go -race, Swift -O, C/C++23 ASan/UBSan)"
+      "scopeNote": "10 compiled native suites (30 tasks, 180/180 checks/model: Rust #![forbid(unsafe_code)], Go -race, Swift -O, C/C++23 ASan/UBSan)"
     },
     {
-      "entryNumber": 27,
+      "entryNumber": 30,
       "kind": "study",
       "kindLabel": "Empirical study",
       "title": "Safe Rust 1.101 (2024 Edition) Coding Benchmark Hub",
       "canonicalPath": "/rust-coding-benchmark/",
       "markdownPath": "/rust-coding-benchmark/index.md",
       "exportPath": "/exports/rust-coding-benchmark.json",
-      "scopeNote": "3 #![forbid(unsafe_code)] Rust 2024 tasks (18/18 checks/model, 9 submissions: ABA arena, 60k MVCC B-Tree, RFC 9000 QUIC)"
+      "scopeNote": "2 #![forbid(unsafe_code)] Rust 2024 suites (6 tasks, 36/36 checks/model: ABA arena, MVCC B-Tree, QUIC, CRC32C WAL, LSM, Raft)"
     },
     {
-      "entryNumber": 28,
+      "entryNumber": 31,
       "kind": "study",
       "kindLabel": "Empirical study",
       "title": "Go 1.27 (-race Concurrency & Security) Coding Benchmark Hub",
       "canonicalPath": "/go-coding-benchmark/",
       "markdownPath": "/go-coding-benchmark/index.md",
       "exportPath": "/exports/go-coding-benchmark.json",
-      "scopeNote": "3 Go 1.27 (-race) tasks (18/18 xhigh checks/model, 9 submissions: panic-safe pool, 64-shard singleflight, XFF/RFC 9112)"
+      "scopeNote": "2 Go 1.27 (-race) suites (6 tasks, 36/36 xhigh checks/model: worker pool, 64-shard singleflight, XFF/chunked HTTP, GCRA, radix router, hedged breaker)"
     },
     {
-      "entryNumber": 29,
+      "entryNumber": 32,
+      "kind": "study",
+      "kindLabel": "Empirical study",
+      "title": "ISO C23 & C++23 (ASan/UBSan) Coding Benchmark Hub",
+      "canonicalPath": "/cpp-coding-benchmark/",
+      "markdownPath": "/cpp-coding-benchmark/index.md",
+      "exportPath": "/exports/cpp-coding-benchmark.json",
+      "scopeNote": "4 Clang 21 ASan/UBSan C23 & C++23 suites (12 tasks, 72/72 checks/model: LEB128, Robin Hood, LZ77, ABA slab, TLV, UTF-8 SIMD, Dict+RLE, Int128)"
+    },
+    {
+      "entryNumber": 33,
+      "kind": "study",
+      "kindLabel": "Empirical study",
+      "title": "Apple Swift 6.4 (-O & Strict Concurrency) Coding Benchmark Hub",
+      "canonicalPath": "/swift-coding-benchmark/",
+      "markdownPath": "/swift-coding-benchmark/index.md",
+      "exportPath": "/exports/swift-coding-benchmark.json",
+      "scopeNote": "2 Swift 6.4 suites (6 tasks, 36/36 checks/model: 128-bit FX, UTF-8 CSV, O(1) LRU, actor singleflight, Protobuf wire, Int128 quota tree)"
+    },
+    {
+      "entryNumber": 34,
       "kind": "study",
       "kindLabel": "Empirical study",
       "title": "SQL & SQLite 3.55 Query Engine Coding Benchmark Hub",
@@ -385,37 +435,37 @@
       "scopeNote": "5 SQL/SQLite suites (15 tasks: FTS5, JSONB covering indexes, window CTEs, keyset CAS, node:sqlite)"
     },
     {
-      "entryNumber": 30,
+      "entryNumber": 35,
       "kind": "comparison",
       "kindLabel": "Model comparison",
       "title": "Codex vs Claude Code Pairwise Benchmark",
       "canonicalPath": "/codex-vs-claude-code/",
       "markdownPath": "/codex-vs-claude-code/index.md",
       "exportPath": "/exports/codex-vs-claude-code.json",
-      "scopeNote": "All 66 paired tasks, LOC deltas, generation speed, and routing prompt"
+      "scopeNote": "All 75 paired tasks, LOC deltas, generation speed, and routing prompt"
     },
     {
-      "entryNumber": 31,
+      "entryNumber": 36,
       "kind": "comparison",
       "kindLabel": "Model comparison",
       "title": "Claude vs Gemini Pairwise Benchmark",
       "canonicalPath": "/claude-vs-gemini/",
       "markdownPath": "/claude-vs-gemini/index.md",
       "exportPath": "/exports/claude-vs-gemini.json",
-      "scopeNote": "All 66 paired tasks comparing Claude generation speed vs Gemini hot loops"
+      "scopeNote": "All 75 paired tasks comparing Claude generation speed vs Gemini hot loops"
     },
     {
-      "entryNumber": 32,
+      "entryNumber": 37,
       "kind": "comparison",
       "kindLabel": "Model comparison",
       "title": "Codex vs Gemini Pairwise Benchmark",
       "canonicalPath": "/codex-vs-gemini/",
       "markdownPath": "/codex-vs-gemini/index.md",
       "exportPath": "/exports/codex-vs-gemini.json",
-      "scopeNote": "All 66 paired tasks comparing Codex compactness vs Gemini byte/pointer scanners"
+      "scopeNote": "All 75 paired tasks comparing Codex compactness vs Gemini byte/pointer scanners"
     },
     {
-      "entryNumber": 33,
+      "entryNumber": 38,
       "kind": "comparison",
       "kindLabel": "Model comparison",
       "title": "Claude vs ChatGPT (Codex CLI) vs Gemini by Stack",
@@ -425,84 +475,84 @@
       "scopeNote": "3-model runtime stack breakdown across Python/SQLite, Node 24/TS, and Rust/Go/C23/C++23/Swift"
     },
     {
-      "entryNumber": 34,
+      "entryNumber": 39,
       "kind": "study",
       "kindLabel": "Empirical study",
       "title": "Coding Agent Generation Speed vs Runtime Speed",
       "canonicalPath": "/coding-agent-speed/",
       "markdownPath": "/coding-agent-speed/index.md",
       "exportPath": "/exports/coding-agent-speed.json",
-      "scopeNote": "Stateless CLI turnaround seconds, LOC/s, and Task 2 runtime execution divergence across 22 suites"
+      "scopeNote": "Stateless CLI turnaround seconds, LOC/s, and Task 2 runtime execution divergence across 25 suites"
     },
     {
-      "entryNumber": 35,
+      "entryNumber": 40,
       "kind": "study",
       "kindLabel": "Empirical study",
-      "title": "22 Timed Hot-Loop Speed Study",
+      "title": "25 Timed Hot-Loop Speed Study",
       "canonicalPath": "/hot-loop-latency/",
       "markdownPath": "/hot-loop-latency/index.md",
       "exportPath": "/exports/hot-loop-latency.json",
-      "scopeNote": "Normalized geometric-mean speed ratios across all 22 Task 2 hot loops"
+      "scopeNote": "Normalized geometric-mean speed ratios across all 25 Task 2 hot loops"
     },
     {
-      "entryNumber": 36,
+      "entryNumber": 41,
       "kind": "study",
       "kindLabel": "Empirical study",
-      "title": "198-Submission Static Code Bloat Audit",
+      "title": "225-Submission Static Code Bloat Audit",
       "canonicalPath": "/code-bloat-audit/",
       "markdownPath": "/code-bloat-audit/index.md",
       "exportPath": "/exports/code-bloat-audit.json",
-      "scopeNote": "Non-comment code lines, comment density, blank lines, and helper counts across 66 tasks"
+      "scopeNote": "Non-comment code lines, comment density, blank lines, and helper counts across 75 tasks"
     },
     {
-      "entryNumber": 37,
+      "entryNumber": 42,
       "kind": "study",
       "kindLabel": "Empirical study",
-      "title": "Security & Memory-Safety Coding Benchmarks (13 Suites)",
+      "title": "Security & Memory-Safety Coding Benchmarks (16 Suites)",
       "canonicalPath": "/security-benchmarks/",
       "markdownPath": "/security-benchmarks/index.md",
       "exportPath": "/exports/security-benchmarks.json",
-      "scopeNote": "39 security and memory-safety tasks (228/228 checks/model) across protocol, crypto, safe Rust, Go -race, Wasm, and C/C++23 ASan"
+      "scopeNote": "48 security and memory-safety tasks (282/282 checks/model) across protocol, crypto, safe Rust, Go -race, Wasm, and C/C++23 ASan"
     },
     {
-      "entryNumber": 38,
+      "entryNumber": 43,
       "kind": "study",
       "kindLabel": "Empirical study",
-      "title": "66 Adversarial Backend & Systems Edge Cases",
+      "title": "75 Adversarial Backend & Systems Edge Cases",
       "canonicalPath": "/edge-cases/",
       "markdownPath": "/edge-cases/index.md",
       "exportPath": "/exports/edge-cases-catalog.json",
       "scopeNote": "Silent happy-path failure catalog with 10-part PR review prompt"
     },
     {
-      "entryNumber": 39,
+      "entryNumber": 44,
       "kind": "study",
       "kindLabel": "Empirical study",
       "title": "High vs xhigh Reasoning Effort Coding Benchmark",
       "canonicalPath": "/reasoning-effort-benchmark/",
       "markdownPath": "/reasoning-effort-benchmark/index.md",
       "exportPath": "/exports/reasoning-effort-benchmark.json",
-      "scopeNote": "Paired high vs xhigh effort benchmark across 6 hard suites (18 tasks, 108 checks/model: 318 vs 324/324) + 6 medium-vs-xhigh suites"
+      "scopeNote": "Paired high vs xhigh effort benchmark across 9 hard suites (27 tasks, 162 checks/model: 480 vs 486/486) + 6 medium-vs-xhigh suites"
     },
     {
-      "entryNumber": 40,
+      "entryNumber": 45,
       "kind": "study",
       "kindLabel": "Empirical study",
       "title": "Medium vs xhigh Reasoning Effort & Workflow Playbook",
       "canonicalPath": "/studies/",
       "markdownPath": "/studies/index.md",
       "exportPath": "/exports/reasoning-effort-study.json",
-      "scopeNote": "6-suite longitudinal effort study (28 archived runs) + 3-model role matrix"
+      "scopeNote": "6-suite longitudinal effort study (31 archived runs) + 3-model role matrix"
     },
     {
-      "entryNumber": 41,
+      "entryNumber": 46,
       "kind": "study",
       "kindLabel": "Empirical study",
       "title": "Benchmark Methodology, Toolchains & Open JSON Schema",
       "canonicalPath": "/methodology/",
       "markdownPath": "/methodology/index.md",
       "exportPath": "/exports/methodology-manifest.json",
-      "scopeNote": "Compiler flags, stateless 0-tool rules, CC BY 4.0 schema, and full 41-page manifest"
+      "scopeNote": "Compiler flags, stateless 0-tool rules, CC BY 4.0 schema, and full 46-page manifest"
     }
   ],
   "harnessPrompt": "Design a reproducible, zero-tool coding benchmark suite following the LatteMap protocol:\n1. Freeze 3 self-contained tasks (T1 correctness/protocol, T2 timed hot-loop with explicit ms ceiling, T3 stateful/analytical/streaming) using stdlib only so results stay reproducible across machines without dependency drift.\n2. Run all candidate models statelessly (0 tool calls, single-shot output, matched reasoning effort) against the identical frozen specification and record end-to-end wall-clock generation time separately from runtime execution speed.\n3. Write 6 deterministic assertions per task (18 total) covering adversarial boundary cases: numeric overflow, bool/prototype confusion, truncated byte chunks, and malformed encodings; enforce #![forbid(unsafe_code)] in Rust, go test -race in Go, and dual -O3 + -fsanitize=address,undefined builds in C/C++.\n4. Publish every complete, untruncated candidate function verbatim alongside pass counts, total LOC, and median-of-7 warm T2 milliseconds in a machine-readable JSON bundle."

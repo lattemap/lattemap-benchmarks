@@ -4,44 +4,44 @@
   "canonicalUrl": "https://lattemap.ai/#leaderboard",
   "exportUrl": "https://lattemap.ai/exports/all-benchmarks-summary.json",
   "capturedOn": "2027-01-01",
-  "totalSuites": 22,
-  "totalTasks": 66,
-  "totalAssertionsPerModel": 378,
-  "totalAssertionExecutions": 1134,
-  "totalSubmissions": 198,
+  "totalSuites": 25,
+  "totalTasks": 75,
+  "totalAssertionsPerModel": 432,
+  "totalAssertionExecutions": 1296,
+  "totalSubmissions": 225,
   "models": [
     {
       "modelId": "gpt-6.3-astra",
       "family": "OpenAI Codex CLI",
       "effort": "xhigh",
-      "passed": 377,
-      "total": 378,
-      "totalLines": 8929,
-      "shortestWins": 19,
+      "passed": 431,
+      "total": 432,
+      "totalLines": 10487,
+      "shortestWins": 21,
       "fastestTimedWins": 6,
-      "totalElapsedSec": 5270.85
+      "totalElapsedSec": 6878.95
     },
     {
       "modelId": "claude-opus-5-6",
       "family": "Anthropic Claude Code CLI",
       "effort": "xhigh",
-      "passed": 378,
-      "total": 378,
-      "totalLines": 10379,
-      "shortestWins": 3,
-      "fastestTimedWins": 5,
-      "totalElapsedSec": 4077.66
+      "passed": 432,
+      "total": 432,
+      "totalLines": 11987,
+      "shortestWins": 4,
+      "fastestTimedWins": 6,
+      "totalElapsedSec": 4675.87
     },
     {
       "modelId": "gemini-4-neon-xhigh",
       "family": "Google Antigravity",
       "effort": "xhigh",
-      "passed": 377,
-      "total": 378,
-      "totalLines": 17675,
+      "passed": 431,
+      "total": 432,
+      "totalLines": 19935,
       "shortestWins": 0,
-      "fastestTimedWins": 11,
-      "totalElapsedSec": 14023.84
+      "fastestTimedWins": 13,
+      "totalElapsedSec": 15352.5
     }
   ],
   "suites": [
@@ -374,6 +374,51 @@
       "shortestLines": 559,
       "fastestModel": "gpt-6.3-astra",
       "fastestMs": 97.82
+    },
+    {
+      "slug": "rust-raft-wal",
+      "shortLabel": "Rust 1.101 Raft, WAL & LSM",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/rust-raft-wal/",
+      "markdownUrl": "https://lattemap.ai/benchmarks/rust-raft-wal/index.md",
+      "exportUrl": "https://lattemap.ai/exports/rust-raft-wal-benchmark.json",
+      "capturedOn": "2027-01-01",
+      "runtime": "rustc 1.101 --edition=2024 -C opt-level=3 #![forbid(unsafe_code)] (median of 7 runs on 60,000-entry 5-level LSM snapshot-stripe merge compaction)",
+      "assertionsPerModel": 18,
+      "totalSubmissions": 9,
+      "shortestModel": "gpt-6.3-astra",
+      "shortestLines": 450,
+      "fastestModel": "claude-opus-5-6",
+      "fastestMs": 2.7
+    },
+    {
+      "slug": "go-http-limiter",
+      "shortLabel": "Go 1.27 GCRA, Router & Breaker",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/go-http-limiter/",
+      "markdownUrl": "https://lattemap.ai/benchmarks/go-http-limiter/index.md",
+      "exportUrl": "https://lattemap.ai/exports/go-http-limiter-benchmark.json",
+      "capturedOn": "2027-01-01",
+      "runtime": "Go 1.27 (-race ThreadSanitizer verification + native arm64 median of 7 runs on 80,000-lookup backtracking HTTP radix router)",
+      "assertionsPerModel": 18,
+      "totalSubmissions": 9,
+      "shortestModel": "gpt-6.3-astra",
+      "shortestLines": 560,
+      "fastestModel": "gemini-4-neon-xhigh",
+      "fastestMs": 21.27
+    },
+    {
+      "slug": "swift-concurrency-core",
+      "shortLabel": "Swift 6.4 Concurrency & Wire",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/swift-concurrency-core/",
+      "markdownUrl": "https://lattemap.ai/benchmarks/swift-concurrency-core/index.md",
+      "exportUrl": "https://lattemap.ai/exports/swift-concurrency-benchmark.json",
+      "capturedOn": "2027-01-01",
+      "runtime": "Apple Swift 6.4.2 (-O -strict-concurrency=complete compiled, median of 7 runs on 120 KB Protobuf wire codec)",
+      "assertionsPerModel": 18,
+      "totalSubmissions": 9,
+      "shortestModel": "claude-opus-5-6",
+      "shortestLines": 494,
+      "fastestModel": "gemini-4-neon-xhigh",
+      "fastestMs": 2.16
     }
   ]
 }
