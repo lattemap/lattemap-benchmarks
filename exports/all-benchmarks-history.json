@@ -3,14 +3,15 @@
   "publisher": "LatteMap",
   "canonicalUrl": "https://lattemap.ai/#leaderboard",
   "exportUrl": "https://lattemap.ai/exports/all-benchmarks-history.json",
-  "totalSuites": 25,
-  "totalArchivedRuns": 31,
+  "totalSuites": 28,
+  "totalArchivedRuns": 34,
   "captureDates": [
     "2026-12-25",
     "2026-12-27",
     "2026-12-29",
     "2026-12-31",
-    "2027-01-01"
+    "2027-01-01",
+    "2027-01-02"
   ],
   "suites": [
     {
@@ -1361,6 +1362,141 @@
               "totalLines": 798,
               "t2Ms": 2.16,
               "elapsedSec": 598.21
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "rust-http-hnsw",
+      "shortLabel": "Rust 1.101 HTTP/1.1, HNSW & S3-FIFO",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/rust-http-hnsw/",
+      "runs": [
+        {
+          "capturedOn": "2027-01-02",
+          "runtime": "rustc 1.101 --edition=2024 -C opt-level=3 #![forbid(unsafe_code)] (median of 7 runs on 2,000-vector 32-dim HNSW graph build + 400 ef=24 k=5 searches)",
+          "taskCount": 3,
+          "assertionsPerModel": 18,
+          "models": [
+            {
+              "modelId": "gpt-6.3-astra",
+              "family": "OpenAI Codex CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 925,
+              "t2Ms": 78.17,
+              "elapsedSec": 567.98
+            },
+            {
+              "modelId": "claude-opus-5-6",
+              "family": "Anthropic Claude Code CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 997,
+              "t2Ms": 47.83,
+              "elapsedSec": 379.96
+            },
+            {
+              "modelId": "gemini-4-neon-xhigh",
+              "family": "Google Antigravity",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 1523,
+              "t2Ms": 54.55,
+              "elapsedSec": 864.9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "go-consistent-wal",
+      "shortLabel": "Go 1.27 WAL, Hash Ring & Sketch",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/go-consistent-wal/",
+      "runs": [
+        {
+          "capturedOn": "2027-01-02",
+          "runtime": "Go 1.27 (-race ThreadSanitizer verification + native arm64 median of 7 runs on 100,000 bounded-load consistent-hash virtual-node ring lookups)",
+          "taskCount": 3,
+          "assertionsPerModel": 18,
+          "models": [
+            {
+              "modelId": "gpt-6.3-astra",
+              "family": "OpenAI Codex CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 597,
+              "t2Ms": 16.57,
+              "elapsedSec": 198.46
+            },
+            {
+              "modelId": "claude-opus-5-6",
+              "family": "Anthropic Claude Code CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 699,
+              "t2Ms": 15.46,
+              "elapsedSec": 147.66
+            },
+            {
+              "modelId": "gemini-4-neon-xhigh",
+              "family": "Google Antigravity",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 970,
+              "t2Ms": 11.76,
+              "elapsedSec": 599.81
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ts-jsonrpc-streams",
+      "shortLabel": "TS JSON-RPC 2.0, WebStreams & Schema",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/ts-jsonrpc-streams/",
+      "runs": [
+        {
+          "capturedOn": "2027-01-02",
+          "runtime": "Node.js v24.24.0 native TypeScript (median of 7 runs on 40,000-record UTF-8 NDJSON byte-budget stream batching)",
+          "taskCount": 3,
+          "assertionsPerModel": 18,
+          "models": [
+            {
+              "modelId": "gpt-6.3-astra",
+              "family": "OpenAI Codex CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 768,
+              "t2Ms": 18.8,
+              "elapsedSec": 380.14
+            },
+            {
+              "modelId": "claude-opus-5-6",
+              "family": "Anthropic Claude Code CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 796,
+              "t2Ms": 20.71,
+              "elapsedSec": 277.78
+            },
+            {
+              "modelId": "gemini-4-neon-xhigh",
+              "family": "Google Antigravity",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 1372,
+              "t2Ms": 20.59,
+              "elapsedSec": 686.76
             }
           ]
         }

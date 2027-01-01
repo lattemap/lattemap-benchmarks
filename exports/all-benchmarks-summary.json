@@ -3,45 +3,45 @@
   "publisher": "LatteMap",
   "canonicalUrl": "https://lattemap.ai/#leaderboard",
   "exportUrl": "https://lattemap.ai/exports/all-benchmarks-summary.json",
-  "capturedOn": "2027-01-01",
-  "totalSuites": 25,
-  "totalTasks": 75,
-  "totalAssertionsPerModel": 432,
-  "totalAssertionExecutions": 1296,
-  "totalSubmissions": 225,
+  "capturedOn": "2027-01-02",
+  "totalSuites": 28,
+  "totalTasks": 84,
+  "totalAssertionsPerModel": 486,
+  "totalAssertionExecutions": 1458,
+  "totalSubmissions": 252,
   "models": [
     {
       "modelId": "gpt-6.3-astra",
       "family": "OpenAI Codex CLI",
       "effort": "xhigh",
-      "passed": 431,
-      "total": 432,
-      "totalLines": 10487,
-      "shortestWins": 21,
-      "fastestTimedWins": 6,
-      "totalElapsedSec": 6878.95
+      "passed": 485,
+      "total": 486,
+      "totalLines": 12777,
+      "shortestWins": 24,
+      "fastestTimedWins": 7,
+      "totalElapsedSec": 8025.53
     },
     {
       "modelId": "claude-opus-5-6",
       "family": "Anthropic Claude Code CLI",
       "effort": "xhigh",
-      "passed": 432,
-      "total": 432,
-      "totalLines": 11987,
+      "passed": 486,
+      "total": 486,
+      "totalLines": 14479,
       "shortestWins": 4,
-      "fastestTimedWins": 6,
-      "totalElapsedSec": 4675.87
+      "fastestTimedWins": 7,
+      "totalElapsedSec": 5481.27
     },
     {
       "modelId": "gemini-4-neon-xhigh",
       "family": "Google Antigravity",
       "effort": "xhigh",
-      "passed": 431,
-      "total": 432,
-      "totalLines": 19935,
+      "passed": 485,
+      "total": 486,
+      "totalLines": 23800,
       "shortestWins": 0,
-      "fastestTimedWins": 13,
-      "totalElapsedSec": 15352.5
+      "fastestTimedWins": 14,
+      "totalElapsedSec": 17503.97
     }
   ],
   "suites": [
@@ -419,6 +419,51 @@
       "shortestLines": 494,
       "fastestModel": "gemini-4-neon-xhigh",
       "fastestMs": 2.16
+    },
+    {
+      "slug": "rust-http-hnsw",
+      "shortLabel": "Rust 1.101 HTTP/1.1, HNSW & S3-FIFO",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/rust-http-hnsw/",
+      "markdownUrl": "https://lattemap.ai/benchmarks/rust-http-hnsw/index.md",
+      "exportUrl": "https://lattemap.ai/exports/rust-http-hnsw-benchmark.json",
+      "capturedOn": "2027-01-02",
+      "runtime": "rustc 1.101 --edition=2024 -C opt-level=3 #![forbid(unsafe_code)] (median of 7 runs on 2,000-vector 32-dim HNSW graph build + 400 ef=24 k=5 searches)",
+      "assertionsPerModel": 18,
+      "totalSubmissions": 9,
+      "shortestModel": "gpt-6.3-astra",
+      "shortestLines": 925,
+      "fastestModel": "claude-opus-5-6",
+      "fastestMs": 47.83
+    },
+    {
+      "slug": "go-consistent-wal",
+      "shortLabel": "Go 1.27 WAL, Hash Ring & Sketch",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/go-consistent-wal/",
+      "markdownUrl": "https://lattemap.ai/benchmarks/go-consistent-wal/index.md",
+      "exportUrl": "https://lattemap.ai/exports/go-consistent-wal-benchmark.json",
+      "capturedOn": "2027-01-02",
+      "runtime": "Go 1.27 (-race ThreadSanitizer verification + native arm64 median of 7 runs on 100,000 bounded-load consistent-hash virtual-node ring lookups)",
+      "assertionsPerModel": 18,
+      "totalSubmissions": 9,
+      "shortestModel": "gpt-6.3-astra",
+      "shortestLines": 597,
+      "fastestModel": "gemini-4-neon-xhigh",
+      "fastestMs": 11.76
+    },
+    {
+      "slug": "ts-jsonrpc-streams",
+      "shortLabel": "TS JSON-RPC 2.0, WebStreams & Schema",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/ts-jsonrpc-streams/",
+      "markdownUrl": "https://lattemap.ai/benchmarks/ts-jsonrpc-streams/index.md",
+      "exportUrl": "https://lattemap.ai/exports/ts-jsonrpc-streams-benchmark.json",
+      "capturedOn": "2027-01-02",
+      "runtime": "Node.js v24.24.0 native TypeScript (median of 7 runs on 40,000-record UTF-8 NDJSON byte-budget stream batching)",
+      "assertionsPerModel": 18,
+      "totalSubmissions": 9,
+      "shortestModel": "gpt-6.3-astra",
+      "shortestLines": 768,
+      "fastestModel": "gpt-6.3-astra",
+      "fastestMs": 18.8
     }
   ]
 }

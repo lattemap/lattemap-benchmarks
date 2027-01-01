@@ -2,7 +2,7 @@
 license: cc-by-4.0
 language:
   - en
-pretty_name: "LatteMap 3-Model Coding Benchmarks (25 Suites, 225 Verbatim Submissions)"
+pretty_name: "LatteMap 3-Model Coding Benchmarks (28 Suites, 252 Verbatim Submissions)"
 size_categories:
   - n<1K
 task_categories:
@@ -29,44 +29,47 @@ configs:
 
 # LatteMap: Three-Model Coding Benchmark Bundles
 
-Machine-readable JSON benchmark bundles and flat JSONL corpus published by **[LatteMap](https://lattemap.ai/)** (25 backend, security, and systems coding suites, 75 deterministic tasks, 1294/1296 assertions passed across 3 models at matched `xhigh` [Claude 432/432, Codex 431/432, Gemini 431/432], 225 complete untruncated source submissions across Codex, Claude, and Gemini).
+Machine-readable JSON benchmark bundles and flat JSONL corpus published by **[LatteMap](https://lattemap.ai/)** (28 backend, security, and systems coding suites, 84 deterministic tasks, 1456/1458 assertions passed across 3 models at matched `xhigh` [Claude 486/486, Codex 485/486, Gemini 485/486], 252 complete untruncated source submissions across Codex, Claude, and Gemini).
 
 ## Flat Table, Research Citation & Data Package Metadata
 
-- [`submissions.jsonl`](./submissions.jsonl): Flat 225-row JSON Lines table (`suite,capturedOn,runtime,taskId,taskTitle,checks,modelId,family,effort,passed,total,loc,t2Ms,suiteElapsedSec,code`) ready for DuckDB, Polars, Pandas, and Hugging Face Datasets.
-- [`datapackage.json`](./datapackage.json): Frictionless Data Package v1 manifest with byte sizes and SHA-256 digests across `submissions.jsonl` and all 48 JSON exports.
+- [`submissions.jsonl`](./submissions.jsonl): Flat 252-row JSON Lines table (`suite,capturedOn,runtime,taskId,taskTitle,checks,modelId,family,effort,passed,total,loc,t2Ms,suiteElapsedSec,code`) ready for DuckDB, Polars, Pandas, and Hugging Face Datasets.
+- [`datapackage.json`](./datapackage.json): Frictionless Data Package v1 manifest with byte sizes and SHA-256 digests across `submissions.jsonl` and all 54 JSON exports.
 - **Zenodo Dataset DOI:** [10.5281/zenodo.25838062](https://doi.org/10.5281/zenodo.25838062) (v2026.12.31: [10.5281/zenodo.25838063](https://doi.org/10.5281/zenodo.25838063)).
 - [`CITATION.cff`](./CITATION.cff): Citation File Format 1.2.0 metadata for Zenodo DOI archiving and academic citation.
 - [`HF_README.md`](./HF_README.md): Hugging Face Dataset Card (`cc-by-4.0` YAML metadata + schema summary).
 
 ## Aggregate & Study JSON Exports
 
-- [`exports/all-benchmarks-summary.json`](./exports/all-benchmarks-summary.json): Cumulative pass counts, total line counts, shortest-suite wins, fastest timed hot-loop wins, and generation times across all 25 suites.
-- [`exports/all-benchmarks-history.json`](./exports/all-benchmarks-history.json): Archive of 31 captured benchmark runs across 25 suites.
-- [`exports/benchmarks-directory.json`](./exports/benchmarks-directory.json): Full 25-suite directory index grouped by runtime stack ([live directory](https://lattemap.ai/benchmarks/)).
+- [`exports/all-benchmarks-summary.json`](./exports/all-benchmarks-summary.json): Cumulative pass counts, total line counts, shortest-suite wins, fastest timed hot-loop wins, and generation times across all 28 suites.
+- [`exports/all-benchmarks-history.json`](./exports/all-benchmarks-history.json): Archive of 34 captured benchmark runs across 28 suites.
+- [`exports/benchmarks-directory.json`](./exports/benchmarks-directory.json): Full 28-suite directory index grouped by runtime stack ([live directory](https://lattemap.ai/benchmarks/)).
 - [`exports/python-coding-benchmark.json`](./exports/python-coding-benchmark.json): Python 3.15 & SQLite 3.55 language benchmark (7 suites, 21 tasks, 117 checks/model, 63 submissions; [live benchmark](https://lattemap.ai/python-coding-benchmark/)).
-- [`exports/typescript-coding-benchmark.json`](./exports/typescript-coding-benchmark.json): TypeScript & Node.js 24 language benchmark (8 suites, 24 tasks, 135/135 checks, 72 submissions; [live benchmark](https://lattemap.ai/typescript-coding-benchmark/)).
-- [`exports/systems-coding-benchmark.json`](./exports/systems-coding-benchmark.json): Rust 1.101, Go 1.27, Swift 6.4, ISO C23 & ISO C++23 native systems benchmark (10 suites, 30 tasks, 180/180 checks, 90 submissions; [live benchmark](https://lattemap.ai/systems-coding-benchmark/)).
-- [`exports/rust-coding-benchmark.json`](./exports/rust-coding-benchmark.json): Safe Rust 1.101 (`#![forbid(unsafe_code)]`) systems coding benchmark (2 suites, 6 tasks, 36/36 checks, 18 submissions; [live benchmark](https://lattemap.ai/rust-coding-benchmark/)).
-- [`exports/go-coding-benchmark.json`](./exports/go-coding-benchmark.json): Go 1.27 (`go test -race`) concurrency & HTTP coding benchmark (2 suites, 6 tasks, 36/36 checks at `xhigh`, 18 submissions; [live benchmark](https://lattemap.ai/go-coding-benchmark/)).
+- [`exports/typescript-coding-benchmark.json`](./exports/typescript-coding-benchmark.json): TypeScript & Node.js 24 language benchmark (9 suites, 27 tasks, 153/153 checks, 81 submissions; [live benchmark](https://lattemap.ai/typescript-coding-benchmark/)).
+- [`exports/systems-coding-benchmark.json`](./exports/systems-coding-benchmark.json): Rust 1.101, Go 1.27, Swift 6.4, ISO C23 & ISO C++23 native systems benchmark (12 suites, 36 tasks, 216/216 checks, 108 submissions; [live benchmark](https://lattemap.ai/systems-coding-benchmark/)).
+- [`exports/rust-coding-benchmark.json`](./exports/rust-coding-benchmark.json): Safe Rust 1.101 (`#![forbid(unsafe_code)]`) systems coding benchmark (3 suites, 9 tasks, 54/54 checks, 27 submissions; [live benchmark](https://lattemap.ai/rust-coding-benchmark/)).
+- [`exports/go-coding-benchmark.json`](./exports/go-coding-benchmark.json): Go 1.27 (`go test -race`) concurrency & HTTP coding benchmark (3 suites, 9 tasks, 54/54 checks at `xhigh`, 27 submissions; [live benchmark](https://lattemap.ai/go-coding-benchmark/)).
 - [`exports/cpp-coding-benchmark.json`](./exports/cpp-coding-benchmark.json): ISO C23 & ISO C++23 (-O3 + ASan/UBSan) systems coding benchmark (4 suites, 12 tasks, 72/72 checks, 36 submissions; [live benchmark](https://lattemap.ai/cpp-coding-benchmark/)).
 - [`exports/swift-coding-benchmark.json`](./exports/swift-coding-benchmark.json): Apple Swift 6.4 (-O, plus -strict-concurrency=complete on `swift-concurrency-core`) systems & actor benchmark (2 suites, 6 tasks, 36/36 checks, 18 submissions; [live benchmark](https://lattemap.ai/swift-coding-benchmark/)).
 - [`exports/sql-coding-benchmark.json`](./exports/sql-coding-benchmark.json): SQL & SQLite 3.55 query engine benchmark (5 suites, 15 tasks, 84 checks/model, 45 submissions; [live benchmark](https://lattemap.ai/sql-coding-benchmark/)).
-- [`exports/coding-agent-speed.json`](./exports/coding-agent-speed.json): Stateless CLI wall-clock turnaround vs Task 2 runtime speed across all 25 suites (18/25 divergent winners; [live study](https://lattemap.ai/coding-agent-speed/)).
-- [`exports/reasoning-effort-benchmark.json`](./exports/reasoning-effort-benchmark.json): Paired `high` vs `xhigh` benchmark across 9 hard VM, HTTP/2, C23, C++23, Rust 1.101, Go 1.27 & Swift 6.4 suites (27 tasks, 480/486 vs 486/486 checks, 1.70x to 2.59x CLI generation time) plus 6 `medium`-vs-`xhigh` suites ([live study](https://lattemap.ai/reasoning-effort-benchmark/)).
-- [`exports/edge-cases-catalog.json`](./exports/edge-cases-catalog.json): Structured catalog of all 75 adversarial backend and systems traps plus the 10-part review prompt ([live manual](https://lattemap.ai/edge-cases/)).
+- [`exports/database-storage-benchmarks.json`](./exports/database-storage-benchmarks.json): Cross-runtime database, WAL, LSM, B-Tree & HNSW vector storage benchmark (9 suites, 27 tasks, 156 checks/model, 81 submissions; [live benchmark](https://lattemap.ai/database-storage-benchmarks/)).
+- [`exports/concurrency-async-benchmarks.json`](./exports/concurrency-async-benchmarks.json): Cross-runtime concurrency, Swift 6.4 actor, Go 1.27 `-race`, Python `asyncio` & C23 ABA lock-free benchmark (9 suites, 27 tasks, 159/159 checks, 81 submissions; [live benchmark](https://lattemap.ai/concurrency-async-benchmarks/)).
+- [`exports/protocol-parser-benchmarks.json`](./exports/protocol-parser-benchmarks.json): Cross-runtime HTTP/1.1, HTTP/2 HPACK, QUIC, Protobuf, Wasm & JSON-RPC 2.0 wire-protocol parser benchmark (9 suites, 27 tasks, 159/159 checks, 81 submissions; [live benchmark](https://lattemap.ai/protocol-parser-benchmarks/)).
+- [`exports/coding-agent-speed.json`](./exports/coding-agent-speed.json): Stateless CLI wall-clock turnaround vs Task 2 runtime speed across all 28 suites (20/28 divergent winners; [live study](https://lattemap.ai/coding-agent-speed/)).
+- [`exports/reasoning-effort-benchmark.json`](./exports/reasoning-effort-benchmark.json): Paired `high` vs `xhigh` benchmark across 12 hard VM, HTTP/2, C23, C++23, Rust 1.101, Go 1.27 & Swift 6.4 suites (36 tasks, 642/648 vs 648/648 checks, 1.63x to 2.39x CLI generation time) plus 6 `medium`-vs-`xhigh` suites ([live study](https://lattemap.ai/reasoning-effort-benchmark/)).
+- [`exports/edge-cases-catalog.json`](./exports/edge-cases-catalog.json): Structured catalog of all 84 adversarial backend and systems traps plus the 10-part review prompt ([live manual](https://lattemap.ai/edge-cases/)).
 - [`exports/reasoning-effort-study.json`](./exports/reasoning-effort-study.json): Medium vs `xhigh` longitudinal deltas, role allocation matrix, and workflow prompts ([live study](https://lattemap.ai/studies/)).
-- [`exports/codex-vs-claude-code.json`](./exports/codex-vs-claude-code.json): Pairwise 25-suite / 75-task head-to-head comparison between OpenAI Codex CLI (`gpt-6.3-astra`) and Anthropic Claude Code (`claude-opus-5-6`) ([live comparison](https://lattemap.ai/codex-vs-claude-code/)).
-- [`exports/claude-vs-gemini.json`](./exports/claude-vs-gemini.json): Pairwise 25-suite / 75-task head-to-head comparison between Anthropic Claude Code (`claude-opus-5-6`) and Google Gemini (`gemini-4-neon-xhigh`) ([live comparison](https://lattemap.ai/claude-vs-gemini/)).
-- [`exports/codex-vs-gemini.json`](./exports/codex-vs-gemini.json): Pairwise 25-suite / 75-task head-to-head comparison between OpenAI Codex CLI (`gpt-6.3-astra`) and Google Gemini (`gemini-4-neon-xhigh`) ([live comparison](https://lattemap.ai/codex-vs-gemini/)).
+- [`exports/codex-vs-claude-code.json`](./exports/codex-vs-claude-code.json): Pairwise 28-suite / 84-task head-to-head comparison between OpenAI Codex CLI (`gpt-6.3-astra`) and Anthropic Claude Code (`claude-opus-5-6`) ([live comparison](https://lattemap.ai/codex-vs-claude-code/)).
+- [`exports/claude-vs-gemini.json`](./exports/claude-vs-gemini.json): Pairwise 28-suite / 84-task head-to-head comparison between Anthropic Claude Code (`claude-opus-5-6`) and Google Gemini (`gemini-4-neon-xhigh`) ([live comparison](https://lattemap.ai/claude-vs-gemini/)).
+- [`exports/codex-vs-gemini.json`](./exports/codex-vs-gemini.json): Pairwise 28-suite / 84-task head-to-head comparison between OpenAI Codex CLI (`gpt-6.3-astra`) and Google Gemini (`gemini-4-neon-xhigh`) ([live comparison](https://lattemap.ai/codex-vs-gemini/)).
 - [`exports/claude-vs-chatgpt-vs-gemini.json`](./exports/claude-vs-chatgpt-vs-gemini.json): Three-model coding comparison segmented by runtime stack across Python 3.15 & SQLite, Node.js 24 & TypeScript, and Rust 1.101, Go 1.27, Swift 6.4, ISO C23 & ISO C++23 ([live comparison](https://lattemap.ai/claude-vs-chatgpt-vs-gemini/)).
-- [`exports/hot-loop-latency.json`](./exports/hot-loop-latency.json): Normalized geometric-mean speed ratios across all 25 timed Task 2 hot loops ([live study](https://lattemap.ai/hot-loop-latency/)).
-- [`exports/code-bloat-audit.json`](./exports/code-bloat-audit.json): Static decomposition of all 225 verbatim submissions into non-comment code lines, comments, blanks, and helpers ([live study](https://lattemap.ai/code-bloat-audit/)).
-- [`exports/security-benchmarks.json`](./exports/security-benchmarks.json): 16-suite / 48-task adversarial security, safe-Rust, Go `-race`, and ASan/UBSan C23/C++23 benchmark scorecard ([live study](https://lattemap.ai/security-benchmarks/)).
-- [`exports/methodology-manifest.json`](./exports/methodology-manifest.json): Compiler toolchains, stateless 0-tool protocol, and full 46-page / 48-JSON manifest ([live reference](https://lattemap.ai/methodology/)).
+- [`exports/hot-loop-latency.json`](./exports/hot-loop-latency.json): Normalized geometric-mean speed ratios across all 28 timed Task 2 hot loops ([live study](https://lattemap.ai/hot-loop-latency/)).
+- [`exports/code-bloat-audit.json`](./exports/code-bloat-audit.json): Static decomposition of all 252 verbatim submissions into non-comment code lines, comments, blanks, and helpers ([live study](https://lattemap.ai/code-bloat-audit/)).
+- [`exports/security-benchmarks.json`](./exports/security-benchmarks.json): 19-suite / 57-task adversarial security, safe-Rust, Go `-race`, and ASan/UBSan C23/C++23 benchmark scorecard ([live study](https://lattemap.ai/security-benchmarks/)).
+- [`exports/methodology-manifest.json`](./exports/methodology-manifest.json): Compiler toolchains, stateless 0-tool protocol, and full 52-page / 54-JSON manifest ([live reference](https://lattemap.ai/methodology/)).
 - Live feeds: https://lattemap.ai/rss.xml · https://lattemap.ai/llms.txt (full corpus: https://lattemap.ai/llms-full.txt).
 
-## 25 Benchmark Suites
+## 28 Benchmark Suites
 
 | Suite | Live Blind PR Review & Scorecard | Raw JSON Bundle |
 | --- | --- | --- |
@@ -95,6 +98,9 @@ Machine-readable JSON benchmark bundles and flat JSONL corpus published by **[La
 | Rust 1.101 Raft, WAL & LSM | https://lattemap.ai/benchmarks/rust-raft-wal/ | [`exports/rust-raft-wal-benchmark.json`](./exports/rust-raft-wal-benchmark.json) |
 | Go 1.27 GCRA, Router & Breaker | https://lattemap.ai/benchmarks/go-http-limiter/ | [`exports/go-http-limiter-benchmark.json`](./exports/go-http-limiter-benchmark.json) |
 | Swift 6.4 Concurrency & Wire | https://lattemap.ai/benchmarks/swift-concurrency-core/ | [`exports/swift-concurrency-benchmark.json`](./exports/swift-concurrency-benchmark.json) |
+| Rust 1.101 HTTP/1.1, HNSW & S3-FIFO | https://lattemap.ai/benchmarks/rust-http-hnsw/ | [`exports/rust-http-hnsw-benchmark.json`](./exports/rust-http-hnsw-benchmark.json) |
+| Go 1.27 WAL, Hash Ring & Sketch | https://lattemap.ai/benchmarks/go-consistent-wal/ | [`exports/go-consistent-wal-benchmark.json`](./exports/go-consistent-wal-benchmark.json) |
+| TS JSON-RPC 2.0, WebStreams & Schema | https://lattemap.ai/benchmarks/ts-jsonrpc-streams/ | [`exports/ts-jsonrpc-streams-benchmark.json`](./exports/ts-jsonrpc-streams-benchmark.json) |
 
 ## License & Sister Atlas
 
