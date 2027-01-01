@@ -4,44 +4,44 @@
   "canonicalUrl": "https://lattemap.ai/#leaderboard",
   "exportUrl": "https://lattemap.ai/exports/all-benchmarks-summary.json",
   "capturedOn": "2027-01-02",
-  "totalSuites": 28,
-  "totalTasks": 84,
-  "totalAssertionsPerModel": 486,
-  "totalAssertionExecutions": 1458,
-  "totalSubmissions": 252,
+  "totalSuites": 31,
+  "totalTasks": 93,
+  "totalAssertionsPerModel": 540,
+  "totalAssertionExecutions": 1620,
+  "totalSubmissions": 279,
   "models": [
     {
       "modelId": "gpt-6.3-astra",
       "family": "OpenAI Codex CLI",
       "effort": "xhigh",
-      "passed": 485,
-      "total": 486,
-      "totalLines": 12777,
-      "shortestWins": 24,
-      "fastestTimedWins": 7,
-      "totalElapsedSec": 8025.53
+      "passed": 538,
+      "total": 540,
+      "totalLines": 15320,
+      "shortestWins": 27,
+      "fastestTimedWins": 8,
+      "totalElapsedSec": 9588.12
     },
     {
       "modelId": "claude-opus-5-6",
       "family": "Anthropic Claude Code CLI",
       "effort": "xhigh",
-      "passed": 486,
-      "total": 486,
-      "totalLines": 14479,
+      "passed": 540,
+      "total": 540,
+      "totalLines": 17344,
       "shortestWins": 4,
-      "fastestTimedWins": 7,
-      "totalElapsedSec": 5481.27
+      "fastestTimedWins": 8,
+      "totalElapsedSec": 6497.28
     },
     {
       "modelId": "gemini-4-neon-xhigh",
       "family": "Google Antigravity",
       "effort": "xhigh",
-      "passed": 485,
-      "total": 486,
-      "totalLines": 23800,
+      "passed": 539,
+      "total": 540,
+      "totalLines": 28530,
       "shortestWins": 0,
-      "fastestTimedWins": 14,
-      "totalElapsedSec": 17503.97
+      "fastestTimedWins": 15,
+      "totalElapsedSec": 20274.18
     }
   ],
   "suites": [
@@ -464,6 +464,51 @@
       "shortestLines": 768,
       "fastestModel": "gpt-6.3-astra",
       "fastestMs": 18.8
+    },
+    {
+      "slug": "c23-aead-simd-ring",
+      "shortLabel": "C23 ChaCha20-Poly1305 & SWAR",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/c23-aead-simd-ring/",
+      "markdownUrl": "https://lattemap.ai/benchmarks/c23-aead-simd-ring/index.md",
+      "exportUrl": "https://lattemap.ai/exports/c23-aead-simd-ring-benchmark.json",
+      "capturedOn": "2027-01-02",
+      "runtime": "Apple Clang 21 -std=c23 -O3 + ASan/UBSan (median of 7 runs on 2.4 MB 64-bit SWAR escaped JSONL log scan)",
+      "assertionsPerModel": 18,
+      "totalSubmissions": 9,
+      "shortestModel": "gpt-6.3-astra",
+      "shortestLines": 943,
+      "fastestModel": "gemini-4-neon-xhigh",
+      "fastestMs": 3.63
+    },
+    {
+      "slug": "cpp23-planner-flow-dfa",
+      "shortLabel": "C++23 Join Planner, Dinic & DFA",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/cpp23-planner-flow-dfa/",
+      "markdownUrl": "https://lattemap.ai/benchmarks/cpp23-planner-flow-dfa/index.md",
+      "exportUrl": "https://lattemap.ai/exports/cpp23-planner-flow-dfa-benchmark.json",
+      "capturedOn": "2027-01-02",
+      "runtime": "Apple Clang 21 -std=c++23 -O3 + ASan/UBSan (median of 7 runs on 4,000-node / 24,000-edge Dinic max-flow + min-cut)",
+      "assertionsPerModel": 18,
+      "totalSubmissions": 9,
+      "shortestModel": "gpt-6.3-astra",
+      "shortestLines": 893,
+      "fastestModel": "claude-opus-5-6",
+      "fastestMs": 2.26
+    },
+    {
+      "slug": "python-sat-ssa-tar",
+      "shortLabel": "Python 3.15 CDCL SAT, SSA & Tar",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/python-sat-ssa-tar/",
+      "markdownUrl": "https://lattemap.ai/benchmarks/python-sat-ssa-tar/index.md",
+      "exportUrl": "https://lattemap.ai/exports/python-sat-ssa-tar-benchmark.json",
+      "capturedOn": "2027-01-02",
+      "runtime": "CPython 3.15.3 stdlib-only (median of 7 runs on 15,000-instruction CFG liveness + Poletto-Sarkar linear-scan register allocation)",
+      "assertionsPerModel": 18,
+      "totalSubmissions": 9,
+      "shortestModel": "gpt-6.3-astra",
+      "shortestLines": 707,
+      "fastestModel": "gpt-6.3-astra",
+      "fastestMs": 31.81
     }
   ]
 }

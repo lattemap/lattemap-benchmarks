@@ -3,8 +3,8 @@
   "publisher": "LatteMap",
   "canonicalUrl": "https://lattemap.ai/#leaderboard",
   "exportUrl": "https://lattemap.ai/exports/all-benchmarks-history.json",
-  "totalSuites": 28,
-  "totalArchivedRuns": 34,
+  "totalSuites": 31,
+  "totalArchivedRuns": 37,
   "captureDates": [
     "2026-12-25",
     "2026-12-27",
@@ -1497,6 +1497,141 @@
               "totalLines": 1372,
               "t2Ms": 20.59,
               "elapsedSec": 686.76
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "c23-aead-simd-ring",
+      "shortLabel": "C23 ChaCha20-Poly1305 & SWAR",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/c23-aead-simd-ring/",
+      "runs": [
+        {
+          "capturedOn": "2027-01-02",
+          "runtime": "Apple Clang 21 -std=c23 -O3 + ASan/UBSan (median of 7 runs on 2.4 MB 64-bit SWAR escaped JSONL log scan)",
+          "taskCount": 3,
+          "assertionsPerModel": 18,
+          "models": [
+            {
+              "modelId": "gpt-6.3-astra",
+              "family": "OpenAI Codex CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 943,
+              "t2Ms": 4.35,
+              "elapsedSec": 504.92
+            },
+            {
+              "modelId": "claude-opus-5-6",
+              "family": "Anthropic Claude Code CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 1131,
+              "t2Ms": 4.88,
+              "elapsedSec": 266.02
+            },
+            {
+              "modelId": "gemini-4-neon-xhigh",
+              "family": "Google Antigravity",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 1524,
+              "t2Ms": 3.63,
+              "elapsedSec": 841.42
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "cpp23-planner-flow-dfa",
+      "shortLabel": "C++23 Join Planner, Dinic & DFA",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/cpp23-planner-flow-dfa/",
+      "runs": [
+        {
+          "capturedOn": "2027-01-02",
+          "runtime": "Apple Clang 21 -std=c++23 -O3 + ASan/UBSan (median of 7 runs on 4,000-node / 24,000-edge Dinic max-flow + min-cut)",
+          "taskCount": 3,
+          "assertionsPerModel": 18,
+          "models": [
+            {
+              "modelId": "gpt-6.3-astra",
+              "family": "OpenAI Codex CLI",
+              "effort": "xhigh",
+              "passed": 17,
+              "total": 18,
+              "totalLines": 893,
+              "t2Ms": 3.34,
+              "elapsedSec": 546.15
+            },
+            {
+              "modelId": "claude-opus-5-6",
+              "family": "Anthropic Claude Code CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 943,
+              "t2Ms": 2.26,
+              "elapsedSec": 398.43
+            },
+            {
+              "modelId": "gemini-4-neon-xhigh",
+              "family": "Google Antigravity",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 1896,
+              "t2Ms": 2.78,
+              "elapsedSec": 1013.91
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "python-sat-ssa-tar",
+      "shortLabel": "Python 3.15 CDCL SAT, SSA & Tar",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/python-sat-ssa-tar/",
+      "runs": [
+        {
+          "capturedOn": "2027-01-02",
+          "runtime": "CPython 3.15.3 stdlib-only (median of 7 runs on 15,000-instruction CFG liveness + Poletto-Sarkar linear-scan register allocation)",
+          "taskCount": 3,
+          "assertionsPerModel": 18,
+          "models": [
+            {
+              "modelId": "gpt-6.3-astra",
+              "family": "OpenAI Codex CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 707,
+              "t2Ms": 31.81,
+              "elapsedSec": 511.52
+            },
+            {
+              "modelId": "claude-opus-5-6",
+              "family": "Anthropic Claude Code CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 791,
+              "t2Ms": 42.37,
+              "elapsedSec": 351.56
+            },
+            {
+              "modelId": "gemini-4-neon-xhigh",
+              "family": "Google Antigravity",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 1310,
+              "t2Ms": 55.99,
+              "elapsedSec": 914.88
             }
           ]
         }
