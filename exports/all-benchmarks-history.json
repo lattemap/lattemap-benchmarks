@@ -3,8 +3,8 @@
   "publisher": "LatteMap",
   "canonicalUrl": "https://lattemap.ai/#leaderboard",
   "exportUrl": "https://lattemap.ai/exports/all-benchmarks-history.json",
-  "totalSuites": 20,
-  "totalArchivedRuns": 26,
+  "totalSuites": 22,
+  "totalArchivedRuns": 28,
   "captureDates": [
     "2026-12-25",
     "2026-12-27",
@@ -1136,6 +1136,96 @@
               "totalLines": 895,
               "t2Ms": 11.73,
               "elapsedSec": 686.34
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "rust-systems-core",
+      "shortLabel": "Rust 1.101 Safe Systems",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/rust-systems-core/",
+      "runs": [
+        {
+          "capturedOn": "2027-01-01",
+          "runtime": "rustc 1.101 --edition=2024 -C opt-level=3 #![forbid(unsafe_code)] (median of 7 runs on 60,000-op MVCC snapshot B-Tree churn & range scan)",
+          "taskCount": 3,
+          "assertionsPerModel": 18,
+          "models": [
+            {
+              "modelId": "gpt-6.3-astra",
+              "family": "OpenAI Codex CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 565,
+              "t2Ms": 6.4,
+              "elapsedSec": 245.49
+            },
+            {
+              "modelId": "claude-opus-5-6",
+              "family": "Anthropic Claude Code CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 623,
+              "t2Ms": 6.44,
+              "elapsedSec": 142.11
+            },
+            {
+              "modelId": "gemini-4-neon-xhigh",
+              "family": "Google Antigravity",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 773,
+              "t2Ms": 6.1,
+              "elapsedSec": 606.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "go-concurrency-core",
+      "shortLabel": "Go 1.27 Concurrency & -race",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/go-concurrency-core/",
+      "runs": [
+        {
+          "capturedOn": "2027-01-01",
+          "runtime": "Go 1.27 (-race ThreadSanitizer verification + native arm64 median of 7 runs on 80,000-op 64-shard singleflight TTL cache)",
+          "taskCount": 3,
+          "assertionsPerModel": 18,
+          "models": [
+            {
+              "modelId": "gpt-6.3-astra",
+              "family": "OpenAI Codex CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 559,
+              "t2Ms": 97.82,
+              "elapsedSec": 299.84
+            },
+            {
+              "modelId": "claude-opus-5-6",
+              "family": "Anthropic Claude Code CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 727,
+              "t2Ms": 106.73,
+              "elapsedSec": 233.16
+            },
+            {
+              "modelId": "gemini-4-neon-xhigh",
+              "family": "Google Antigravity",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 866,
+              "t2Ms": 107.94,
+              "elapsedSec": 1500.07
             }
           ]
         }
