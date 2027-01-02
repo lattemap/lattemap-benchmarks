@@ -4,44 +4,44 @@
   "canonicalUrl": "https://lattemap.ai/#leaderboard",
   "exportUrl": "https://lattemap.ai/exports/all-benchmarks-summary.json",
   "capturedOn": "2027-01-02",
-  "totalSuites": 31,
-  "totalTasks": 93,
-  "totalAssertionsPerModel": 540,
-  "totalAssertionExecutions": 1620,
-  "totalSubmissions": 279,
+  "totalSuites": 34,
+  "totalTasks": 102,
+  "totalAssertionsPerModel": 594,
+  "totalAssertionExecutions": 1782,
+  "totalSubmissions": 306,
   "models": [
     {
       "modelId": "gpt-6.3-astra",
       "family": "OpenAI Codex CLI",
       "effort": "xhigh",
-      "passed": 538,
-      "total": 540,
-      "totalLines": 15320,
-      "shortestWins": 27,
+      "passed": 592,
+      "total": 594,
+      "totalLines": 18490,
+      "shortestWins": 30,
       "fastestTimedWins": 8,
-      "totalElapsedSec": 9588.12
+      "totalElapsedSec": 11602.01
     },
     {
       "modelId": "claude-opus-5-6",
       "family": "Anthropic Claude Code CLI",
       "effort": "xhigh",
-      "passed": 540,
-      "total": 540,
-      "totalLines": 17344,
+      "passed": 594,
+      "total": 594,
+      "totalLines": 21037,
       "shortestWins": 4,
-      "fastestTimedWins": 8,
-      "totalElapsedSec": 6497.28
+      "fastestTimedWins": 9,
+      "totalElapsedSec": 7756.9
     },
     {
       "modelId": "gemini-4-neon-xhigh",
       "family": "Google Antigravity",
       "effort": "xhigh",
-      "passed": 539,
-      "total": 540,
-      "totalLines": 28530,
+      "passed": 593,
+      "total": 594,
+      "totalLines": 35448,
       "shortestWins": 0,
-      "fastestTimedWins": 15,
-      "totalElapsedSec": 20274.18
+      "fastestTimedWins": 17,
+      "totalElapsedSec": 23066.3
     }
   ],
   "suites": [
@@ -509,6 +509,51 @@
       "shortestLines": 707,
       "fastestModel": "gpt-6.3-astra",
       "fastestMs": 31.81
+    },
+    {
+      "slug": "rust-roaring-mvcc-regex",
+      "shortLabel": "Rust 1.101 Roaring, MVCC & PikeVM",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/rust-roaring-mvcc-regex/",
+      "markdownUrl": "https://lattemap.ai/benchmarks/rust-roaring-mvcc-regex/index.md",
+      "exportUrl": "https://lattemap.ai/exports/rust-roaring-mvcc-regex-benchmark.json",
+      "capturedOn": "2027-01-02",
+      "runtime": "rustc 1.101 --edition=2024 -C opt-level=3 #![forbid(unsafe_code)] (median of 7 runs on 200k-op Roaring 32-bit bitmap set-algebra workload)",
+      "assertionsPerModel": 18,
+      "totalSubmissions": 9,
+      "shortestModel": "gpt-6.3-astra",
+      "shortestLines": 1262,
+      "fastestModel": "gemini-4-neon-xhigh",
+      "fastestMs": 1.65
+    },
+    {
+      "slug": "go-quic-congestion-merkle",
+      "shortLabel": "Go 1.27 QUIC, BBR Pacer & Merkle",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/go-quic-congestion-merkle/",
+      "markdownUrl": "https://lattemap.ai/benchmarks/go-quic-congestion-merkle/index.md",
+      "exportUrl": "https://lattemap.ai/exports/go-quic-congestion-merkle-benchmark.json",
+      "capturedOn": "2027-01-02",
+      "runtime": "Go 1.27 stdlib + -race (median of 7 runs on 200,000 BBR packet-send, delivery-rate sample & microsecond pacing cycles)",
+      "assertionsPerModel": 18,
+      "totalSubmissions": 9,
+      "shortestModel": "gpt-6.3-astra",
+      "shortestLines": 836,
+      "fastestModel": "claude-opus-5-6",
+      "fastestMs": 33.54
+    },
+    {
+      "slug": "ts-crdt-query-sandbox",
+      "shortLabel": "TypeScript RGA CRDT, Query & CSP",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/ts-crdt-query-sandbox/",
+      "markdownUrl": "https://lattemap.ai/benchmarks/ts-crdt-query-sandbox/index.md",
+      "exportUrl": "https://lattemap.ai/exports/ts-crdt-query-sandbox-benchmark.json",
+      "capturedOn": "2027-01-02",
+      "runtime": "Node.js 24.24 native erasable TypeScript (median of 7 runs on 25,000-row dictionary-indexed bytecode predicate query scan)",
+      "assertionsPerModel": 18,
+      "totalSubmissions": 9,
+      "shortestModel": "gpt-6.3-astra",
+      "shortestLines": 1072,
+      "fastestModel": "gemini-4-neon-xhigh",
+      "fastestMs": 2.43
     }
   ]
 }

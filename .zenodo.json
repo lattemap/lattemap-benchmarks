@@ -2,8 +2,8 @@
   "upload_type": "dataset",
   "access_right": "open",
   "license": "cc-by-4.0",
-  "title": "LatteMap Three-Model Coding Benchmark Corpus (31 Suites, 279 Verbatim Submissions)",
-  "description": "<p>Deterministic stateless zero-tool coding benchmark corpus published by <a href=\"https://lattemap.ai/\">LatteMap</a> across Python 3.15, SQLite 3.55, Node.js 24, TypeScript, Rust 1.101, Go 1.27, Swift 6.4, ISO C23, and ISO C++23 (31 suites, 93 tasks, 1617/1620 assertions passed across OpenAI Codex, Anthropic Claude Code, and Google Gemini at matched xhigh, 279 complete untruncated source submissions).</p><p>Includes dedicated benchmarks and studies for <a href=\"https://lattemap.ai/rust-coding-benchmark/\">Rust 1.101 Safe Systems</a>, <a href=\"https://lattemap.ai/go-coding-benchmark/\">Go 1.27 Race-Detector Concurrency</a>, <a href=\"https://lattemap.ai/python-coding-benchmark/\">Python 3.15 &amp; SQLite 3.55</a>, <a href=\"https://lattemap.ai/typescript-coding-benchmark/\">TypeScript &amp; Node.js 24</a>, <a href=\"https://lattemap.ai/systems-coding-benchmark/\">Systems Coding</a>, <a href=\"https://lattemap.ai/sql-coding-benchmark/\">SQL &amp; SQLite 3.55 Query Engines</a>, <a href=\"https://lattemap.ai/reasoning-effort-benchmark/\">High vs xhigh Reasoning Effort</a>, and <a href=\"https://lattemap.ai/coding-agent-speed/\">Coding Agent Speed vs Runtime Latency</a>.</p>",
+  "title": "LatteMap Three-Model Coding Benchmark Corpus (34 Suites, 306 Verbatim Submissions)",
+  "description": "<p>Deterministic stateless zero-tool coding benchmark corpus published by <a href=\"https://lattemap.ai/\">LatteMap</a> across Python 3.15, SQLite 3.55, Node.js 24, TypeScript, Rust 1.101, Go 1.27, Swift 6.4, ISO C23, and ISO C++23 (34 suites, 102 tasks, 1779/1782 assertions passed across OpenAI Codex, Anthropic Claude Code, and Google Gemini at matched xhigh, 306 complete untruncated source submissions).</p><p>Includes dedicated benchmarks and studies for <a href=\"https://lattemap.ai/rust-coding-benchmark/\">Rust 1.101 Safe Systems</a>, <a href=\"https://lattemap.ai/go-coding-benchmark/\">Go 1.27 Race-Detector Concurrency</a>, <a href=\"https://lattemap.ai/python-coding-benchmark/\">Python 3.15 &amp; SQLite 3.55</a>, <a href=\"https://lattemap.ai/typescript-coding-benchmark/\">TypeScript &amp; Node.js 24</a>, <a href=\"https://lattemap.ai/systems-coding-benchmark/\">Systems Coding</a>, <a href=\"https://lattemap.ai/sql-coding-benchmark/\">SQL &amp; SQLite 3.55 Query Engines</a>, <a href=\"https://lattemap.ai/reasoning-effort-benchmark/\">High vs xhigh Reasoning Effort</a>, and <a href=\"https://lattemap.ai/coding-agent-speed/\">Coding Agent Speed vs Runtime Latency</a>.</p>",
   "creators": [
     {
       "name": "Chen, Frank",
@@ -125,6 +125,24 @@
     {
       "scheme": "url",
       "identifier": "https://lattemap.ai/streaming-compression-codec-benchmarks/",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-report"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://lattemap.ai/distributed-systems-consensus-benchmarks/",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-report"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://lattemap.ai/search-indexing-vector-benchmarks/",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-report"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://lattemap.ai/graph-solver-algorithms-benchmarks/",
       "relation": "isSupplementTo",
       "resource_type": "publication-report"
     },
