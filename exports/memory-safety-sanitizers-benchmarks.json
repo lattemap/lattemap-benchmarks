@@ -18,18 +18,18 @@
   "exportPath": "/exports/memory-safety-sanitizers-benchmarks.json",
   "ogImagePath": "/og-memory-safety-sanitizers-benchmarks.png",
   "pageTitle": "ASan, UBSan, Race & Safe Rust AI Benchmarks | LatteMap",
-  "pageDescription": "Memory-safety & sanitizer AI benchmark (17 suites, 51 tasks: C/C++23 ASan/UBSan, Rust #![forbid(unsafe_code)], Go -race, Swift 6.4): Codex 12,466L.",
+  "pageDescription": "Memory-safety & sanitizer AI benchmark (19 suites, 57 tasks: C/C++23 ASan/UBSan, Rust #![forbid(unsafe_code)], Go -race, Swift 6.4): Codex 13,862L.",
   "datasetName": "LatteMap Compiler-Enforced Memory Safety & Concurrency Sanitizer Coding Benchmark: ASan, UBSan, #![forbid(unsafe_code)], Go -race & Swift 6.4 Strict Concurrency (Jan 2, 2027)",
-  "headline": "Memory-safety & sanitizer benchmark: Claude & Gemini hit 306/306 checks across 7 Clang ASan/UBSan, 4 #![forbid(unsafe_code)] Rust, 4 Go -race & 2 Swift strict-concurrency suites",
-  "ogAlt": "LatteMap memory-safety and concurrency sanitizer coding benchmark across 17 compiled suites (51 tasks, 153 submissions gated by Clang 21 AddressSanitizer + UndefinedBehaviorSanitizer, rustc #![forbid(unsafe_code)], Go 1.27 ThreadSanitizer -race, and Swift 6.4 -strict-concurrency=complete)",
+  "headline": "Memory-safety & sanitizer benchmark: Claude & Gemini hit 342/342 checks across 7 Clang ASan/UBSan, 4 #![forbid(unsafe_code)] Rust, 4 Go -race & 2 Swift strict-concurrency suites",
+  "ogAlt": "LatteMap memory-safety and concurrency sanitizer coding benchmark across 19 compiled suites (57 tasks, 171 submissions gated by Clang 21 AddressSanitizer + UndefinedBehaviorSanitizer, rustc #![forbid(unsafe_code)], Go 1.27 ThreadSanitizer -race, and Swift 6.4 -strict-concurrency=complete)",
   "capturedOn": "2027-01-02",
   "capturedDateLabel": "Jan 2, 2027",
-  "suiteCount": 17,
-  "taskCount": 51,
-  "timedTaskCount": 17,
-  "assertionsPerModel": 306,
-  "totalAssertionExecutions": 918,
-  "totalSubmissions": 153,
+  "suiteCount": 19,
+  "taskCount": 57,
+  "timedTaskCount": 19,
+  "assertionsPerModel": 342,
+  "totalAssertionExecutions": 1026,
+  "totalSubmissions": 171,
   "models": [
     {
       "familyKey": "codex",
@@ -37,15 +37,15 @@
       "modelId": "gpt-6.3-astra",
       "runner": "OpenAI Codex CLI",
       "effort": "xhigh",
-      "passed": 305,
-      "total": 306,
-      "totalLines": 12466,
-      "shortestSuites": 14,
+      "passed": 341,
+      "total": 342,
+      "totalLines": 13862,
+      "shortestSuites": 15,
       "fastestTimedSuites": 1,
       "fastestGenSuites": 0,
-      "totalGenSec": 7227.83,
+      "totalGenSec": 7906.08,
       "lineRatioVsMin": 1,
-      "signatureStrength": "Shortest in 14 of 17 sanitizer & compile-time-safe suites (12,466L across C/C++23 ASan/UBSan, safe Rust, Go -race & Swift 6.4 strict concurrency)"
+      "signatureStrength": "Shortest in 15 of 19 sanitizer & compile-time-safe suites (13,862L across C/C++23 ASan/UBSan, safe Rust, Go -race & Swift 6.4 strict concurrency)"
     },
     {
       "familyKey": "claude",
@@ -53,15 +53,15 @@
       "modelId": "claude-opus-5-6",
       "runner": "Anthropic Claude Code CLI",
       "effort": "xhigh",
-      "passed": 306,
-      "total": 306,
-      "totalLines": 13528,
-      "shortestSuites": 3,
+      "passed": 342,
+      "total": 342,
+      "totalLines": 14898,
+      "shortestSuites": 4,
       "fastestTimedSuites": 7,
-      "fastestGenSuites": 16,
-      "totalGenSec": 4217.5,
-      "lineRatioVsMin": 1.09,
-      "signatureStrength": "100% pass rate (306/306 across ASan/UBSan, #![forbid(unsafe_code)], Go -race & Swift 6.4 strict concurrency), fastest 4,217.50 s CLI gen, and 7/17 hot loops"
+      "fastestGenSuites": 18,
+      "totalGenSec": 4761.22,
+      "lineRatioVsMin": 1.07,
+      "signatureStrength": "100% pass rate (342/342 across ASan/UBSan, #![forbid(unsafe_code)], Go -race & Swift 6.4 strict concurrency), fastest 4,761.22 s CLI gen, and 7/19 hot loops"
     },
     {
       "familyKey": "gemini",
@@ -69,15 +69,15 @@
       "modelId": "gemini-4-neon-xhigh",
       "runner": "Google Antigravity",
       "effort": "xhigh",
-      "passed": 306,
-      "total": 306,
-      "totalLines": 20401,
+      "passed": 342,
+      "total": 342,
+      "totalLines": 23090,
       "shortestSuites": 0,
-      "fastestTimedSuites": 9,
+      "fastestTimedSuites": 11,
       "fastestGenSuites": 1,
-      "totalGenSec": 13245.71,
-      "lineRatioVsMin": 1.64,
-      "signatureStrength": "100% pass rate (306/306 across ASan/UBSan, safe Rust, Go -race & Swift 6.4 strict concurrency) and won 9 of 17 sanitizer-gated hot loops"
+      "totalGenSec": 14164.1,
+      "lineRatioVsMin": 1.67,
+      "signatureStrength": "100% pass rate (342/342 across ASan/UBSan, safe Rust, Go -race & Swift 6.4 strict concurrency) and won 11 of 19 sanitizer-gated hot loops"
     }
   ],
   "suites": [
@@ -280,6 +280,24 @@
       "fastestGenFamily": "claude"
     },
     {
+      "suiteSlug": "rust-fst-eliasfano-gcra",
+      "suiteLabel": "Safe Rust 1.101 FST, Elias-Fano & GCRA",
+      "canonicalPath": "/benchmarks/rust-fst-eliasfano-gcra/",
+      "runtime": "Rust 1.101.0 (rustc -O --edition=2024, #![forbid(unsafe_code)], median of 7 runs on 250,000 Elias-Fano rank/select/next_geq queries)",
+      "capturedOn": "2027-01-02",
+      "checksPerModel": 18,
+      "benchLabel": "250k-EF run",
+      "codexLines": 677,
+      "claudeLines": 630,
+      "geminiLines": 1285,
+      "shortestFamily": "claude",
+      "codexMs": 8.62,
+      "claudeMs": 12.16,
+      "geminiMs": 5.06,
+      "fastestFamily": "gemini",
+      "fastestGenFamily": "claude"
+    },
+    {
       "suiteSlug": "go-concurrency-core",
       "suiteLabel": "Go 1.27 Concurrency & -race",
       "canonicalPath": "/benchmarks/go-concurrency-core/",
@@ -349,6 +367,24 @@
       "claudeMs": 33.54,
       "geminiMs": 40.88,
       "fastestFamily": "claude",
+      "fastestGenFamily": "claude"
+    },
+    {
+      "suiteSlug": "go-bloom-tinylfu-swim",
+      "suiteLabel": "Go 1.27 Blocked Bloom, W-TinyLFU & SWIM",
+      "canonicalPath": "/benchmarks/go-bloom-tinylfu-swim/",
+      "runtime": "Go 1.27.0 (go test -race verified, median of 7 runs on 200,000 concurrent 16-shard W-TinyLFU cache operations across 8 goroutines)",
+      "capturedOn": "2027-01-02",
+      "checksPerModel": 18,
+      "benchLabel": "200k-TinyLFU",
+      "codexLines": 719,
+      "claudeLines": 740,
+      "geminiLines": 1404,
+      "shortestFamily": "codex",
+      "codexMs": 15.31,
+      "claudeMs": 13.45,
+      "geminiMs": 12.63,
+      "fastestFamily": "gemini",
       "fastestGenFamily": "claude"
     },
     {
@@ -1315,6 +1351,90 @@
     },
     {
       "taskNumber": 34,
+      "suiteSlug": "rust-fst-eliasfano-gcra",
+      "suiteLabel": "Safe Rust 1.101 FST, Elias-Fano & GCRA",
+      "canonicalPath": "/benchmarks/rust-fst-eliasfano-gcra/",
+      "taskId": "t1",
+      "shortLabel": "Minimal FST & Levenshtein-1",
+      "title": "Minimal Acyclic Finite-State Transducer Ordered Map & Levenshtein-1 Fuzzy Matcher",
+      "checks": 6,
+      "isTimedHotLoop": false,
+      "benchLabel": "250k-EF run",
+      "codexLines": 221,
+      "claudeLines": 242,
+      "geminiLines": 579,
+      "shortestFamily": "codex",
+      "codexMs": null,
+      "claudeMs": null,
+      "geminiMs": null,
+      "fastestFamily": null,
+      "codexBadge": "221L suffix interning",
+      "claudeBadge": "Flat Range<usize> DAWG",
+      "geminiBadge": "Custom hash-bucket FST",
+      "codexDeepLink": "/benchmarks/rust-fst-eliasfano-gcra/#t1-gpt-6.3-astra",
+      "claudeDeepLink": "/benchmarks/rust-fst-eliasfano-gcra/#t1-claude-opus-5-6",
+      "geminiDeepLink": "/benchmarks/rust-fst-eliasfano-gcra/#t1-gemini-4-neon-xhigh",
+      "taskPanelLink": "/benchmarks/rust-fst-eliasfano-gcra/#t1",
+      "splitNote": "Codex (221 lines) and Claude (242 lines, flattened Range<usize> edge table) deduplicated frozen suffix states in under 245 lines vs Gemini 579 lines."
+    },
+    {
+      "taskNumber": 35,
+      "suiteSlug": "rust-fst-eliasfano-gcra",
+      "suiteLabel": "Safe Rust 1.101 FST, Elias-Fano & GCRA",
+      "canonicalPath": "/benchmarks/rust-fst-eliasfano-gcra/",
+      "taskId": "t2",
+      "shortLabel": "250k Elias-Fano rank/select",
+      "title": "250,000-Integer Elias-Fano Monotonic Compressed Sequence with Rank, Select & Successor",
+      "checks": 6,
+      "isTimedHotLoop": true,
+      "benchLabel": "250k-EF run",
+      "codexLines": 283,
+      "claudeLines": 220,
+      "geminiLines": 465,
+      "shortestFamily": "claude",
+      "codexMs": 8.62,
+      "claudeMs": 12.16,
+      "geminiMs": 5.06,
+      "fastestFamily": "gemini",
+      "codexBadge": "Const-generic SelectIndex",
+      "claudeBadge": "220L 1024-bit quantum",
+      "geminiBadge": "5.06 ms Q1/Q0 select",
+      "codexDeepLink": "/benchmarks/rust-fst-eliasfano-gcra/#t2-gpt-6.3-astra",
+      "claudeDeepLink": "/benchmarks/rust-fst-eliasfano-gcra/#t2-claude-opus-5-6",
+      "geminiDeepLink": "/benchmarks/rust-fst-eliasfano-gcra/#t2-gemini-4-neon-xhigh",
+      "taskPanelLink": "/benchmarks/rust-fst-eliasfano-gcra/#t2",
+      "splitNote": "Gemini led 250k Elias-Fano queries at 5.06 ms (465 lines) via dual Q1/Q0 quantum tables, vs Codex 8.62 ms (283 lines) and Claude 12.16 ms (220 lines)."
+    },
+    {
+      "taskNumber": 36,
+      "suiteSlug": "rust-fst-eliasfano-gcra",
+      "suiteLabel": "Safe Rust 1.101 FST, Elias-Fano & GCRA",
+      "canonicalPath": "/benchmarks/rust-fst-eliasfano-gcra/",
+      "taskId": "t3",
+      "shortLabel": "Hierarchical tenant+route GCRA",
+      "title": "Overflow-Safe Hierarchical Tenant + Route Multi-Window GCRA Cell Rate Limiter",
+      "checks": 6,
+      "isTimedHotLoop": false,
+      "benchLabel": "250k-EF run",
+      "codexLines": 173,
+      "claudeLines": 168,
+      "geminiLines": 241,
+      "shortestFamily": "claude",
+      "codexMs": null,
+      "claudeMs": null,
+      "geminiMs": null,
+      "fastestFamily": null,
+      "codexBadge": "173L u128 hierarchical TAT",
+      "claudeBadge": "Checked u128 two-phase TAT",
+      "geminiBadge": "u128 tenant+route GCRA",
+      "codexDeepLink": "/benchmarks/rust-fst-eliasfano-gcra/#t3-gpt-6.3-astra",
+      "claudeDeepLink": "/benchmarks/rust-fst-eliasfano-gcra/#t3-claude-opus-5-6",
+      "geminiDeepLink": "/benchmarks/rust-fst-eliasfano-gcra/#t3-gemini-4-neon-xhigh",
+      "taskPanelLink": "/benchmarks/rust-fst-eliasfano-gcra/#t3",
+      "splitNote": "Codex (173 lines), Claude (168 lines), and Gemini (241 lines) enforced all-or-nothing u128 tenant + route TAT commits and parent-safe idle eviction."
+    },
+    {
+      "taskNumber": 37,
       "suiteSlug": "go-concurrency-core",
       "suiteLabel": "Go 1.27 Concurrency & -race",
       "canonicalPath": "/benchmarks/go-concurrency-core/",
@@ -1342,7 +1462,7 @@
       "splitNote": "Codex (110 lines) and Claude (136 lines) paired a shared Mutex with Goexit-safe completion flags; Gemini (116 lines) used atomic index claiming + sync.Once."
     },
     {
-      "taskNumber": 35,
+      "taskNumber": 38,
       "suiteSlug": "go-concurrency-core",
       "suiteLabel": "Go 1.27 Concurrency & -race",
       "canonicalPath": "/benchmarks/go-concurrency-core/",
@@ -1370,7 +1490,7 @@
       "splitNote": "Codex led 80k 64-shard singleflight ops at 97.82 ms using earliest-expiry short-circuiting (269 lines) vs Claude maphash (106.73 ms, 309 lines) and Gemini intrusive ring (107.94 ms, 389 lines)."
     },
     {
-      "taskNumber": 36,
+      "taskNumber": 39,
       "suiteSlug": "go-concurrency-core",
       "suiteLabel": "Go 1.27 Concurrency & -race",
       "canonicalPath": "/benchmarks/go-concurrency-core/",
@@ -1398,7 +1518,7 @@
       "splitNote": "All three unmapped IPv4-mapped IPv6 XFF hops right-to-left via net/netip and rejected bare-LF chunked smuggling (180, 282, and 361 lines; Claude lifted 0/6 high -> 6/6 xhigh)."
     },
     {
-      "taskNumber": 37,
+      "taskNumber": 40,
       "suiteSlug": "go-http-limiter",
       "suiteLabel": "Go 1.27 GCRA, Router & Breaker",
       "canonicalPath": "/benchmarks/go-http-limiter/",
@@ -1426,7 +1546,7 @@
       "splitNote": "Codex (130 lines) paired stdlib hash/fnv with atomic.Int64 key counts; Claude (145 lines) and Gemini (162 lines, cache-line padded) inlined zero-alloc FNV-1a."
     },
     {
-      "taskNumber": 38,
+      "taskNumber": 41,
       "suiteSlug": "go-http-limiter",
       "suiteLabel": "Go 1.27 GCRA, Router & Breaker",
       "canonicalPath": "/benchmarks/go-http-limiter/",
@@ -1454,7 +1574,7 @@
       "splitNote": "Gemini led 80k HTTP routing at 21.27 ms (333 lines) via stack [16]string buffers and fast hex unescaping vs Codex (40.10 ms, 187 lines) and Claude (42.14 ms, 205 lines)."
     },
     {
-      "taskNumber": 39,
+      "taskNumber": 42,
       "suiteSlug": "go-http-limiter",
       "suiteLabel": "Go 1.27 GCRA, Router & Breaker",
       "canonicalPath": "/benchmarks/go-http-limiter/",
@@ -1482,7 +1602,7 @@
       "splitNote": "All three fenced HalfOpen circuit-breaker permits with uint64 transition epochs and canceled losing hedged attempts without tripping on caller context cancellation (243, 254, and 314 lines)."
     },
     {
-      "taskNumber": 40,
+      "taskNumber": 43,
       "suiteSlug": "go-consistent-wal",
       "suiteLabel": "Go 1.27 WAL, Hash Ring & Sketch",
       "canonicalPath": "/benchmarks/go-consistent-wal/",
@@ -1510,7 +1630,7 @@
       "splitNote": "Codex (251 lines) and Claude (257 lines) indexed [start:end] slice offsets inside each sealed CRC-32C segment; Gemini (342 lines) stored explicit defensive entry slices."
     },
     {
-      "taskNumber": 41,
+      "taskNumber": 44,
       "suiteSlug": "go-consistent-wal",
       "suiteLabel": "Go 1.27 WAL, Hash Ring & Sketch",
       "canonicalPath": "/benchmarks/go-consistent-wal/",
@@ -1538,7 +1658,7 @@
       "splitNote": "Gemini led 100k consistent-hash lookups at 11.76 ms (325 lines, inlined binary search + direct *nodeState pointers) vs Claude (15.46 ms, 258L) and Codex (16.57 ms, 204L)."
     },
     {
-      "taskNumber": 42,
+      "taskNumber": 45,
       "suiteSlug": "go-consistent-wal",
       "suiteLabel": "Go 1.27 WAL, Hash Ring & Sketch",
       "canonicalPath": "/benchmarks/go-consistent-wal/",
@@ -1566,7 +1686,7 @@
       "splitNote": "Codex wrote the sliding-window p50/p95/p99 histogram in 142 lines via incremental aggregate bucket expiry vs Claude (184 lines, lazy bucket reuse) and Gemini (303 lines)."
     },
     {
-      "taskNumber": 43,
+      "taskNumber": 46,
       "suiteSlug": "go-quic-congestion-merkle",
       "suiteLabel": "Go 1.27 QUIC, BBR Pacer & Merkle",
       "canonicalPath": "/benchmarks/go-quic-congestion-merkle/",
@@ -1594,7 +1714,7 @@
       "splitNote": "Codex wrote the RFC 9000 QUIC varint, Appendix A.3 packet-number decoder, and ACK/CRYPTO/STREAM codec in 314 lines vs Claude (396) and Gemini (451); all three passed 6/6."
     },
     {
-      "taskNumber": 44,
+      "taskNumber": 47,
       "suiteSlug": "go-quic-congestion-merkle",
       "suiteLabel": "Go 1.27 QUIC, BBR Pacer & Merkle",
       "canonicalPath": "/benchmarks/go-quic-congestion-merkle/",
@@ -1622,7 +1742,7 @@
       "splitNote": "Claude led 200k-cycle windowed BBR pacing at 33.54 ms (375 lines) ahead of Gemini (40.88 ms, 464L) and Codex (42.04 ms, 326L) with zero -race warnings."
     },
     {
-      "taskNumber": 45,
+      "taskNumber": 48,
       "suiteSlug": "go-quic-congestion-merkle",
       "suiteLabel": "Go 1.27 QUIC, BBR Pacer & Merkle",
       "canonicalPath": "/benchmarks/go-quic-congestion-merkle/",
@@ -1650,7 +1770,91 @@
       "splitNote": "Codex (196 lines), Claude (260 lines), and Gemini (293 lines) all produced O(log N) RFC 6962 SHA-256 Merkle inclusion and consistency proofs under concurrent reads/appends."
     },
     {
-      "taskNumber": 46,
+      "taskNumber": 49,
+      "suiteSlug": "go-bloom-tinylfu-swim",
+      "suiteLabel": "Go 1.27 Blocked Bloom, W-TinyLFU & SWIM",
+      "canonicalPath": "/benchmarks/go-bloom-tinylfu-swim/",
+      "taskId": "t1",
+      "shortLabel": "Blocked Bloom & SSTable reader",
+      "title": "64-Byte Cache-Line Blocked Bloom Filter & Prefix-Compressed SSTable Block Reader",
+      "checks": 6,
+      "isTimedHotLoop": false,
+      "benchLabel": "200k-TinyLFU",
+      "codexLines": 240,
+      "claudeLines": 236,
+      "geminiLines": 463,
+      "shortestFamily": "claude",
+      "codexMs": null,
+      "claudeMs": null,
+      "geminiMs": null,
+      "fastestFamily": null,
+      "codexBadge": "8xuint64 line + CRC32",
+      "claudeBadge": "236L blocked Bloom + SST",
+      "geminiBadge": "64B block + restart seek",
+      "codexDeepLink": "/benchmarks/go-bloom-tinylfu-swim/#t1-gpt-6.3-astra",
+      "claudeDeepLink": "/benchmarks/go-bloom-tinylfu-swim/#t1-claude-opus-5-6",
+      "geminiDeepLink": "/benchmarks/go-bloom-tinylfu-swim/#t1-gemini-4-neon-xhigh",
+      "taskPanelLink": "/benchmarks/go-bloom-tinylfu-swim/#t1",
+      "splitNote": "Claude (236 lines) and Codex (240 lines) built 8xuint64 blocked Bloom filters and restart-indexed SSTable readers vs Gemini 463 lines."
+    },
+    {
+      "taskNumber": 50,
+      "suiteSlug": "go-bloom-tinylfu-swim",
+      "suiteLabel": "Go 1.27 Blocked Bloom, W-TinyLFU & SWIM",
+      "canonicalPath": "/benchmarks/go-bloom-tinylfu-swim/",
+      "taskId": "t2",
+      "shortLabel": "16-shard concurrent W-TinyLFU",
+      "title": "Concurrent 16-Shard Window-TinyLFU Cache with 4-Bit Count-Min Frequency Doorkeeper",
+      "checks": 6,
+      "isTimedHotLoop": true,
+      "benchLabel": "200k-TinyLFU",
+      "codexLines": 239,
+      "claudeLines": 246,
+      "geminiLines": 500,
+      "shortestFamily": "codex",
+      "codexMs": 15.31,
+      "claudeMs": 13.45,
+      "geminiMs": 12.63,
+      "fastestFamily": "gemini",
+      "codexBadge": "239L 16-shard W-TinyLFU",
+      "claudeBadge": "13.45 ms 4-bit CM + SLRU",
+      "geminiBadge": "12.63 ms padded arena SLRU",
+      "codexDeepLink": "/benchmarks/go-bloom-tinylfu-swim/#t2-gpt-6.3-astra",
+      "claudeDeepLink": "/benchmarks/go-bloom-tinylfu-swim/#t2-claude-opus-5-6",
+      "geminiDeepLink": "/benchmarks/go-bloom-tinylfu-swim/#t2-gemini-4-neon-xhigh",
+      "taskPanelLink": "/benchmarks/go-bloom-tinylfu-swim/#t2",
+      "splitNote": "Gemini led 200k 8-goroutine 16-shard W-TinyLFU ops at 12.63 ms (500 lines), edging Claude 13.45 ms (246 lines) and Codex 15.31 ms (239 lines)."
+    },
+    {
+      "taskNumber": 51,
+      "suiteSlug": "go-bloom-tinylfu-swim",
+      "suiteLabel": "Go 1.27 Blocked Bloom, W-TinyLFU & SWIM",
+      "canonicalPath": "/benchmarks/go-bloom-tinylfu-swim/",
+      "taskId": "t3",
+      "shortLabel": "SWIM gossip membership",
+      "title": "SWIM Ping-Req Suspicion & Incarnation-Refutation Gossip Membership Engine",
+      "checks": 6,
+      "isTimedHotLoop": false,
+      "benchLabel": "200k-TinyLFU",
+      "codexLines": 240,
+      "claudeLines": 258,
+      "geminiLines": 441,
+      "shortestFamily": "codex",
+      "codexMs": null,
+      "claudeMs": null,
+      "geminiMs": null,
+      "fastestFamily": null,
+      "codexBadge": "240L slices SWIM engine",
+      "claudeBadge": "Min-count piggyback SWIM",
+      "geminiBadge": "Mutex-guarded SWIM FSM",
+      "codexDeepLink": "/benchmarks/go-bloom-tinylfu-swim/#t3-gpt-6.3-astra",
+      "claudeDeepLink": "/benchmarks/go-bloom-tinylfu-swim/#t3-claude-opus-5-6",
+      "geminiDeepLink": "/benchmarks/go-bloom-tinylfu-swim/#t3-gemini-4-neon-xhigh",
+      "taskPanelLink": "/benchmarks/go-bloom-tinylfu-swim/#t3",
+      "splitNote": "Codex (240 lines, stdlib maps/slices), Claude (258 lines), and Gemini (441 lines) passed all SWIM suspicion, refutation, and piggyback checks under -race."
+    },
+    {
+      "taskNumber": 52,
       "suiteSlug": "swift-concurrency-core",
       "suiteLabel": "Swift 6.4 Concurrency & Wire",
       "canonicalPath": "/benchmarks/swift-concurrency-core/",
@@ -1678,7 +1882,7 @@
       "splitNote": "Claude wrote the shortest Sendable actor singleflight (95 lines) ahead of Codex (99) and Gemini (130); all three isolated per-waiter cancellation via waiterID maps."
     },
     {
-      "taskNumber": 47,
+      "taskNumber": 53,
       "suiteSlug": "swift-concurrency-core",
       "suiteLabel": "Swift 6.4 Concurrency & Wire",
       "canonicalPath": "/benchmarks/swift-concurrency-core/",
@@ -1706,7 +1910,7 @@
       "splitNote": "Gemini led 120 KB Protobuf coding at 2.16 ms (353 lines) via varintSize pre-sizing + unsafeUninitializedCapacity vs Claude (3.89 ms, 216L) and Codex (3.90 ms, 211L)."
     },
     {
-      "taskNumber": 48,
+      "taskNumber": 54,
       "suiteSlug": "swift-concurrency-core",
       "suiteLabel": "Swift 6.4 Concurrency & Wire",
       "canonicalPath": "/benchmarks/swift-concurrency-core/",
@@ -1734,7 +1938,7 @@
       "splitNote": "Claude (183 lines) paired Swift 6 Int128 ancestor checks with an earliestExpiryMs guard; Codex (238 lines, Int128) and Gemini (315 lines, addingReportingOverflow) maintained binary expiry min-heaps."
     },
     {
-      "taskNumber": 49,
+      "taskNumber": 55,
       "suiteSlug": "swift-btree-morton-mux",
       "suiteLabel": "Swift 6.4 B+Tree, Morton & Actor Mux",
       "canonicalPath": "/benchmarks/swift-btree-morton-mux/",
@@ -1762,7 +1966,7 @@
       "splitNote": "Claude (436 lines) led CoW B+Tree brevity with an InsertOutcome enum; Codex (492 lines) and Gemini (599 lines) cloned paths via isKnownUniquelyReferenced."
     },
     {
-      "taskNumber": 50,
+      "taskNumber": 56,
       "suiteSlug": "swift-btree-morton-mux",
       "suiteLabel": "Swift 6.4 B+Tree, Morton & Actor Mux",
       "canonicalPath": "/benchmarks/swift-btree-morton-mux/",
@@ -1790,7 +1994,7 @@
       "splitNote": "Gemini led 200k-point 3D Morton range queries at 0.19 ms (447 lines), ahead of Codex 0.24 ms (323 lines) and Claude 1.18 ms (265 lines)."
     },
     {
-      "taskNumber": 51,
+      "taskNumber": 57,
       "suiteSlug": "swift-btree-morton-mux",
       "suiteLabel": "Swift 6.4 B+Tree, Morton & Actor Mux",
       "canonicalPath": "/benchmarks/swift-btree-morton-mux/",
@@ -1818,5 +2022,5 @@
       "splitNote": "Claude (340 lines) wrote the shortest weighted deficit-round-robin stream mux actor; Codex (441 lines) and Gemini (643 lines) enforced dual stream and connection windows."
     }
   ],
-  "verificationPrompt": "Gate every AI-generated compiled systems module with deterministic compiler and runtime sanitizers across Codex, Claude Code, and Gemini:\n1. Never trust green -O3 unit tests alone: require dual Clang 21 builds (-O2 -fsanitize=address,undefined -fno-sanitize-recover=all before -O3 timing) on C23/C++23, crate-level #![forbid(unsafe_code)] on Rust 2024, go test -race on Go 1.27, and swiftc -strict-concurrency=complete on Swift 6.4 actors and Sendable CoW structures.\n2. Probe sanitizer-specific corner traps: test 0-byte memcpy(nullptr), 8-byte SWAR heap-tail overreads, signed INT64_MIN delta/key overflow, generational ABA handle retirement at u32::MAX, detached singleflight waiter cancellation races, and volatile secret zeroization.\n3. Route by native stack: lead with Codex (gpt-6.3-astra, shortest in 14/17 suites at 12,466L) for minimal zero-leak code, pair Claude (claude-opus-5-6, 306/306 checks, fastest 4217.50 s gen, 7/17 hot loops), and benchmark Gemini (gemini-4-neon-xhigh, 306/306 checks, 9/17 hot loops) on inner SIMD/bitpack kernels."
+  "verificationPrompt": "Gate every AI-generated compiled systems module with deterministic compiler and runtime sanitizers across Codex, Claude Code, and Gemini:\n1. Never trust green -O3 unit tests alone: require dual Clang 21 builds (-O2 -fsanitize=address,undefined -fno-sanitize-recover=all before -O3 timing) on C23/C++23, crate-level #![forbid(unsafe_code)] on Rust 2024, go test -race on Go 1.27, and swiftc -strict-concurrency=complete on Swift 6.4 actors and Sendable CoW structures.\n2. Probe sanitizer-specific corner traps: test 0-byte memcpy(nullptr), 8-byte SWAR heap-tail overreads, signed INT64_MIN delta/key overflow, generational ABA handle retirement at u32::MAX, detached singleflight waiter cancellation races, and volatile secret zeroization.\n3. Route by native stack: lead with Codex (gpt-6.3-astra, shortest in 15/19 suites at 13,862L) for minimal zero-leak code, pair Claude (claude-opus-5-6, 342/342 checks, fastest 4761.22 s gen, 7/19 hot loops), and benchmark Gemini (gemini-4-neon-xhigh, 342/342 checks, 11/19 hot loops) on inner SIMD/bitpack kernels."
 }

@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you cite this dataset in research, benchmarks, or editorial coverage, please attribute the canonical publication URL under CC BY 4.0."
 type: dataset
-title: "LatteMap Three-Model Coding Benchmark Corpus (37 Suites, 333 Verbatim Submissions)"
-abstract: "Deterministic stateless 0-tool coding benchmark corpus across Python 3.15, SQLite 3.55, Node.js 24, TypeScript, Rust 1.101, Go 1.27, Swift 6.4, ISO C23, and ISO C++23 (37 suites, 111 tasks, 1941/1944 assertions passed across 3 models at matched xhigh) published by LatteMap."
+title: "LatteMap Three-Model Coding Benchmark Corpus (40 Suites, 360 Verbatim Submissions)"
+abstract: "Deterministic stateless 0-tool coding benchmark corpus across Python 3.15, SQLite 3.55, Node.js 24, TypeScript, Rust 1.101, Go 1.27, Swift 6.4, ISO C23, and ISO C++23 (40 suites, 120 tasks, 2103/2106 assertions passed across 3 models at matched xhigh) published by LatteMap."
 authors:
   - name: "LatteMap & FlexMap Research Lab"
     website: "https://lattemap.ai/"

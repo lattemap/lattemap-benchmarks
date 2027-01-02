@@ -4,44 +4,44 @@
   "canonicalUrl": "https://lattemap.ai/#leaderboard",
   "exportUrl": "https://lattemap.ai/exports/all-benchmarks-summary.json",
   "capturedOn": "2027-01-02",
-  "totalSuites": 37,
-  "totalTasks": 111,
-  "totalAssertionsPerModel": 648,
-  "totalAssertionExecutions": 1944,
-  "totalSubmissions": 333,
+  "totalSuites": 40,
+  "totalTasks": 120,
+  "totalAssertionsPerModel": 702,
+  "totalAssertionExecutions": 2106,
+  "totalSubmissions": 360,
   "models": [
     {
       "modelId": "gpt-6.3-astra",
       "family": "OpenAI Codex CLI",
       "effort": "xhigh",
-      "passed": 646,
-      "total": 648,
-      "totalLines": 22335,
-      "shortestWins": 31,
+      "passed": 700,
+      "total": 702,
+      "totalLines": 24335,
+      "shortestWins": 32,
       "fastestTimedWins": 9,
-      "totalElapsedSec": 13568.97
+      "totalElapsedSec": 14627.31
     },
     {
       "modelId": "claude-opus-5-6",
       "family": "Anthropic Claude Code CLI",
       "effort": "xhigh",
-      "passed": 648,
-      "total": 648,
-      "totalLines": 24559,
-      "shortestWins": 6,
+      "passed": 702,
+      "total": 702,
+      "totalLines": 26498,
+      "shortestWins": 8,
       "fastestTimedWins": 9,
-      "totalElapsedSec": 9100.9
+      "totalElapsedSec": 9908.93
     },
     {
       "modelId": "gemini-4-neon-xhigh",
       "family": "Google Antigravity",
       "effort": "xhigh",
-      "passed": 647,
-      "total": 648,
-      "totalLines": 42216,
+      "passed": 701,
+      "total": 702,
+      "totalLines": 45990,
       "shortestWins": 0,
-      "fastestTimedWins": 19,
-      "totalElapsedSec": 26872.2
+      "fastestTimedWins": 22,
+      "totalElapsedSec": 28244.79
     }
   ],
   "suites": [
@@ -599,6 +599,51 @@
       "shortestLines": 1079,
       "fastestModel": "gpt-6.3-astra",
       "fastestMs": 11.05
+    },
+    {
+      "slug": "rust-fst-eliasfano-gcra",
+      "shortLabel": "Safe Rust 1.101 FST, Elias-Fano & GCRA",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/rust-fst-eliasfano-gcra/",
+      "markdownUrl": "https://lattemap.ai/benchmarks/rust-fst-eliasfano-gcra/index.md",
+      "exportUrl": "https://lattemap.ai/exports/rust-fst-eliasfano-gcra-benchmark.json",
+      "capturedOn": "2027-01-02",
+      "runtime": "Rust 1.101.0 (rustc -O --edition=2024, #![forbid(unsafe_code)], median of 7 runs on 250,000 Elias-Fano rank/select/next_geq queries)",
+      "assertionsPerModel": 18,
+      "totalSubmissions": 9,
+      "shortestModel": "claude-opus-5-6",
+      "shortestLines": 630,
+      "fastestModel": "gemini-4-neon-xhigh",
+      "fastestMs": 5.06
+    },
+    {
+      "slug": "go-bloom-tinylfu-swim",
+      "shortLabel": "Go 1.27 Blocked Bloom, W-TinyLFU & SWIM",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/go-bloom-tinylfu-swim/",
+      "markdownUrl": "https://lattemap.ai/benchmarks/go-bloom-tinylfu-swim/index.md",
+      "exportUrl": "https://lattemap.ai/exports/go-bloom-tinylfu-swim-benchmark.json",
+      "capturedOn": "2027-01-02",
+      "runtime": "Go 1.27.0 (go test -race verified, median of 7 runs on 200,000 concurrent 16-shard W-TinyLFU cache operations across 8 goroutines)",
+      "assertionsPerModel": 18,
+      "totalSubmissions": 9,
+      "shortestModel": "gpt-6.3-astra",
+      "shortestLines": 719,
+      "fastestModel": "gemini-4-neon-xhigh",
+      "fastestMs": 12.63
+    },
+    {
+      "slug": "python-selinger-sketch-cas",
+      "shortLabel": "Python 3.15 Selinger, DDSketch & CAS SQL",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/python-selinger-sketch-cas/",
+      "markdownUrl": "https://lattemap.ai/benchmarks/python-selinger-sketch-cas/index.md",
+      "exportUrl": "https://lattemap.ai/exports/python-selinger-sketch-cas-benchmark.json",
+      "capturedOn": "2027-01-02",
+      "runtime": "Python 3.15.3 + SQLite 3.55.0 (stdlib only, median of 7 runs ingesting 100,000 log-normal samples + p50/p95/p99 DDSketch quantiles)",
+      "assertionsPerModel": 18,
+      "totalSubmissions": 9,
+      "shortestModel": "claude-opus-5-6",
+      "shortestLines": 569,
+      "fastestModel": "gemini-4-neon-xhigh",
+      "fastestMs": 14.27
     }
   ]
 }

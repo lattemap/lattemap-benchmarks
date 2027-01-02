@@ -3,8 +3,8 @@
   "publisher": "LatteMap",
   "canonicalUrl": "https://lattemap.ai/#leaderboard",
   "exportUrl": "https://lattemap.ai/exports/all-benchmarks-history.json",
-  "totalSuites": 37,
-  "totalArchivedRuns": 43,
+  "totalSuites": 40,
+  "totalArchivedRuns": 46,
   "captureDates": [
     "2026-12-25",
     "2026-12-27",
@@ -1902,6 +1902,141 @@
               "totalLines": 3165,
               "t2Ms": 16.06,
               "elapsedSec": 1380.84
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "rust-fst-eliasfano-gcra",
+      "shortLabel": "Safe Rust 1.101 FST, Elias-Fano & GCRA",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/rust-fst-eliasfano-gcra/",
+      "runs": [
+        {
+          "capturedOn": "2027-01-02",
+          "runtime": "Rust 1.101.0 (rustc -O --edition=2024, #![forbid(unsafe_code)], median of 7 runs on 250,000 Elias-Fano rank/select/next_geq queries)",
+          "taskCount": 3,
+          "assertionsPerModel": 18,
+          "models": [
+            {
+              "modelId": "gpt-6.3-astra",
+              "family": "OpenAI Codex CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 677,
+              "t2Ms": 8.62,
+              "elapsedSec": 333.41
+            },
+            {
+              "modelId": "claude-opus-5-6",
+              "family": "Anthropic Claude Code CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 630,
+              "t2Ms": 12.16,
+              "elapsedSec": 249.23
+            },
+            {
+              "modelId": "gemini-4-neon-xhigh",
+              "family": "Google Antigravity",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 1285,
+              "t2Ms": 5.06,
+              "elapsedSec": 496.9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "go-bloom-tinylfu-swim",
+      "shortLabel": "Go 1.27 Blocked Bloom, W-TinyLFU & SWIM",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/go-bloom-tinylfu-swim/",
+      "runs": [
+        {
+          "capturedOn": "2027-01-02",
+          "runtime": "Go 1.27.0 (go test -race verified, median of 7 runs on 200,000 concurrent 16-shard W-TinyLFU cache operations across 8 goroutines)",
+          "taskCount": 3,
+          "assertionsPerModel": 18,
+          "models": [
+            {
+              "modelId": "gpt-6.3-astra",
+              "family": "OpenAI Codex CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 719,
+              "t2Ms": 15.31,
+              "elapsedSec": 344.84
+            },
+            {
+              "modelId": "claude-opus-5-6",
+              "family": "Anthropic Claude Code CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 740,
+              "t2Ms": 13.45,
+              "elapsedSec": 294.49
+            },
+            {
+              "modelId": "gemini-4-neon-xhigh",
+              "family": "Google Antigravity",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 1404,
+              "t2Ms": 12.63,
+              "elapsedSec": 421.49
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "python-selinger-sketch-cas",
+      "shortLabel": "Python 3.15 Selinger, DDSketch & CAS SQL",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/python-selinger-sketch-cas/",
+      "runs": [
+        {
+          "capturedOn": "2027-01-02",
+          "runtime": "Python 3.15.3 + SQLite 3.55.0 (stdlib only, median of 7 runs ingesting 100,000 log-normal samples + p50/p95/p99 DDSketch quantiles)",
+          "taskCount": 3,
+          "assertionsPerModel": 18,
+          "models": [
+            {
+              "modelId": "gpt-6.3-astra",
+              "family": "OpenAI Codex CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 604,
+              "t2Ms": 18.94,
+              "elapsedSec": 380.09
+            },
+            {
+              "modelId": "claude-opus-5-6",
+              "family": "Anthropic Claude Code CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 569,
+              "t2Ms": 14.71,
+              "elapsedSec": 264.31
+            },
+            {
+              "modelId": "gemini-4-neon-xhigh",
+              "family": "Google Antigravity",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 1085,
+              "t2Ms": 14.27,
+              "elapsedSec": 454.2
             }
           ]
         }
