@@ -2,7 +2,7 @@
   "profile": "data-package",
   "name": "lattemap-benchmarks",
   "title": "LatteMap Three-Model Coding Benchmark Corpus (2027-01-02)",
-  "description": "Complete JSON and flat JSONL coding benchmark corpus across 34 suites and 306 verbatim submissions from https://lattemap.ai/.",
+  "description": "Complete JSON and flat JSONL coding benchmark corpus across 37 suites and 333 verbatim submissions from https://lattemap.ai/.",
   "homepage": "https://lattemap.ai/",
   "created": "2027-01-02T00:00:00Z",
   "licenses": [
@@ -17,29 +17,29 @@
       "name": "submissions",
       "path": "submissions.jsonl",
       "mediatype": "application/x-ndjson",
-      "bytes": 2558897,
-      "hash": "sha256:43450dda7bb7159e31a26053cb2e4219de152989cca906c7c19289e1c35c9469"
+      "bytes": 3054167,
+      "hash": "sha256:0528df27df2daa8fb0b447b365bcec365f0d2c11e8100a4c2b2891bcbd475941"
     },
     {
       "name": "all-benchmarks-history",
       "path": "exports/all-benchmarks-history.json",
       "mediatype": "application/json",
-      "bytes": 54876,
-      "hash": "sha256:8f771ba0be47f02dab25c179fa8e43a3ce5f32eaeb97ce44071277224f053f1c"
+      "bytes": 59230,
+      "hash": "sha256:040c3b2e456f9012da7b57babb0618ad01b8810d9f24f4dc0f34534a626de228"
     },
     {
       "name": "all-benchmarks-summary",
       "path": "exports/all-benchmarks-summary.json",
       "mediatype": "application/json",
-      "bytes": 24858,
-      "hash": "sha256:adf8ddb9c64fad94ec54dea65921a1cd72cb08eec2977947d450b0acd6c0c9b8"
+      "bytes": 27158,
+      "hash": "sha256:efbad870c90fa3d5a172bf02483bfa8d511d5e944090796dd3dfe432675cf2f7"
     },
     {
       "name": "benchmarks-directory",
       "path": "exports/benchmarks-directory.json",
       "mediatype": "application/json",
-      "bytes": 53841,
-      "hash": "sha256:b4754cfad334bfc03b34813b64fc163cfff8b036b34ba9437ea210175d6fefac"
+      "bytes": 58563,
+      "hash": "sha256:f77d4c018626cc880ff77a559505240574e9b4919e5fe9fcf890c0faf7f79421"
     },
     {
       "name": "c23-aead-simd-ring-benchmark",
@@ -47,6 +47,13 @@
       "mediatype": "application/json",
       "bytes": 108487,
       "hash": "sha256:4eca1186e77a15d4e8d9b2636ad24bc194e43104717570705558aceb12de8dfb"
+    },
+    {
+      "name": "c23-bitpack-skiplist-tls13-benchmark",
+      "path": "exports/c23-bitpack-skiplist-tls13-benchmark.json",
+      "mediatype": "application/json",
+      "bytes": 146166,
+      "hash": "sha256:05e8b9a02f473a826660b0fd654d478ddf645abeff5faebcdc1eb30dda94d295"
     },
     {
       "name": "c23-lockfree-arena-benchmark",
@@ -63,67 +70,74 @@
       "hash": "sha256:cb7f0c9205bdb2e10bbdf476bc5911041f4cfa51c2dad8d1a10a6f9f4b35d68e"
     },
     {
+      "name": "caching-rate-limiting-benchmarks",
+      "path": "exports/caching-rate-limiting-benchmarks.json",
+      "mediatype": "application/json",
+      "bytes": 44810,
+      "hash": "sha256:c2a594eb16099a3a1d63fe3f17100e67ab172128286cb05b657cf02f5b1d8f9d"
+    },
+    {
       "name": "claude-vs-chatgpt-vs-gemini",
       "path": "exports/claude-vs-chatgpt-vs-gemini.json",
       "mediatype": "application/json",
-      "bytes": 103216,
-      "hash": "sha256:67f50899d489843c33caa40537aaed387804c4bc443d75ea798d0691e46f297d"
+      "bytes": 112409,
+      "hash": "sha256:8141eee22867cb2b996960c4c93236fdc6680318f034490cade424aa920d7b10"
     },
     {
       "name": "claude-vs-gemini",
       "path": "exports/claude-vs-gemini.json",
       "mediatype": "application/json",
-      "bytes": 153048,
-      "hash": "sha256:de2161be8ad5ba91e0fb5c38855880b4dbffbb5570918589701b501859667c27"
+      "bytes": 167062,
+      "hash": "sha256:0997317256b7a349dfc1d453202a8d0f2a3ebe91c8f349fa728f6f77faa2bb8b"
     },
     {
       "name": "code-bloat-audit",
       "path": "exports/code-bloat-audit.json",
       "mediatype": "application/json",
-      "bytes": 88632,
-      "hash": "sha256:a67c15c0fa23c7cb362af6e6957c1420ebe4e13646da39ec8634a34b9a9ffc38"
+      "bytes": 96883,
+      "hash": "sha256:8b714a13994e03615f4908855a0061207e58a168eb6c638ccb3fbd2a822be46e"
     },
     {
       "name": "codex-vs-claude-code",
       "path": "exports/codex-vs-claude-code.json",
       "mediatype": "application/json",
-      "bytes": 152303,
-      "hash": "sha256:b23e70eb2a527f9b8dfd1dce9497cf0d4123e33e8c608b2e8fcb08a9fef6341b"
+      "bytes": 166258,
+      "hash": "sha256:66b6a2f854d8d476b7fec7feef51be8b47624645ddc5b7611d216b580f58fc19"
     },
     {
       "name": "codex-vs-gemini",
       "path": "exports/codex-vs-gemini.json",
       "mediatype": "application/json",
-      "bytes": 152824,
-      "hash": "sha256:e606fcff1bd1abd855773c5903ca6e1c09e32fcb55ebac72c1f7c4f7f6fed139"
+      "bytes": 166847,
+      "hash": "sha256:064e08414f2bc7474c763d5c15cf1df90dae6987cbb6f6a02317db1c7dcbf74b"
     },
     {
       "name": "coding-agent-speed",
       "path": "exports/coding-agent-speed.json",
       "mediatype": "application/json",
-      "bytes": 27674,
-      "hash": "sha256:90670288c88cdb34857cb288088c66cc6388c7d1d82c4ced278e5db9815407cc"
+      "bytes": 29885,
+      "hash": "sha256:bcf16f92c0d494e9438caf6529670c3bfe19b03db0da5c2fbf70bb08c39b5038"
     },
     {
       "name": "compiler-vm-interpreter-benchmarks",
       "path": "exports/compiler-vm-interpreter-benchmarks.json",
       "mediatype": "application/json",
-      "bytes": 41178,
-      "hash": "sha256:9036e90f493af7c0dfd0b94bc683b7475051dd90e53e3994e1bb100517d3ffdd"
+      "bytes": 46014,
+      "hash": "sha256:7df851054815f8af9f3f35d0aa47a9086796e9ccd97e2e11788706061d1c7091"
     },
     {
       "name": "concurrency-async-benchmarks",
       "path": "exports/concurrency-async-benchmarks.json",
       "mediatype": "application/json",
-      "bytes": 49455,
-      "hash": "sha256:06ed2c049f1a49051e5fb208da7bcefe635edd9498504e4b224d37b90d332e3e"
+      "bytes": 54080,
+      "hash": "sha256:f7a6a5693bc71162f2ac56b75753d7de0ae2d33f48205e06084b94f168f2f52f"
     },
     {
       "name": "cpp-coding-benchmark",
       "path": "exports/cpp-coding-benchmark.json",
       "mediatype": "application/json",
-      "bytes": 30882,
-      "hash": "sha256:cc50b4d88efa6c1ef7baffec14381cc5c05600bee7758fa1a5d741f06075f97c"
+      "bytes": 35625,
+      "hash": "sha256:0b967a4798ac71cfe93dcecc3df13f814921f3ddaf1bc9bdcf71e150ef0bd8bf"
     },
     {
       "name": "cpp23-columnar-codec-benchmark",
@@ -150,15 +164,15 @@
       "name": "cryptography-auth-benchmarks",
       "path": "exports/cryptography-auth-benchmarks.json",
       "mediatype": "application/json",
-      "bytes": 44427,
-      "hash": "sha256:bc98915584f85803e64a9ab72c6063c6daeb8ed99a9b47bca4037265542b6c7f"
+      "bytes": 49066,
+      "hash": "sha256:e7b7906ef573106dc7b018381a9759d9add2878fd66068a876e5cc8d9d62cea9"
     },
     {
       "name": "database-storage-benchmarks",
       "path": "exports/database-storage-benchmarks.json",
       "mediatype": "application/json",
-      "bytes": 48281,
-      "hash": "sha256:102912a1e6cbc986123aa43442a60ba3167f0c995f9c44950113e0f35649f9ab"
+      "bytes": 57707,
+      "hash": "sha256:02ed9a8ff923b534a969e9c27aa6025d0c467903a8518edafbc538212a0d04f5"
     },
     {
       "name": "distributed-consensus-benchmark",
@@ -178,8 +192,8 @@
       "name": "edge-cases-catalog",
       "path": "exports/edge-cases-catalog.json",
       "mediatype": "application/json",
-      "bytes": 139895,
-      "hash": "sha256:e82151469fc2f36e93eaf92d2486a7bf10d24a9113aa307b6dcdd30720dce7d7"
+      "bytes": 153029,
+      "hash": "sha256:a3eb34c2a8bc1d7afde8f5aa2ab00e259191b7687613c7a75ac953d07b70460b"
     },
     {
       "name": "go-coding-benchmark",
@@ -220,15 +234,15 @@
       "name": "graph-solver-algorithms-benchmarks",
       "path": "exports/graph-solver-algorithms-benchmarks.json",
       "mediatype": "application/json",
-      "bytes": 36168,
-      "hash": "sha256:027cd336db757d3459fc5b730631b6ab068f97753a4cd916daf2751e8799baf4"
+      "bytes": 41144,
+      "hash": "sha256:01a9149bcc6b41dc83f6bd2a40e3a671c52d7bd7837600f59db190bc469213ed"
     },
     {
       "name": "hot-loop-latency",
       "path": "exports/hot-loop-latency.json",
       "mediatype": "application/json",
-      "bytes": 41851,
-      "hash": "sha256:dc38871ad77d6ad8fe0e700368dafe844e52f532bd0e190f0d10c50b3c4ded51"
+      "bytes": 45578,
+      "hash": "sha256:4b5c0aa78627f0879e558ced4a89bedbcb6f7fe7a73bec39ce59c547fe5cea0b"
     },
     {
       "name": "http-protocol-desync-benchmark",
@@ -245,11 +259,18 @@
       "hash": "sha256:650d7ccea6b951d7484d0503cdfa4396fc6e3e427a2981e471a606c0c40913d2"
     },
     {
+      "name": "memory-safety-sanitizers-benchmarks",
+      "path": "exports/memory-safety-sanitizers-benchmarks.json",
+      "mediatype": "application/json",
+      "bytes": 81406,
+      "hash": "sha256:bc67d72ff319426286a33d8e90622091a8f56ebd521b5f68331f4770a27b829b"
+    },
+    {
       "name": "methodology-manifest",
       "path": "exports/methodology-manifest.json",
       "mediatype": "application/json",
-      "bytes": 34091,
-      "hash": "sha256:490afae4689021414690d63c219565163d5f36b2cb5754e6ae4e7e5471c11fa9"
+      "bytes": 37065,
+      "hash": "sha256:5c3373d4068cf09c7d9eefb733c227b65f4f3a017a458c222530480283070d15"
     },
     {
       "name": "node-http-benchmark",
@@ -283,8 +304,15 @@
       "name": "python-coding-benchmark",
       "path": "exports/python-coding-benchmark.json",
       "mediatype": "application/json",
-      "bytes": 38349,
-      "hash": "sha256:52b170018cdcc3db8504bec1284e534bb2fabdfe14c96e075f6eb08641854c13"
+      "bytes": 43177,
+      "hash": "sha256:4a2ece628c496daf8fa67b8e20e30c982131070cfc37f1769006a319bc20f24a"
+    },
+    {
+      "name": "python-earley-datalog-bitemporal-benchmark",
+      "path": "exports/python-earley-datalog-bitemporal-benchmark.json",
+      "mediatype": "application/json",
+      "bytes": 197729,
+      "hash": "sha256:dc882555d609cb6596a6b30e4a93142b13290a6b36fb93a7bfbae9f4ff2b11f6"
     },
     {
       "name": "python-sat-ssa-tar-benchmark",
@@ -304,15 +332,15 @@
       "name": "reasoning-effort-benchmark",
       "path": "exports/reasoning-effort-benchmark.json",
       "mediatype": "application/json",
-      "bytes": 102118,
-      "hash": "sha256:df28d100648f5f4a2f703fcf52b17ecea3685cb35ecdfc6dbfcce8013ae7b527"
+      "bytes": 117884,
+      "hash": "sha256:034a0f251c25423766079a5939eec7c6cbd828b38010f20e91d743242a844ef0"
     },
     {
       "name": "reasoning-effort-study",
       "path": "exports/reasoning-effort-study.json",
       "mediatype": "application/json",
       "bytes": 11145,
-      "hash": "sha256:3c3682a0031fa65ac8d0ddb3fd3fba16997db099093ff5a7a9927a445aabbfed"
+      "hash": "sha256:ffac629621004452af96a2fea563f2b548154a65a4b3400869fa3e3dbfd383e6"
     },
     {
       "name": "rust-coding-benchmark",
@@ -353,15 +381,15 @@
       "name": "search-indexing-vector-benchmarks",
       "path": "exports/search-indexing-vector-benchmarks.json",
       "mediatype": "application/json",
-      "bytes": 36261,
-      "hash": "sha256:2ea927e5aacb85fa02f4ddd0b9c01c2e4db50da8b1ac63139b138183abbac5ba"
+      "bytes": 45545,
+      "hash": "sha256:577757cd77c284e48388c0c95802d60fa4ccb83ce06c23342a8eb8ece6d399a0"
     },
     {
       "name": "security-benchmarks",
       "path": "exports/security-benchmarks.json",
       "mediatype": "application/json",
-      "bytes": 56553,
-      "hash": "sha256:66ec620fba626bd3f11034b296e44a320a08a026e7c6c614598372b0277259d1"
+      "bytes": 61457,
+      "hash": "sha256:f7b01016c011147c2fd0e39be112461cffb975cd584b2fabfc14c36da071be9a"
     },
     {
       "name": "security-review-traps-benchmark",
@@ -371,11 +399,18 @@
       "hash": "sha256:e5bd8e5054c381aff1703d363ca7b8cd7b6bd99c8db260969495057eed350d45"
     },
     {
+      "name": "serialization-wire-format-benchmarks",
+      "path": "exports/serialization-wire-format-benchmarks.json",
+      "mediatype": "application/json",
+      "bytes": 54514,
+      "hash": "sha256:e8dc2f1251098ce59a837cdc2e07df3b39dbfcd78ab8845491f81d33fcb997b4"
+    },
+    {
       "name": "sql-coding-benchmark",
       "path": "exports/sql-coding-benchmark.json",
       "mediatype": "application/json",
-      "bytes": 25168,
-      "hash": "sha256:be75115a118a127f19e5849dac7dbb0646be4d6140dc580d400abfe929306944"
+      "bytes": 30028,
+      "hash": "sha256:6ebbcfe00692cf40a179abd8aa221952159bde1c5fa9cfe5779cb031ed776577"
     },
     {
       "name": "sqlite-analytics-benchmark",
@@ -395,15 +430,22 @@
       "name": "streaming-compression-codec-benchmarks",
       "path": "exports/streaming-compression-codec-benchmarks.json",
       "mediatype": "application/json",
-      "bytes": 45048,
-      "hash": "sha256:92f9e40187b1bb7849ee87cf2683b3aa9130b3de279b0bd87d000ba05b01a6eb"
+      "bytes": 49697,
+      "hash": "sha256:81d4b6c27bd05c1fbbdd6af7b6b60e5e63348c81c5a44c24507293dc94b9d4a7"
+    },
+    {
+      "name": "swift-btree-morton-mux-benchmark",
+      "path": "exports/swift-btree-morton-mux-benchmark.json",
+      "mediatype": "application/json",
+      "bytes": 138010,
+      "hash": "sha256:ac2b3749a0c27a47ebcdf67bad17a838c70c224d1afde876b1f8efc86078e971"
     },
     {
       "name": "swift-coding-benchmark",
       "path": "exports/swift-coding-benchmark.json",
       "mediatype": "application/json",
-      "bytes": 13546,
-      "hash": "sha256:7bde073c29bcd051bbfadb57d6320f694e84ac706a8f180f2490280f0670239f"
+      "bytes": 18100,
+      "hash": "sha256:b6e52db95cc9f06b9e05c6e37efc566c05fa003b79095ec3f0ac56cf495ed6a5"
     },
     {
       "name": "swift-concurrency-benchmark",
@@ -423,8 +465,8 @@
       "name": "systems-coding-benchmark",
       "path": "exports/systems-coding-benchmark.json",
       "mediatype": "application/json",
-      "bytes": 75904,
-      "hash": "sha256:6cfe3b4d8435e6bea267298ba86ecc67399b9067d14e4cbe58f67316b8f8fe0e"
+      "bytes": 85138,
+      "hash": "sha256:482d280bbf2dc5c698efdf77cb589c27ee1676fee1000e11452c91c45e569df0"
     },
     {
       "name": "temporal-semver-benchmark",

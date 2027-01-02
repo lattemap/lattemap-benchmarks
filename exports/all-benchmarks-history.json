@@ -3,8 +3,8 @@
   "publisher": "LatteMap",
   "canonicalUrl": "https://lattemap.ai/#leaderboard",
   "exportUrl": "https://lattemap.ai/exports/all-benchmarks-history.json",
-  "totalSuites": 34,
-  "totalArchivedRuns": 40,
+  "totalSuites": 37,
+  "totalArchivedRuns": 43,
   "captureDates": [
     "2026-12-25",
     "2026-12-27",
@@ -1767,6 +1767,141 @@
               "totalLines": 2706,
               "t2Ms": 2.43,
               "elapsedSec": 1016.09
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "swift-btree-morton-mux",
+      "shortLabel": "Swift 6.4 B+Tree, Morton & Actor Mux",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/swift-btree-morton-mux/",
+      "runs": [
+        {
+          "capturedOn": "2027-01-02",
+          "runtime": "Apple Swift 6.4.2 (-O -strict-concurrency=complete compiled, median of 7 runs on 200,000-point 3D 63-bit Morton Z-order spatial range queries)",
+          "taskCount": 3,
+          "assertionsPerModel": 18,
+          "models": [
+            {
+              "modelId": "gpt-6.3-astra",
+              "family": "OpenAI Codex CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 1256,
+              "t2Ms": 0.24,
+              "elapsedSec": 695.4
+            },
+            {
+              "modelId": "claude-opus-5-6",
+              "family": "Anthropic Claude Code CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 1041,
+              "t2Ms": 1.18,
+              "elapsedSec": 479.86
+            },
+            {
+              "modelId": "gemini-4-neon-xhigh",
+              "family": "Google Antigravity",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 1689,
+              "t2Ms": 0.19,
+              "elapsedSec": 1279.45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "c23-bitpack-skiplist-tls13",
+      "shortLabel": "C23 SkipList, PFOR Bitpack & TLS 1.3",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/c23-bitpack-skiplist-tls13/",
+      "runs": [
+        {
+          "capturedOn": "2027-01-02",
+          "runtime": "Apple Clang 21 -std=c23 -O3 + ASan/UBSan (median of 7 runs on 250,000-integer PFOR ZigZag delta bitpacking codec)",
+          "taskCount": 3,
+          "assertionsPerModel": 18,
+          "models": [
+            {
+              "modelId": "gpt-6.3-astra",
+              "family": "OpenAI Codex CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 1510,
+              "t2Ms": 3.29,
+              "elapsedSec": 569.33
+            },
+            {
+              "modelId": "claude-opus-5-6",
+              "family": "Anthropic Claude Code CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 1384,
+              "t2Ms": 3.11,
+              "elapsedSec": 317.89
+            },
+            {
+              "modelId": "gemini-4-neon-xhigh",
+              "family": "Google Antigravity",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 1914,
+              "t2Ms": 2.54,
+              "elapsedSec": 1145.61
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "python-earley-datalog-bitemporal",
+      "shortLabel": "Python 3.15 Earley, Datalog & Bitemporal SQL",
+      "canonicalUrl": "https://lattemap.ai/benchmarks/python-earley-datalog-bitemporal/",
+      "runs": [
+        {
+          "capturedOn": "2027-01-02",
+          "runtime": "CPython 3.15.3 & SQLite 3.55.0 stdlib-only (median of 7 runs on 40,000-tuple stratified semi-naive Datalog fixpoint)",
+          "taskCount": 3,
+          "assertionsPerModel": 18,
+          "models": [
+            {
+              "modelId": "gpt-6.3-astra",
+              "family": "OpenAI Codex CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 1079,
+              "t2Ms": 11.05,
+              "elapsedSec": 702.23
+            },
+            {
+              "modelId": "claude-opus-5-6",
+              "family": "Anthropic Claude Code CLI",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 1097,
+              "t2Ms": 11.75,
+              "elapsedSec": 546.25
+            },
+            {
+              "modelId": "gemini-4-neon-xhigh",
+              "family": "Google Antigravity",
+              "effort": "xhigh",
+              "passed": 18,
+              "total": 18,
+              "totalLines": 3165,
+              "t2Ms": 16.06,
+              "elapsedSec": 1380.84
             }
           ]
         }
